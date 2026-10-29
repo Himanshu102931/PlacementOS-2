@@ -1,0 +1,128 @@
+﻿proposed_module_id,family,module_title,candidate_competency_ids,proposed_topics,original_material_status
+`CM-001`,Foundations,File and device literacy,`DIG-01`,"folders, extensions, safe downloads, copy/backup, file location",SPEC-ONLY
+`CM-002`,Foundations,"Editor, terminal and browser orientation",`DIG-02`,"editor versus runtime, terminal current directory, devtools, file paths",SPEC-ONLY
+`CM-003`,Foundations,Web and online safety,"`DIG-03`, `DIG-05`","URL/origin, browser-server relationship, privacy/accessibility habits, unsafe downloads",SPEC-ONLY
+`CM-004`,Foundations,Documentation and reliable search,`DIG-04`,"read docs, compare evidence, cite original sources, verify AI claims",SPEC-ONLY
+`CM-005`,Foundations,Execution tracing and state,`LOG-01`,"sequence, assignment, expression, predict state and output",SPEC-ONLY
+`CM-006`,Foundations,Boolean and conditional reasoning,`LOG-02`,"true/false, comparisons, truth table, nested conditions",SPEC-ONLY
+`CM-007`,Foundations,Problem decomposition,`LOG-03`,"inputs/outputs, examples, constraints, algorithm outline",SPEC-ONLY
+`CM-008`,Foundations,Debugging and edge-case thinking,"`LOG-04`, `LOG-05`","reproduce, hypothesis, test cases, boundaries and invalid inputs",SPEC-ONLY
+`CM-009`,Math,Numeracy and percentages,`MATH-01`,"fractions, decimals, proportions, units, ratios and percentage changes",SPEC-ONLY
+`CM-010`,Math,Algebra and functions,`MATH-02`,"equations, inequalities, functions, graphs and symbolic manipulation",SPEC-ONLY
+`CM-011`,Math,Discrete reasoning,`MATH-03`,"sets, relations, functions, quantifiers, discrete logic and proof awareness",SPEC-ONLY
+`CM-012`,Math,Counting and probability,`MATH-04`,"permutations, combinations, events, conditional probability",SPEC-ONLY
+`CM-013`,Math,Data descriptions,`MATH-05`,"means, medians, spread, distributions, outliers and chart reading",SPEC-ONLY
+`CM-014`,Math,Statistical conclusions,"`MATH-06`, `MATH-09`","sampling, confidence, tests, association versus causation, uncertainty",SPEC-ONLY
+`CM-015`,Math,Linear algebra for ML,`MATH-07`,"vectors, matrices, products, dimensions and transformations",SPEC-ONLY
+`CM-016`,Math,Change and calculus awareness,`MATH-08`,"rates of change, graphs, derivative intuition and optimization limits",SPEC-ONLY
+`CM-017`,Programming,Program semantics in any chosen language,"`PROG-01`, `PROG-04`","values, names, control flow, references, mutable versus immutable",SPEC-ONLY
+`CM-018`,Programming,Algorithms as code,"`PROG-02`, `PROG-03`","pseudocode, functions, parameters, returns, modular breakdown",SPEC-ONLY
+`CM-019`,Python,Python first run and expressions,`PROG-PY-01`,"safe first run, names, arithmetic, boolean evaluations and output",R06 PILOT-REFERENCE; full scope unverified
+`CM-020`,Python,Python strings and input,`PROG-PY-02`,"strings, conversion, reading input, malformed inputs",SPEC-ONLY
+`CM-021`,Python,Branches and loops,`PROG-PY-03`,"if/elif/else, for/while, loop traces, termination and boundaries",SPEC-ONLY
+`CM-022`,Python,Functions and modular tasks,`PROG-PY-04`,"arguments, return, scopes at beginner level, decomposition",SPEC-ONLY
+`CM-023`,Python,Sequences and text,`PROG-PY-05`,"indexing, slicing, traversal, transformations, off-by-one errors",SPEC-ONLY
+`CM-024`,Python,Collections and lookup,`PROG-PY-06`,"lists, tuples, sets, dicts, lookups and mutation",SPEC-ONLY
+`CM-025`,Python,Files and JSON data,`PROG-PY-07`,"open/read/write, encoding basics, JSON, absent/malformed data",SPEC-ONLY
+`CM-026`,Python,"Testing, exceptions and debugging",`PROG-PY-08`,"traceback, assert, test cases, exceptions, reproducibility",SPEC-ONLY
+`CM-027`,Python,"Scope, identity and imports",`PROG-PY-09`,"mutability, aliasing, local scope, imports and debugging",SPEC-ONLY
+`CM-028`,Python,Modules and isolated environments,`PROG-PY-10`,"virtual environments, package documentation, versions, packages",SPEC-ONLY
+`CM-029`,Python,Python OOP introduction,`PROG-PY-11`,"classes, composition, object state, interfaces and trade-offs",SPEC-ONLY
+`CM-030`,JavaScript,JavaScript first principles,`PROG-JS-01`,"browser console, declarations, values, equality and type conversions",SPEC-ONLY
+`CM-031`,JavaScript,JavaScript program control,`PROG-JS-02`,"conditions, loops, functions, outputs and errors",SPEC-ONLY
+`CM-032`,JavaScript,"Arrays, objects and modules",`PROG-JS-03`,"array methods, object data, imports, decomposition",SPEC-ONLY
+`CM-033`,JavaScript,Async operations,`PROG-JS-04`,"promises, async/await, thrown errors, loading/failure flows",SPEC-ONLY
+`CM-034`,Engineering,Version-control basics,`TOOL-01`,"diff, status, stage, commit, recovery and history",SPEC-ONLY
+`CM-035`,Engineering,Branches and reviewed changes,`TOOL-02`,"branch, merge, PR awareness, conflicts and rollback concepts",SPEC-ONLY
+`CM-036`,Engineering,Executable testing and diagnosis,"`TOOL-03`, `TOOL-04`","test pyramid awareness, reproduce, troubleshoot, report errors",SPEC-ONLY
+`CM-037`,Engineering,Documentation and responsible projects,`TOOL-05`,"README, reproducible demo, portfolio claims and change notes",SPEC-ONLY
+`CM-038`,Engineering,"Secrets, dependency hygiene and licenses",`TOOL-06`,"API keys, secrets, ignored files, dependency review, safe reuse",SPEC-ONLY
+`CM-039`,CS-Core,Computer representation,`CS-01`,"binary, bits, bytes, CPU, memory, file representation and units",SPEC-ONLY
+`CM-040`,CS-Core,Processes and scheduling,`CS-02`,"process/thread, context switch, scheduling and timing diagrams",SPEC-ONLY
+`CM-041`,CS-Core,Concurrency and deadlock,`CS-03`,"races, locks, critical sections, wait graphs and deadlock",SPEC-ONLY
+`CM-042`,CS-Core,"Memory, files and I/O",`CS-04`,"virtual memory, address space, files, permissions, process I/O",SPEC-ONLY
+`CM-043`,CS-Core,Networking foundations,`CS-05`,"DNS, IP, ports, TCP/UDP, routing intuition, HTTPS",SPEC-ONLY
+`CM-044`,CS-Core,HTTP communication,`CS-06`,"request, response, methods, status, headers, JSON and error cases",SPEC-ONLY
+`CM-045`,CS-Core,Relational structure,`CS-07`,"tables, row grain, keys, nulls, referential integrity",SPEC-ONLY
+`CM-046`,CS-Core,SQL foundations,`CS-08`,"SELECT, WHERE, ORDER BY, LIMIT, NULL, safe conditions",R06 PILOT-REFERENCE; full scope unverified
+`CM-047`,CS-Core,Joins and aggregation,`CS-09`,"joins, one-to-many grain, GROUP BY, HAVING, aggregates",SPEC-ONLY
+`CM-048`,CS-Core,DB design and transactions,`CS-10`,"normalization, indexes, ACID, transactions and isolation awareness",SPEC-ONLY
+`CM-049`,CS-Core,OOP principles,`CS-11`,"abstraction, encapsulation, polymorphism and interface contracts",SPEC-ONLY
+`CM-050`,CS-Core,Requirements and SDLC,`CS-12`,"requirements, acceptance tests, change impact, release lifecycle",SPEC-ONLY
+`CM-051`,CS-Core,Security and privacy,`CS-13`,"authentication versus authorization, secrets, abuse and privacy",SPEC-ONLY
+`CM-052`,CS-Core,Responsible AI,`CS-14`,"bias, consent, provenance, evaluation and limits",SPEC-ONLY
+`CM-053`,CS-Core,Distributed-system awareness,`CS-15`,"parallel work, failures, partial availability and consistency trade-offs",SPEC-ONLY
+`CM-054`,CS-Core,Human-computer interaction,`CS-16`,"usability, accessible controls, errors and user flows",SPEC-ONLY
+`CM-055`,CS-Core,Architecture literacy,`CS-17`,"components, data flow, boundaries, interfaces and alternatives",SPEC-ONLY
+`CM-056`,DSA,Collections and complexity,"`DSA-01`, `DSA-02`","operations, time and space reasoning, complexity examples",SPEC-ONLY
+`CM-057`,DSA,"Arrays, strings and hashing",`DSA-03`,"traversal, frequencies, lookups, complexity, edge cases",SPEC-ONLY
+`CM-058`,DSA,Sorting and binary search,`DSA-04`,"sort strategies, sorted invariant, binary search variants",SPEC-ONLY
+`CM-059`,DSA,Two pointers and windows,`DSA-05`,"two pointers, sliding windows, prefix sums, correctness",SPEC-ONLY
+`CM-060`,DSA,Recursion,`DSA-06`,"base cases, stack frames, recursion trees and iteration alternatives",SPEC-ONLY
+`CM-061`,DSA,"Lists, stacks and queues",`DSA-07`,"linked pointers, FIFO/LIFO, amortized operations and stack exercises",SPEC-ONLY
+`CM-062`,DSA,Trees,`DSA-08`,"traversals, BST property, heights and structural edge cases",SPEC-ONLY
+`CM-063`,DSA,Heaps and priority,`DSA-09`,"heap operations, priority queues, common patterns",SPEC-ONLY
+`CM-064`,DSA,Graphs and traversal,`DSA-10`,"adjacency, BFS queue, DFS stack/recursion, visited sets",SPEC-ONLY
+`CM-065`,DSA,Greedy design,`DSA-11`,"exchange idea, counterexample, sorting and proof intuition",SPEC-ONLY
+`CM-066`,DSA,Backtracking and search,`DSA-12`,"state trees, pruning, combination generation",SPEC-ONLY
+`CM-067`,DSA,Dynamic programming,`DSA-13`,"state, recurrence, memoization, tabulation, limits",SPEC-ONLY
+`CM-068`,DSA,Bitwise and representation,`DSA-14`,"bit operators, masks, integer boundaries",SPEC-ONLY
+`CM-069`,DSA,Mixed unfamiliar interviews,`DSA-15`,"varied novel tasks, timing as separate evidence, explanation",SPEC-ONLY
+`CM-070`,Placement,Arithmetic aptitude,`APT-01`,"ratios, percentages, profit/loss, rates, time strategy",SPEC-ONLY
+`CM-071`,Placement,Applied aptitude and interpretation,`APT-02`,"series, work/rates, speed-distance, tables and graphs",SPEC-ONLY
+`CM-072`,Placement,Logical reasoning,`APT-03`,"arrangements, deductions, syllogisms, patterns, constraints",SPEC-ONLY
+`CM-073`,Placement,Verbal ability,`APT-04`,"reading, grammar, inference, vocabulary and context",SPEC-ONLY
+`CM-074`,Placement,Mock screening strategy,`APT-05`,"timed/untimed, error review, reasoning/coding sections",SPEC-ONLY
+`CM-075`,Placement,Technical communication,`APT-06`,"explain code, reasoning, trade-offs, design and debugging",SPEC-ONLY
+`CM-076`,Placement,Resume and portfolio evidence,`APT-07`,"truthful skills/project claims, README and demonstration",SPEC-ONLY
+`CM-077`,Placement,Interviews and teamwork,`APT-08`,"STAR, listening, conversation, appropriate group discussions",SPEC-ONLY
+`CM-078`,Exploration,Try a web page,`EXP-01`,"semantic page, basic styling, preview and explain work",SPEC-ONLY
+`CM-079`,Exploration,Try real SQL,`EXP-02`,query linked prepared tables and explain join rows,SPEC-ONLY
+`CM-080`,Exploration,Try HTTP/API,`EXP-03`,"make request, inspect response and errors with scaffold",SPEC-ONLY
+`CM-081`,Exploration,Try a chart,`EXP-04`,"interpret provided chart, identify misleading choices",SPEC-ONLY
+`CM-082`,Exploration,Try ML concepts,`EXP-05`,"features, target, baseline, leakage awareness",SPEC-ONLY
+`CM-083`,Frontend,Semantic HTML,`FE-01`,"forms, headings, landmarks, lists, links and images",SPEC-ONLY
+`CM-084`,Frontend,Accessible controls and focus,"`FE-02`, `FE-10`","labels, focus order, keyboard use, audit and fix",SPEC-ONLY
+`CM-085`,Frontend,CSS basics and typography,`FE-03`,"cascade, specificity, box model, text layout",SPEC-ONLY
+`CM-086`,Frontend,Responsive design,`FE-04`,"flex, grid, breakpoints, overflow, mobile navigation",SPEC-ONLY
+`CM-087`,Frontend,Browser interactivity,`FE-05`,"DOM, event handling, state and data binding",SPEC-ONLY
+`CM-088`,Frontend,Fetch and API failure,`FE-06`,"promises, JSON, loading, errors, network conditions",SPEC-ONLY
+`CM-089`,Frontend,Components and UI state,"`FE-07`, `FE-08`","components, forms, validation, navigation, shared state",SPEC-ONLY
+`CM-090`,Frontend,All application states,`FE-09`,"loading, empty, error, retry, no-permission, offline",SPEC-ONLY
+`CM-091`,Frontend,Testing and performance,"`FE-11`, `FE-14`","unit tests, user journeys, metrics, performance regressions",SPEC-ONLY
+`CM-092`,Frontend,Deployment and independent capstone,"`FE-12`, `FE-13`","build, deploy, docs, tests, UX and transfer modifications",SPEC-ONLY
+`CM-093`,Backend,HTTP services and CRUD,"`BE-01`, `BE-02`","routes, JSON, methods, status, resources and response semantics",SPEC-ONLY
+`CM-094`,Backend,Input validation and errors,`BE-03`,"schemas, negative cases, safe errors, invalid input",SPEC-ONLY
+`CM-095`,Backend,Relational schemas and migration,`BE-04`,"keys, constraints, migration changes, rollback",SPEC-ONLY
+`CM-096`,Backend,Parameterized SQL and reporting,`BE-05`,"queries, parameters, aggregate accuracy, indexes awareness",SPEC-ONLY
+`CM-097`,Backend,Authentication,`BE-06`,"sessions/password hashes, safe defaults, secure boundaries",SPEC-ONLY
+`CM-098`,Backend,Resource authorization,`BE-07`,"ownership, roles, object-level checks, negative abuse tests",SPEC-ONLY
+`CM-099`,Backend,Transactions and consistency,`BE-08`,"atomic changes, partial failure, idempotency awareness",SPEC-ONLY
+`CM-100`,Backend,API testing and observability,"`BE-09`, `BE-10`","integration tests, logs, correlation, safe failure reports",SPEC-ONLY
+`CM-101`,Backend,"Secrets, deployment and maintenance","`BE-11`, `BE-12`","env vars, health checks, deployment, no credentials in source",SPEC-ONLY
+`CM-102`,Backend,Independent secured API capstone,`BE-13`,"valid requirements, correct API, security gate, tests and explanation",SPEC-ONLY
+`CM-103`,FullStack,Client/API integration,"`FS-01`, `FS-02`","request and data contracts, errors, versions and response handling",SPEC-ONLY
+`CM-104`,FullStack,Cross-layer authentication,`FS-03`,"session, UI authorization limits, server checks and edge cases",SPEC-ONLY
+`CM-105`,FullStack,End-to-end testing,`FS-04`,"browser/API/database flows, assertions, isolation and failure modes",SPEC-ONLY
+`CM-106`,FullStack,Deployment and integrated capstone,"`FS-05`, `FS-06`","build and debug multiple layers, evidence, critical gates",SPEC-ONLY
+`CM-107`,DataAnalyst,Spreadsheets and formulas,`DA-01`,"tables, formulas, filtering, types, open/free alternatives",SPEC-ONLY
+`CM-108`,DataAnalyst,Data cleaning,"`DA-02`, `DA-06`","missing values, duplicates, schema, validation rules and lineage",SPEC-ONLY
+`CM-109`,DataAnalyst,SQL filtering,`DA-03`,"SQL filters, expressions, sorting, reuse CS-08 content",SPEC-ONLY
+`CM-110`,DataAnalyst,SQL joins and grain,`DA-04`,"one-to-many joins, row grain, accidental duplication",SPEC-ONLY
+`CM-111`,DataAnalyst,KPI and aggregation,"`DA-05`, `DA-07`","groups, time windows, correct denominator, business objective",SPEC-ONLY
+`CM-112`,DataAnalyst,Descriptive stats,`DA-08`,"sampling, correlations, outliers, uncertainty in business context",SPEC-ONLY
+`CM-113`,DataAnalyst,Visual reasoning,`DA-09`,"chart choice, scales, labels, misleading visualization",SPEC-ONLY
+`CM-114`,DataAnalyst,Reports and dashboards,`DA-10`,"filters, navigable views, clear communication and accessibility",SPEC-ONLY
+`CM-115`,DataAnalyst,Stakeholder communication and privacy,"`DA-11`, `DA-12`","interpret limits, recommendations, consent, minimize data",SPEC-ONLY
+`CM-116`,DataAnalyst,Analyst advanced SQL and capstone,"`DA-13`, `DA-14`","window functions, reproducible analysis and evidence checks",SPEC-ONLY
+`CM-117`,AppliedML,Python numerical data,`ML-01`,"pandas, NumPy, loading, cleaning, reproducibility",SPEC-ONLY
+`CM-118`,AppliedML,ML problem framing,`ML-02`,"features, labels, training, inference, baselines intuition",SPEC-ONLY
+`CM-119`,AppliedML,Dataset split and baseline,"`ML-03`, `ML-04`","time/group split, simple baseline, no leakage",SPEC-ONLY
+`CM-120`,AppliedML,Regression,`ML-05`,"metrics, fit, error, overfitting and generalization",SPEC-ONLY
+`CM-121`,AppliedML,Classification,`ML-06`,"class balance, thresholds, confusion matrix, precision/recall",SPEC-ONLY
+`CM-122`,AppliedML,Validation and safe preprocessing,"`ML-07`, `ML-08`","cross-validation, train-only fit, pipelines, leak prevention",SPEC-ONLY
+`CM-123`,AppliedML,Tuning and model selection,`ML-09`,"validation, tuning, test isolation and failure reports",SPEC-ONLY
+`CM-124`,AppliedML,Error and fairness analysis,`ML-10`,"subgroup limits, error slices, incomplete datasets",SPEC-ONLY
+`CM-125`,AppliedML,Reproducibility and records,`ML-11`,"license, seeds, versions, dataset lineage, model card awareness",SPEC-ONLY
+`CM-126`,AppliedML,Independent ML capstone,`ML-12`,"baseline, pipeline, honest performance and reproducible artifact",SPEC-ONLY
+`CM-127`,AppliedML,Serving and monitoring extensions,"`ML-13`, `ML-14`","inference, bad inputs, shift/drift, bounded resources",SPEC-ONLY

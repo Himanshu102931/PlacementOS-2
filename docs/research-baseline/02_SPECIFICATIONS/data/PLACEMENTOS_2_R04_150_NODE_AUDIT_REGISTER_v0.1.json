@@ -1,0 +1,2726 @@
+{
+  "version": "0.1",
+  "dated": "2026-10-28",
+  "source": "PLACEMENTOS_2_RESEARCH_M2_COMPETENCY_GRAPH_v0.2.md",
+  "method": "static dependency parsing and desk-triage; not expert independent approval or real learner tests",
+  "numbers": {
+    "nodes": 150,
+    "dependency_references": 299,
+    "mandatory_references": 295,
+    "any_of_references": 4,
+    "flagged_nodes": 92,
+    "issues": {
+      "ENTRY_GATE": 74,
+      "SCOPE_SPLIT": 11,
+      "ANY_ROUTE": 5,
+      "PROOF_REWIRE": 1,
+      "DUPLICATE_SCOPE": 1
+    },
+    "priority": {
+      "P1": 52,
+      "P0": 40
+    }
+  },
+  "nodes": [
+    {
+      "competency_id": "DIG-01",
+      "title": "Navigate files folders extensions downloads and safe backups",
+      "source_prerequisites": "—",
+      "mandatory_references": [],
+      "any_of_references": [],
+      "candidate_proof": "Locate save reopen and back up a small source file",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DIG-02",
+      "title": "Use editor terminal and browser developer tools at beginner level",
+      "source_prerequisites": "DIG-01",
+      "mandatory_references": [
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Create run edit and debug a hello-world file with guided help",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Browser/reading exploration need not wait for independent file-management proof.",
+        "proposal": "Just-in-time environment setup for tasks that use editor/terminal; retain tool proof for real-tool assignment."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DIG-03",
+      "title": "Explain URL browser server requests and responsible downloads",
+      "source_prerequisites": "DIG-01",
+      "mandatory_references": [
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Trace a request and identify an unsafe download link",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DIG-04",
+      "title": "Find documentation search responsibly and verify a claim",
+      "source_prerequisites": "DIG-01",
+      "mandatory_references": [
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Locate authoritative docs and cite the relevant answer",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DIG-05",
+      "title": "Recognize common accessibility and digital privacy needs",
+      "source_prerequisites": "DIG-03",
+      "mandatory_references": [
+        "DIG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Identify unsafe sharing and keyboard-inaccessible interactions",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "A student can recognize privacy and accessibility examples without first demonstrating URL/network literacy.",
+        "proposal": "Make introductory safety and access concepts available immediately; embed needed digital examples inline."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "LOG-01",
+      "title": "Trace assignments expressions and outputs one step at a time",
+      "source_prerequisites": "DIG-02",
+      "mandatory_references": [
+        "DIG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Predict and explain outputs of unfamiliar short programs",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Tracing a printed two-line pseudocode example needs no installed editor or terminal.",
+        "proposal": "Allow paper/browser tracing from day one; require editor only for run/debug activity."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "LOG-02",
+      "title": "Apply boolean logic conditions and truth tables",
+      "source_prerequisites": "LOG-01",
+      "mandatory_references": [
+        "LOG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain multi-condition outcomes incl boundary cases",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Simple true/false everyday reasoning can precede variable tracing.",
+        "proposal": "Offer no-code intro; use LOG-01 as recommended support for programming conditions."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "LOG-03",
+      "title": "Decompose a narrative task into inputs operations and outputs",
+      "source_prerequisites": "LOG-01",
+      "mandatory_references": [
+        "LOG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Write a clear step-by-step algorithm from a new scenario",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Breaking a real-world task into steps needs no prior code tracing.",
+        "proposal": "Allow scenario decomposition as an entry root and introduce trace as needed."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "LOG-04",
+      "title": "Debug using a hypothesis small reproduction and a check",
+      "source_prerequisites": "LOG-03",
+      "mandatory_references": [
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Locate cause of a deliberately seeded simple bug",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Debugging observations can be taught on paper/GUI before algorithm decomposition proof.",
+        "proposal": "Separate recognize/test a hypothesis from independent software debugging competency."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "LOG-05",
+      "title": "Specify a test case including boundary and invalid inputs",
+      "source_prerequisites": "LOG-03",
+      "mandatory_references": [
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Design cases not shown in examples",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A student can choose a boundary case for a simple rule without proving algorithm decomposition.",
+        "proposal": "Teach basic cases early; higher-level test design requires demonstrated domain knowledge."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-01",
+      "title": "Perform arithmetic fractions ratios percentages and unit conversions",
+      "source_prerequisites": "DIG-01",
+      "mandatory_references": [
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve contextual numerical problems with explanations",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Ratio and percent exercises do not require file/folder skill.",
+        "proposal": "Make math independently enterable; add calculator/tool setup only for tool-based tasks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-02",
+      "title": "Use algebraic expressions inequalities and functions",
+      "source_prerequisites": "MATH-01",
+      "mandatory_references": [
+        "MATH-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Translate word problem to an equation and solve",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-03",
+      "title": "Explain sets functions relations and discrete logic",
+      "source_prerequisites": "LOG-02,MATH-02",
+      "mandatory_references": [
+        "LOG-02",
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Classify and reason about finite relations and functions",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P1",
+        "finding": "Set intuition, Boolean logic, functions and relations have different entry needs.",
+        "proposal": "Split teachable units and map to shared competency with proof checklist; not every intro needs algebra."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-04",
+      "title": "Use counting probability and conditional probability",
+      "source_prerequisites": "MATH-01,LOG-02",
+      "mandatory_references": [
+        "MATH-01",
+        "LOG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve unseen finite probability task and explain assumptions",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Simple coin/dice probabilities need not wait for programming-style Boolean logic.",
+        "proposal": "Begin with counts and simple events; conditional probability receives additional preparation."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-05",
+      "title": "Calculate mean median variance and interpret distributions",
+      "source_prerequisites": "MATH-01",
+      "mandatory_references": [
+        "MATH-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain summaries and outliers on synthetic data",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-06",
+      "title": "Interpret sampling uncertainty and correlation vs causation",
+      "source_prerequisites": "MATH-04,MATH-05",
+      "mandatory_references": [
+        "MATH-04",
+        "MATH-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Critique an unsupported claim using sampling and confounding",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P1",
+        "finding": "Correlation/causation literacy can begin before formal conditional probability.",
+        "proposal": "Introduce sampling and misleading claims early; require stronger statistics for inferential proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-07",
+      "title": "Perform elementary vector matrix dot-product operations",
+      "source_prerequisites": "MATH-02",
+      "mandatory_references": [
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Compute a small transformation and explain dimensions",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-08",
+      "title": "Explain rate of change and derivatives at conceptual level",
+      "source_prerequisites": "MATH-02",
+      "mandatory_references": [
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Relate simple derivatives to rate of change",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "MATH-09",
+      "title": "Choose confidence intervals or tests and state limitations",
+      "source_prerequisites": "MATH-04,MATH-05,MATH-06",
+      "mandatory_references": [
+        "MATH-04",
+        "MATH-05",
+        "MATH-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Interpret evidence while identifying unsupported conclusions",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-01",
+      "title": "Explain values variables state and control flow language-neutrally",
+      "source_prerequisites": "LOG-01,LOG-02",
+      "mandatory_references": [
+        "LOG-01",
+        "LOG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Trace a pseudocode state machine with branching",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "A day-one variable lesson cannot reasonably require pre-proving both program tracing and truth tables.",
+        "proposal": "Teach variable/assignment with a worked visual trace; only require pertinent concepts for later independent problem."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-02",
+      "title": "Translate a simple algorithm into testable code in a selected language",
+      "source_prerequisites": "LOG-03;ANY:PROG-PY-04,PROG-JS-03",
+      "mandatory_references": [
+        "LOG-03"
+      ],
+      "any_of_references": [
+        "PROG-PY-04",
+        "PROG-JS-03"
+      ],
+      "candidate_proof": "Implement unseen small algorithm and explain choices",
+      "desk_review": {
+        "issue": "ANY_ROUTE",
+        "priority": "P0",
+        "finding": "Original ANY requires Python functions or JS arrays/modules before a learner can translate simple loop-based code.",
+        "proposal": "Replace with language-specific minimal control-flow practice and task-targeted alternatives; functions only when the task uses functions."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-03",
+      "title": "Explain functions parameters returns and modular decomposition",
+      "source_prerequisites": "PROG-02",
+      "mandatory_references": [
+        "PROG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Refactor repetitive code into independently tested functions",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "First function lesson should not demand independent algorithm implementation evidence.",
+        "proposal": "Introduce function calls and simple parameters early; require programming fluency at independent modular refactor assessment."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-04",
+      "title": "Explain mutable data references and copying conceptually",
+      "source_prerequisites": "PROG-03",
+      "mandatory_references": [
+        "PROG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Predict changes when aliases and copies diverge",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-01",
+      "title": "Assign Python variables and evaluate arithmetic/boolean expressions",
+      "source_prerequisites": "PROG-01",
+      "mandatory_references": [
+        "PROG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Trace and write small Python expressions",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "New Python learners should meet variables as an entry point, not only after full generic tracing and Boolean competency.",
+        "proposal": "Inline `PROG-01` concepts into first runnable Python lesson; no hard assessed-gate on intro."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-02",
+      "title": "Use Python strings numbers conversion and input output",
+      "source_prerequisites": "PROG-PY-01",
+      "mandatory_references": [
+        "PROG-PY-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Parse user input with errors and format correct output",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P1",
+        "finding": "Strings/numbers, conversions and user input/error paths are too much for one novice first step.",
+        "proposal": "Teach expression/text basics first; input and conversion later; require appropriate handling for independent proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-03",
+      "title": "Write Python if elif else for and while safely",
+      "source_prerequisites": "PROG-PY-02,LOG-02",
+      "mandatory_references": [
+        "PROG-PY-02",
+        "LOG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve novel branch and loop exercises including edge cases",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Conditionals and loops do not always require prior input/parsing mastery.",
+        "proposal": "Start branches from literals and booleans; user input only when exercise requires it."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-04",
+      "title": "Write Python functions parameters and returns",
+      "source_prerequisites": "PROG-PY-03",
+      "mandatory_references": [
+        "PROG-PY-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Implement and test a two-function task",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-05",
+      "title": "Manipulate strings indices slices and loops",
+      "source_prerequisites": "PROG-PY-03",
+      "mandatory_references": [
+        "PROG-PY-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Produce edge-tested string solutions",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-06",
+      "title": "Use lists tuples dictionaries and sets appropriately",
+      "source_prerequisites": "PROG-PY-05",
+      "mandatory_references": [
+        "PROG-PY-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Choose container and build a simple data transformation",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Lists/dictionaries should not be blocked until the learner proves string slicing/loops.",
+        "proposal": "Introduce lists/maps with simple literals and operations; slicing is a separate extension."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-07",
+      "title": "Read files and JSON and handle missing or malformed data",
+      "source_prerequisites": "PROG-PY-06",
+      "mandatory_references": [
+        "PROG-PY-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Parse supplied safe fixture with appropriate error handling",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-08",
+      "title": "Use exceptions assertions debugging and small unit tests",
+      "source_prerequisites": "PROG-PY-04,LOG-05",
+      "mandatory_references": [
+        "PROG-PY-04",
+        "LOG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Find and fix test failure in supplied source",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-09",
+      "title": "Explain mutability identity scopes and imports",
+      "source_prerequisites": "PROG-PY-06,PROG-PY-04",
+      "mandatory_references": [
+        "PROG-PY-06",
+        "PROG-PY-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Diagnose scope and aliasing bugs from unfamiliar snippets",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-10",
+      "title": "Use modules virtual environments and external docs",
+      "source_prerequisites": "PROG-PY-08,DIG-04",
+      "mandatory_references": [
+        "PROG-PY-08",
+        "DIG-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Run reproducible multi-file project without paid service",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "Modules, venvs and documentation are independent tool ideas; mandatory virtual-env work prevents simple pandas introduction.",
+        "proposal": "Separate imports/modules from package/venv installation; activate environment prep only when external packages required."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-PY-11",
+      "title": "Use classes composition and simple object-oriented design",
+      "source_prerequisites": "PROG-PY-04,PROG-PY-09",
+      "mandatory_references": [
+        "PROG-PY-04",
+        "PROG-PY-09"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Model a small domain and test behavior",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-JS-01",
+      "title": "Write JavaScript variables types and expressions",
+      "source_prerequisites": "PROG-01",
+      "mandatory_references": [
+        "PROG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Predict JS output and fix simple type bugs",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-JS-02",
+      "title": "Write JS conditions loops and functions",
+      "source_prerequisites": "PROG-JS-01",
+      "mandatory_references": [
+        "PROG-JS-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Implement and test small data flow",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-JS-03",
+      "title": "Use JS arrays objects modules and functions",
+      "source_prerequisites": "PROG-JS-02",
+      "mandatory_references": [
+        "PROG-JS-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Transform a collection without hidden support",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P1",
+        "finding": "Arrays/objects/modules/functions at once overbundles novice web scripting.",
+        "proposal": "Teach array and object operations separately; modules just-in-time for multi-file work."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "PROG-JS-04",
+      "title": "Explain promises async await and error handling",
+      "source_prerequisites": "PROG-JS-03,LOG-05",
+      "mandatory_references": [
+        "PROG-JS-03",
+        "LOG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Handle successful and failing asynchronous operations",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-01",
+      "title": "Use Git init add commit diff and status",
+      "source_prerequisites": "DIG-02",
+      "mandatory_references": [
+        "DIG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Commit and inspect a small change; restore a bad edit",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-02",
+      "title": "Use branches and review a change safely",
+      "source_prerequisites": "TOOL-01",
+      "mandatory_references": [
+        "TOOL-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Create branch and explain an accurate diff",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-03",
+      "title": "Create meaningful tests and interpret failures",
+      "source_prerequisites": "LOG-05,PROG-02",
+      "mandatory_references": [
+        "LOG-05",
+        "PROG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Add tests that catch a seeded defect",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Basic prediction/expected-output checks can precede independently coded algorithm.",
+        "proposal": "Provide conceptual test examples early; require meaningful code-based tests at project proof stage."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-04",
+      "title": "Describe issue reproduce debug and communicate resolution",
+      "source_prerequisites": "LOG-04,TOOL-03",
+      "mandatory_references": [
+        "LOG-04",
+        "TOOL-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Write concise reproducible bug report with fix proof",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A clear error report is possible before formal unit tests.",
+        "proposal": "Offer reproduce/describe/debug immediately; later assess automated regression proof separately."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-05",
+      "title": "Use documentation README and project evidence responsibly",
+      "source_prerequisites": "DIG-04,TOOL-01",
+      "mandatory_references": [
+        "DIG-04",
+        "TOOL-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Create reproducible README and avoid unverifiable claims",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A README or honest project explanation does not require a prior Git commit.",
+        "proposal": "Teach setup documentation alongside first project; Git history is optional for initial README."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "TOOL-06",
+      "title": "Recognize dependency secrets licensing and basic supply-chain hygiene",
+      "source_prerequisites": "DIG-03,DIG-05",
+      "mandatory_references": [
+        "DIG-03",
+        "DIG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Identify exposed secret and unsafe dependency/license assumption",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Secrets/download hygiene is valuable before HTTP lessons or network diagrams.",
+        "proposal": "Safety micro-lessons open immediately; advanced supply-chain/license checks remain proof-based."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-01",
+      "title": "Explain representation binary bits bytes memory files and CPU basics",
+      "source_prerequisites": "DIG-01",
+      "mandatory_references": [
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Map data from simple program to storage/memory conceptually",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-02",
+      "title": "Explain process thread scheduling and context switching",
+      "source_prerequisites": "CS-01,PROG-01",
+      "mandatory_references": [
+        "CS-01",
+        "PROG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Reason about OS scheduling scenario with limitations",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Understanding processes in everyday OS examples does not require programming mastery.",
+        "proposal": "Begin process awareness with visual examples, deepen with runnable programs later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-03",
+      "title": "Reason about race conditions locks and deadlock conceptually",
+      "source_prerequisites": "CS-02,LOG-02",
+      "mandatory_references": [
+        "CS-02",
+        "LOG-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Recognize race/deadlock example and mitigation",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-04",
+      "title": "Understand virtual memory files processes and basic OS I/O",
+      "source_prerequisites": "CS-01,CS-02",
+      "mandatory_references": [
+        "CS-01",
+        "CS-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain why process may block while reading file",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-05",
+      "title": "Explain packet network DNS IP ports TCP UDP and HTTPS",
+      "source_prerequisites": "DIG-03,CS-01",
+      "mandatory_references": [
+        "DIG-03",
+        "CS-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Trace web request through DNS transport application",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Basic DNS/HTTPS and request flow can start without binary/memory/CPU proof.",
+        "proposal": "Introduce everyday browser-network flow independently; low-level protocol analysis later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-06",
+      "title": "Apply HTTP request response methods status headers JSON",
+      "source_prerequisites": "CS-05,PROG-01",
+      "mandatory_references": [
+        "CS-05",
+        "PROG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Diagnose a failing GET/POST example from trace",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "Methods/status codes/JSON and full network protocol knowledge have different entry prerequisites.",
+        "proposal": "Intro HTTP with browser trace or fixtures; require deeper CS-05 knowledge only for lower-level networking exercises."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-07",
+      "title": "Explain relational tables keys and referential integrity",
+      "source_prerequisites": "LOG-03",
+      "mandatory_references": [
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Design linked small tables without duplicate identity",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Recognizing tables/keys should not require passing an algorithm decomposition assessment.",
+        "proposal": "Begin with real tables and simple relational examples; formal design proof later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-08",
+      "title": "Write SQL SELECT WHERE ORDER BY LIMIT safely",
+      "source_prerequisites": "CS-07",
+      "mandatory_references": [
+        "CS-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Return expected rows incl null/empty input scenarios",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-09",
+      "title": "Use SQL joins grouping and aggregate reasoning",
+      "source_prerequisites": "CS-08",
+      "mandatory_references": [
+        "CS-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Demonstrate grain-safe join and group by counts",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "JOIN correctness and GROUP BY aggregation are distinct and used at separate points in analytics.",
+        "proposal": "Split instructional units and task-specific checks; retain stable umbrella ID for back-compat pending approved evolution."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-10",
+      "title": "Explain normalization indexes ACID and transactions",
+      "source_prerequisites": "CS-07,CS-09",
+      "mandatory_references": [
+        "CS-07",
+        "CS-09"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Choose schema plus transaction boundary and explain tradeoffs",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "Normalization, indexes and transactions are separate learning objectives; bundling forces advanced topics before schema design.",
+        "proposal": "Split normalization/index/performance/transaction concepts; make first schema exercises depend on CS-07 instead."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-11",
+      "title": "Explain class interface abstraction encapsulation and polymorphism",
+      "source_prerequisites": "PROG-03",
+      "mandatory_references": [
+        "PROG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Compare modular approaches, model simple domain",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-12",
+      "title": "Explain functional requirements testing lifecycle and basic SDLC",
+      "source_prerequisites": "TOOL-03,TOOL-04",
+      "mandatory_references": [
+        "TOOL-03",
+        "TOOL-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Trace requirement to test to bugfix",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Requirements and SDLC awareness do not require previously implementing tests and issue reports.",
+        "proposal": "Expose lifecycle scenarios early; independent QA planning proof can require practical testing."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-13",
+      "title": "Distinguish authentication authorization secrets and privacy",
+      "source_prerequisites": "DIG-05,CS-06",
+      "mandatory_references": [
+        "DIG-05",
+        "CS-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Identify unauthorized data access flaw in scenario",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Password safety, privacy, authentication vs authorization awareness can precede technical HTTP mastery.",
+        "proposal": "Teach conceptual threats independently; code-based authorization needs HTTP/service foundations."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-14",
+      "title": "Recognize responsible AI data bias ethics and data consent",
+      "source_prerequisites": "DIG-05",
+      "mandatory_references": [
+        "DIG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Critique unfair or invalid automation on toy case",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-15",
+      "title": "Describe parallelism distributed systems and failure at awareness level",
+      "source_prerequisites": "CS-02,CS-05",
+      "mandatory_references": [
+        "CS-02",
+        "CS-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain one consistency/failure tradeoff without implementing distributed cluster",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-16",
+      "title": "Recognize UI accessibility and human-computer interaction basics",
+      "source_prerequisites": "DIG-05",
+      "mandatory_references": [
+        "DIG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Evaluate label keyboard and feedback example",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Accessibility concepts can be introduced as soon as HTML elements appear, not after other privacy/network topics.",
+        "proposal": "Teach semantic/keyboard fundamentals alongside first HTML; keep full audit a separate later proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "CS-17",
+      "title": "Distinguish simple system architecture interfaces and component boundaries",
+      "source_prerequisites": "CS-01,CS-06",
+      "mandatory_references": [
+        "CS-01",
+        "CS-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Draw and explain a three-component data flow",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-01",
+      "title": "Analyze common linear collection operations and edge cases",
+      "source_prerequisites": "PROG-02,PROG-03",
+      "mandatory_references": [
+        "PROG-02",
+        "PROG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Implement dynamic collection operation with correct boundaries",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "First array/string reasoning need not wait for function and testable algorithm proof.",
+        "proposal": "Allow array tracing and index examples after minimal selected-language basics; preserve proof for independent implementations."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-02",
+      "title": "Analyze time space complexity for loops nested operations",
+      "source_prerequisites": "DSA-01,MATH-02",
+      "mandatory_references": [
+        "DSA-01",
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Justify order of growth for unseen snippets",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Intuitive running-time growth can be introduced without prior algebraic formalism.",
+        "proposal": "Teach comparisons from simple loops, use algebra when assessing formal complexity bounds."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-03",
+      "title": "Use arrays strings and hash sets/maps for lookup tasks",
+      "source_prerequisites": "DSA-01;ANY:PROG-PY-06,PROG-JS-03",
+      "mandatory_references": [
+        "DSA-01"
+      ],
+      "any_of_references": [
+        "PROG-PY-06",
+        "PROG-JS-03"
+      ],
+      "candidate_proof": "Implement a frequency/lookup task with hidden tests",
+      "desk_review": {
+        "issue": "ANY_ROUTE",
+        "priority": "P1",
+        "finding": "Current language ANY branches conflate basic list use with wider modules/array object competency.",
+        "proposal": "Use specific arrays/maps syntax proof for chosen language; differentiate concept mastery and language mastery."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-04",
+      "title": "Use sorting binary search and invariant reasoning",
+      "source_prerequisites": "DSA-02,DSA-03",
+      "mandatory_references": [
+        "DSA-02",
+        "DSA-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve unseen sorted-search edge cases",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-05",
+      "title": "Apply two pointers sliding window and prefix sums",
+      "source_prerequisites": "DSA-03,DSA-02",
+      "mandatory_references": [
+        "DSA-03",
+        "DSA-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve two pattern variations without hints",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-06",
+      "title": "Implement recursion and base cases safely",
+      "source_prerequisites": "PROG-03,LOG-05",
+      "mandatory_references": [
+        "PROG-03",
+        "LOG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Show stack trace and correct termination",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Recursion can be previewed by diagrams before formal test-case design.",
+        "proposal": "Allow simple recursive traces; require termination reasoning for independent code proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-07",
+      "title": "Use stacks queues and linked list operations",
+      "source_prerequisites": "DSA-01,DSA-06",
+      "mandatory_references": [
+        "DSA-01",
+        "DSA-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Model queue or stack and justify operations",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Stacks and queues can be implemented iteratively; recursion is not a prerequisite.",
+        "proposal": "Remove mandatory DSA-06 gate for stack/queue; linked lists and recursion scenarios can have extra support."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-08",
+      "title": "Traverse and reason about trees and binary search trees",
+      "source_prerequisites": "DSA-06,DSA-07",
+      "mandatory_references": [
+        "DSA-06",
+        "DSA-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Implement tree traversal and handle empty tree",
+      "desk_review": {
+        "issue": "ANY_ROUTE",
+        "priority": "P1",
+        "finding": "Recursive tree traversal is one valid technique but iterative stack/queue alternatives exist.",
+        "proposal": "Allow ANY of recursive or iterative approach at appropriate proof depth; tree intuition needs neither."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-09",
+      "title": "Use heaps priority queues and ordering",
+      "source_prerequisites": "DSA-04,DSA-07",
+      "mandatory_references": [
+        "DSA-04",
+        "DSA-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve top-k and compare alternatives",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-10",
+      "title": "Represent graphs and traverse with BFS DFS",
+      "source_prerequisites": "DSA-07,DSA-06",
+      "mandatory_references": [
+        "DSA-07",
+        "DSA-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Detect connectivity on unfamiliar graph",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "BFS uses a queue, not recursion; DFS can be iterative as well.",
+        "proposal": "Offer graph concepts/BFS with queue and selected-language basics; only require recursion for recursive DFS lessons."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-11",
+      "title": "Analyze greedy choices and identify failed greedy strategies",
+      "source_prerequisites": "DSA-02,DSA-04",
+      "mandatory_references": [
+        "DSA-02",
+        "DSA-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Provide counterexample for invalid greedy choice",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-12",
+      "title": "Use backtracking state exploration with pruning",
+      "source_prerequisites": "DSA-06,DSA-10",
+      "mandatory_references": [
+        "DSA-06",
+        "DSA-10"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve constrained generation task without template copying",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Simple subset-generation backtracking does not require prior graph traversal proof.",
+        "proposal": "Require recursion/state exploration for independent backtracking, not graph algorithms in every task."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-13",
+      "title": "Derive dynamic programming states recurrence and iteration",
+      "source_prerequisites": "DSA-06,DSA-02",
+      "mandatory_references": [
+        "DSA-06",
+        "DSA-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve unseen small recurrence and explain state",
+      "desk_review": {
+        "issue": "ANY_ROUTE",
+        "priority": "P1",
+        "finding": "Many dynamic programming methods can be taught iteratively without recursion.",
+        "proposal": "Recognize recursive memoization OR iterative tabulation proof; require state definition and recurrence at final level."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-14",
+      "title": "Apply bitwise reasoning and representational edge cases",
+      "source_prerequisites": "CS-01,DSA-02",
+      "mandatory_references": [
+        "CS-01",
+        "DSA-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Fix signed/unsigned or bit masking edge case",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DSA-15",
+      "title": "Solve unfamiliar timed mixed interview problems and explain tradeoffs",
+      "source_prerequisites": "DSA-04,DSA-05,DSA-08,DSA-10,DSA-11,DSA-13,TOOL-04",
+      "mandatory_references": [
+        "DSA-04",
+        "DSA-05",
+        "DSA-08",
+        "DSA-10",
+        "DSA-11",
+        "DSA-13",
+        "TOOL-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Complete unseen tasks with timing, tests and explanatory review",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "Seven large hard prerequisites make a general timed practice session inaccessible for otherwise capable students.",
+        "proposal": "Split by recruiter difficulty and problem family; novice timed quiz starts early; D3 mixed advanced assessment retains documented target competencies."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-01",
+      "title": "Compute ratios percentages profit loss and rates under time constraints",
+      "source_prerequisites": "MATH-01,MATH-02",
+      "mandatory_references": [
+        "MATH-01",
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve novel quantitative sets with timing data",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Percent and ratio timing practice does not need full equations/functions proof.",
+        "proposal": "Begin with numeracy; require algebra only for problems involving equations."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-02",
+      "title": "Solve number series time work speed distance and data interpretation",
+      "source_prerequisites": "APT-01,MATH-05",
+      "mandatory_references": [
+        "APT-01",
+        "MATH-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Identify method and estimate reasonableness",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P1",
+        "finding": "Series, work/speed, and data interpretation have different dependencies.",
+        "proposal": "Split exercise families; targeted introductory problems can start separately."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-03",
+      "title": "Solve logical arrangements syllogisms and pattern reasoning",
+      "source_prerequisites": "LOG-02,LOG-03",
+      "mandatory_references": [
+        "LOG-02",
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain why one inference is invalid",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-04",
+      "title": "Understand English passages grammar and verbal reasoning",
+      "source_prerequisites": "DIG-04",
+      "mandatory_references": [
+        "DIG-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Answer unseen comprehension with justification",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "English passages and verbal comprehension do not require documentation-search skills.",
+        "proposal": "Make verbal independent root; digital literacy required only for online test navigation."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-05",
+      "title": "Handle timed mixed aptitude and coding assessment strategy",
+      "source_prerequisites": "APT-01,APT-02,APT-03,APT-04,DSA-03",
+      "mandatory_references": [
+        "APT-01",
+        "APT-02",
+        "APT-03",
+        "APT-04",
+        "DSA-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Calibrated mock with pacing and error categorization",
+      "desk_review": {
+        "issue": "SCOPE_SPLIT",
+        "priority": "P0",
+        "finding": "A single all-domain timed mock blocks first timed practice unless candidate has mastered aptitude plus coding.",
+        "proposal": "Create modality-specific early mocks and mixed overlays only where actually needed."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-06",
+      "title": "Explain code design decisions and technical concepts clearly",
+      "source_prerequisites": "PROG-03,TOOL-04",
+      "mandatory_references": [
+        "PROG-03",
+        "TOOL-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain unfamiliar own code and follow-up question",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Learners can explain two-line code before formal debugging and tests.",
+        "proposal": "Introduce explain-your-work prompts in first lessons; independent code defense escalates with complexity."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-07",
+      "title": "Communicate project evidence and make honest resume claims",
+      "source_prerequisites": "TOOL-05,APT-06",
+      "mandatory_references": [
+        "TOOL-05",
+        "APT-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Answer questions about a tested project without fabrication",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A truthful account of small work should not require established formal interview skill.",
+        "proposal": "Teach evidence honesty alongside first portfolio artifact; professional interview proof later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "APT-08",
+      "title": "Use STAR-like structure and professional collaboration communication",
+      "source_prerequisites": "DIG-04,APT-07",
+      "mandatory_references": [
+        "DIG-04",
+        "APT-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Provide specific credible teamwork example and reflection",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Teamwork reflection must not require a prior coding project or portfolio completion.",
+        "proposal": "Open professional communication scenarios independently; project examples remain later options."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "EXP-01",
+      "title": "Experience building a small accessible static web page",
+      "source_prerequisites": "DIG-02,CS-16",
+      "mandatory_references": [
+        "DIG-02",
+        "CS-16"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Modify real page and decide whether to explore frontend deeper",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "An HTML sampler should not demand independent accessibility/CS proof before first tag.",
+        "proposal": "Provide HTML starter task with one inline accessible pattern; assess only exploratory understanding."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "EXP-02",
+      "title": "Experience querying two related prepared data tables",
+      "source_prerequisites": "CS-08",
+      "mandatory_references": [
+        "CS-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Answer a simple real-world question using SQL",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "SQL exploration that is meant to test interest should not require pre-passing SQL SELECT.",
+        "proposal": "Give a prepared table/query with immediate explanation; recognition-level sampler proof only."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "EXP-03",
+      "title": "Experience a simple API request and response with a scaffold",
+      "source_prerequisites": "CS-06",
+      "mandatory_references": [
+        "CS-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Change endpoint value and observe response/errors",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "An API sampler should not require fully assessed HTTP before first observed response.",
+        "proposal": "Teach request/response vocabulary in the scaffold; no authenticated API or server setup required."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "EXP-04",
+      "title": "Experience a prepared chart and examine misleading presentation",
+      "source_prerequisites": "MATH-05",
+      "mandatory_references": [
+        "MATH-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Interpret a simple chart and spot misleading axis",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "A misleading-axis chart activity does not require prior variance/distribution proof.",
+        "proposal": "Begin chart interpretation with units/axes; statistics deepens later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "EXP-05",
+      "title": "Experience a conceptual classifier without training leakage",
+      "source_prerequisites": "MATH-05,CS-14",
+      "mandatory_references": [
+        "MATH-05",
+        "CS-14"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Identify examples features and unfair inference pitfalls",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Classifying examples conceptually need not require formal stats or full AI ethics proof.",
+        "proposal": "Teach features/labels via a paper/simulated activity; make leakage and fairness follow-up checks, not entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-01",
+      "title": "Structure semantic HTML headings lists links images and forms",
+      "source_prerequisites": "DIG-03,CS-16",
+      "mandatory_references": [
+        "DIG-03",
+        "CS-16"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Build valid structured multi-section HTML from brief",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "HTML beginner should not need a proven HCI/accessibility assessment first.",
+        "proposal": "Start HTML with basic file/browser skills; teach semantic/accessible choices throughout."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-02",
+      "title": "Build accessible forms labels feedback and keyboard focus",
+      "source_prerequisites": "FE-01,DIG-05",
+      "mandatory_references": [
+        "FE-01",
+        "DIG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass keyboard and explicit form accessibility checks",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-03",
+      "title": "Use CSS selectors box model typography and cascade",
+      "source_prerequisites": "FE-01",
+      "mandatory_references": [
+        "FE-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Match reference layout without inline hacks",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-04",
+      "title": "Build responsive Flexbox Grid layout and media queries",
+      "source_prerequisites": "FE-03",
+      "mandatory_references": [
+        "FE-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Demonstrate across mobile and desktop viewports",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-05",
+      "title": "Use JS DOM events and state updates without framework",
+      "source_prerequisites": "FE-01,PROG-JS-03",
+      "mandatory_references": [
+        "FE-01",
+        "PROG-JS-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Build interactive form/list with correct event logic",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "DOM click/toggle interactions do not require JS modules and complex collection transforms first.",
+        "proposal": "Start with selected JS variables/conditions and browser elements; data structures become just-in-time."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-06",
+      "title": "Consume HTTP APIs with fetch promises JSON and errors",
+      "source_prerequisites": "FE-05,PROG-JS-04,CS-06",
+      "mandatory_references": [
+        "FE-05",
+        "PROG-JS-04",
+        "CS-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Show load success empty error states from fixtures",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Fetch/JSON can be introduced in standalone console examples before building DOM UI.",
+        "proposal": "Require async/HTTP essentials for full API exercise, not complete FE-05 UI proof for first fetch lesson."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-07",
+      "title": "Create reusable components and manage component state",
+      "source_prerequisites": "FE-05,FE-04",
+      "mandatory_references": [
+        "FE-05",
+        "FE-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Refactor app into components with reliable state changes",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Component decomposition is independent of already mastering responsive Grid/Flexbox.",
+        "proposal": "Teach components after basic DOM/data flow; accessibility/responsiveness required at outcome proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-08",
+      "title": "Implement forms navigation and client-side data flow",
+      "source_prerequisites": "FE-07,FE-02",
+      "mandatory_references": [
+        "FE-07",
+        "FE-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Create multi-view app with valid state transitions",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-09",
+      "title": "Design loading empty error and retry flows",
+      "source_prerequisites": "FE-06,FE-08",
+      "mandatory_references": [
+        "FE-06",
+        "FE-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass tests for slow offline and malformed API response",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Error/loading states should be taught immediately with API requests, not after full client navigation.",
+        "proposal": "Add first loading/empty/error example to FE-06; keep integrated error handling as FE-09 proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-10",
+      "title": "Perform keyboard and accessible UI audit and repairs",
+      "source_prerequisites": "FE-02,FE-09",
+      "mandatory_references": [
+        "FE-02",
+        "FE-09"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Fix seeded focus labeling and feedback violations",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Keyboard/focus audit can happen on basic static forms before advanced API state skills.",
+        "proposal": "Teach first accessible label and keyboard check beside HTML/forms; retain independent audit as capstone gate."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-11",
+      "title": "Use frontend unit and user-journey tests",
+      "source_prerequisites": "FE-07,TOOL-03",
+      "mandatory_references": [
+        "FE-07",
+        "TOOL-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Tests fail on a seeded regression and pass after repair",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Testing a static form or small function need not follow full component architecture.",
+        "proposal": "Introduce simple tests when first interactive behavior appears, deepen with components later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-12",
+      "title": "Build deploy and document a reproducible client app",
+      "source_prerequisites": "FE-08,TOOL-02,TOOL-05",
+      "mandatory_references": [
+        "FE-08",
+        "TOOL-02",
+        "TOOL-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Serve build safely and describe limitations; free deployment optional",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Local reproducible build/documentation does not need Git branch review competency.",
+        "proposal": "Make local demos valid; deployment hosting optional at zero cost; release process deeper later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-13",
+      "title": "Complete frontend independent accessible responsive API-driven capstone",
+      "source_prerequisites": "FE-04,FE-06,FE-09,FE-10,FE-11,FE-12",
+      "mandatory_references": [
+        "FE-04",
+        "FE-06",
+        "FE-09",
+        "FE-10",
+        "FE-11",
+        "FE-12"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass core functionality, accessibility, error and independent explanation gates",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FE-14",
+      "title": "Measure basic runtime loading/render performance and regressions",
+      "source_prerequisites": "FE-11,FE-12",
+      "mandatory_references": [
+        "FE-11",
+        "FE-12"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Compare simple measured performance before/after improvement",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-01",
+      "title": "Implement server-side route and JSON response in chosen backend language",
+      "source_prerequisites": "CS-06,PROG-03",
+      "mandatory_references": [
+        "CS-06",
+        "PROG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Server handles request and returns valid structured result",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-02",
+      "title": "Design CRUD endpoints methods and status codes",
+      "source_prerequisites": "BE-01,CS-06",
+      "mandatory_references": [
+        "BE-01",
+        "CS-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass endpoint contract tests incl missing item",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-03",
+      "title": "Validate inputs and handle malformed requests safely",
+      "source_prerequisites": "BE-02,LOG-05",
+      "mandatory_references": [
+        "BE-02",
+        "LOG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Reject malformed data with consistent error contract",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-04",
+      "title": "Design relational schema keys constraints and migrations",
+      "source_prerequisites": "CS-07,CS-10",
+      "mandatory_references": [
+        "CS-07",
+        "CS-10"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Build small schema and show referential integrity",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Basic relational schema design should not require advanced indexes/ACID and aggregation proof.",
+        "proposal": "Require table/keys understanding; teach normalization and transactions when project scope needs them."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-05",
+      "title": "Execute parameterized queries and aggregate correctly",
+      "source_prerequisites": "BE-04,CS-09",
+      "mandatory_references": [
+        "BE-04",
+        "CS-09"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prevent injection on string input and return right results",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-06",
+      "title": "Implement password hashing or trusted session-based authentication",
+      "source_prerequisites": "BE-03,CS-13",
+      "mandatory_references": [
+        "BE-03",
+        "CS-13"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prove invalid credentials do not authenticate",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Authentication examples can be introduced without first mastering payload validation.",
+        "proposal": "Teach identity vs permissions early; independent secure auth requires service and input validation proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-07",
+      "title": "Enforce ownership and role-based authorization on every sensitive resource",
+      "source_prerequisites": "BE-05,BE-06",
+      "mandatory_references": [
+        "BE-05",
+        "BE-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prove user A cannot read/update user B's data",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-08",
+      "title": "Use transactions and maintain data consistency on failures",
+      "source_prerequisites": "BE-04,BE-05",
+      "mandatory_references": [
+        "BE-04",
+        "BE-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Roll back deliberately injected mid-update fault",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-09",
+      "title": "Write API integration tests and maintain error coverage",
+      "source_prerequisites": "BE-03,TOOL-03",
+      "mandatory_references": [
+        "BE-03",
+        "TOOL-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Tests prove normal malformed and forbidden flows",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "First API tests may be written before the learner fully masters input validation.",
+        "proposal": "Introduce basic request/response tests at first endpoint, extend to invalid/forbidden cases later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-10",
+      "title": "Use logs debugging and safe error responses",
+      "source_prerequisites": "BE-03,TOOL-04",
+      "mandatory_references": [
+        "BE-03",
+        "TOOL-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Fix seeded bug while avoiding exposure of secrets",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-11",
+      "title": "Handle environment configuration secrets and dependency hygiene",
+      "source_prerequisites": "TOOL-06,BE-06",
+      "mandatory_references": [
+        "TOOL-06",
+        "BE-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prove secrets absent from source and logs",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Never postpone secrets/unsafe config until password authentication.",
+        "proposal": "Introduce secret hygiene at first config/API key example; retain full secret-safe service proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-12",
+      "title": "Make reproducible local/server deployment and health checks",
+      "source_prerequisites": "BE-09,BE-10,BE-11",
+      "mandatory_references": [
+        "BE-09",
+        "BE-10",
+        "BE-11"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Run service from clean config and test health",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A local server restart/health check can occur before full auth and test suite.",
+        "proposal": "Separate local reproducibility from advanced deployment validation; keep final gates for capstone."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "BE-13",
+      "title": "Complete independent documented tested secured data API capstone",
+      "source_prerequisites": "BE-02,BE-04,BE-05,BE-07,BE-08,BE-09,BE-11,BE-12",
+      "mandatory_references": [
+        "BE-02",
+        "BE-04",
+        "BE-05",
+        "BE-07",
+        "BE-08",
+        "BE-09",
+        "BE-11",
+        "BE-12"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass object authorization, correctness, reliability and test gates",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-01",
+      "title": "Integrate verified frontend and backend services over documented API",
+      "source_prerequisites": "FE-08,BE-02",
+      "mandatory_references": [
+        "FE-08",
+        "BE-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Create cross-layer feature with correct contract",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Early integration can use two small functioning pieces instead of requiring advanced client routing.",
+        "proposal": "Use minimal FE data-flow + BE JSON endpoint proof; advanced requirement for independent full-stack outcome."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-02",
+      "title": "Maintain versioned client server error and data contracts",
+      "source_prerequisites": "FE-09,BE-03,FS-01",
+      "mandatory_references": [
+        "FE-09",
+        "BE-03",
+        "FS-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Demonstrate compatible change without breaking client",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-03",
+      "title": "Integrate authentication across frontend and server boundaries",
+      "source_prerequisites": "FE-08,BE-07",
+      "mandatory_references": [
+        "FE-08",
+        "BE-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Enforce auth at server not only visual hiding",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Intro integration authentication may be scaffolded before complete backend authorization expertise.",
+        "proposal": "Allow guided session flow but clearly withhold safe-auth independent credit until BE-07 proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-04",
+      "title": "Write end-to-end tests across frontend API and data storage",
+      "source_prerequisites": "FE-11,BE-09,FS-01",
+      "mandatory_references": [
+        "FE-11",
+        "BE-09",
+        "FS-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Automated user journey detects contract and auth bugs",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-05",
+      "title": "Deploy and debug integrated multi-service application",
+      "source_prerequisites": "FE-12,BE-12,FS-02",
+      "mandatory_references": [
+        "FE-12",
+        "BE-12",
+        "FS-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Reproduce healthy deployment and diagnose failed config",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Integrated app can run locally before frontend and backend are separately deployed.",
+        "proposal": "Accept a reproducible free local run for early integration; later capstone must meet critical checks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "FS-06",
+      "title": "Complete independent full-stack capstone with cross-layer gates",
+      "source_prerequisites": "FE-13,BE-13,FS-03,FS-04,FS-05",
+      "mandatory_references": [
+        "FE-13",
+        "BE-13",
+        "FS-03",
+        "FS-04",
+        "FS-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass UI backend data authorization and integration gates",
+      "desk_review": {
+        "issue": "PROOF_REWIRE",
+        "priority": "P0",
+        "finding": "Hard dependency on entire FE-13 and BE-13 capstones requires two large prior projects, not necessarily two independent skill families.",
+        "proposal": "Require underlying critical FE/BE competencies and FS integration evidence at depth; separate full FE/BE capstone artifacts are not mandatory."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-01",
+      "title": "Use spreadsheet tables formulas filtering and structured references",
+      "source_prerequisites": "MATH-01,DIG-01",
+      "mandatory_references": [
+        "MATH-01",
+        "DIG-01"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Clean simple sheet and verify totals",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-02",
+      "title": "Transform and validate raw tabular data including missing values",
+      "source_prerequisites": "DA-01,MATH-05",
+      "mandatory_references": [
+        "DA-01",
+        "MATH-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Reconcile missing duplicates and inconsistent units",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Data cleaning need not start in spreadsheets specifically.",
+        "proposal": "Offer spreadsheet OR SQL/Python file-based intro, while preserving tool-specific proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-03",
+      "title": "Write SQL filters expressions and sorted queries",
+      "source_prerequisites": "CS-08",
+      "mandatory_references": [
+        "CS-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Answer unseen business record retrieval requests",
+      "desk_review": {
+        "issue": "DUPLICATE_SCOPE",
+        "priority": "P0",
+        "finding": "DA-03 and CS-08 both represent basic SQL filtering; duplicate evidence is a risk.",
+        "proposal": "Use one canonical SQL select competency with analytics contextual task; do not double-credit separately unless assessed distinct meaning."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-04",
+      "title": "Join tables with grain cardinality and duplicate awareness",
+      "source_prerequisites": "DA-03,CS-09",
+      "mandatory_references": [
+        "DA-03",
+        "CS-09"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prevent join-induced metric double counting",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Join cardinality can be introduced independently of a full umbrella SQL grouping competency.",
+        "proposal": "Build targeted joins and match-count exercise; require selected syntax only."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-05",
+      "title": "Aggregate segment cohort or time-window metrics",
+      "source_prerequisites": "DA-04,MATH-05",
+      "mandatory_references": [
+        "DA-04",
+        "MATH-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Define measure and correctly aggregate across groups",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Simple GROUP BY metric can precede joins; DA-04 join gate unnecessarily blocks aggregation.",
+        "proposal": "Split simple aggregation vs multi-table grain-safe metrics; require joins only where appropriate."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-06",
+      "title": "Define validation rules data quality checks and lineage",
+      "source_prerequisites": "DA-02,DA-04",
+      "mandatory_references": [
+        "DA-02",
+        "DA-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Produce repeatable anomaly report with traced source",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Missing values and duplicate checks should be available without relational join expertise.",
+        "proposal": "Teach basic quality checks on one table first, deepen to lineage and cross-table consistency."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-07",
+      "title": "Translate stakeholder question to KPI definition and denominator",
+      "source_prerequisites": "DA-05,LOG-03",
+      "mandatory_references": [
+        "DA-05",
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain numerator denominator grain and ambiguity",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Choosing numerator/denominator should happen before SQL implementation, not after advanced aggregation.",
+        "proposal": "Start with metric definition from prose and table examples, then implement and validate in tool."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-08",
+      "title": "Use descriptive stats sampling and correlation responsibly",
+      "source_prerequisites": "MATH-06,DA-06",
+      "mandatory_references": [
+        "MATH-06",
+        "DA-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Write interpretation avoiding causal overclaim",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Descriptive stats interpretation can begin without formal inference or full data QA.",
+        "proposal": "Separate descriptive summary from inferential uncertainty and causal reasoning."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-09",
+      "title": "Select effective charts and avoid visual misrepresentation",
+      "source_prerequisites": "DA-07,DA-08",
+      "mandatory_references": [
+        "DA-07",
+        "DA-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Produce correct chart and identify misleading alternative",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "A beginner can learn axis/label/chart choice without first completing KPI and uncertainty competencies.",
+        "proposal": "Start chart critique early; advanced stakeholder visualization proof later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-10",
+      "title": "Create dashboard/report with meaningful filters and labels",
+      "source_prerequisites": "DA-09,DA-07",
+      "mandatory_references": [
+        "DA-09",
+        "DA-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Dashboard answers new stakeholder scenario correctly",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-11",
+      "title": "Write honest business recommendation with uncertainty",
+      "source_prerequisites": "DA-07,DA-10",
+      "mandatory_references": [
+        "DA-07",
+        "DA-10"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Memo with findings caveats and next action",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Short recommendation memo can be written before creating a dashboard.",
+        "proposal": "Teach explain/findings/caveats beside first summary; final stakeholder report still verified."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-12",
+      "title": "Apply privacy consent and sensitive data minimization in reporting",
+      "source_prerequisites": "CS-14,DIG-05",
+      "mandatory_references": [
+        "CS-14",
+        "DIG-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Remove identifying columns and justify access controls",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Reporting privacy should be introduced immediately, not after AI ethics.",
+        "proposal": "Offer sensitive-data minimization on first dataset; later privacy proof with report."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-13",
+      "title": "Complete independent reproducible analytics capstone",
+      "source_prerequisites": "DA-06,DA-07,DA-08,DA-10,DA-11,DA-12",
+      "mandatory_references": [
+        "DA-06",
+        "DA-07",
+        "DA-08",
+        "DA-10",
+        "DA-11",
+        "DA-12"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass reconciled metrics and defensible decision memo gates",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "DA-14",
+      "title": "Use SQL windows and intermediate query patterns",
+      "source_prerequisites": "DA-05",
+      "mandatory_references": [
+        "DA-05"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Solve rank/rolling metric with correct partitioning",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-01",
+      "title": "Use Python NumPy pandas and data transformations reproducibly",
+      "source_prerequisites": "PROG-PY-06,PROG-PY-10,DA-02",
+      "mandatory_references": [
+        "PROG-PY-06",
+        "PROG-PY-10",
+        "DA-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Run clean reproducible feature workflow",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "NumPy/pandas onboarding need not require passing virtual environment, files and spreadsheet-cleaning competencies.",
+        "proposal": "Require relevant Python container/indexing basics and just-in-time package setup; spreadsheet skill not a mandatory gate."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-02",
+      "title": "Explain model features targets prediction and learning task",
+      "source_prerequisites": "MATH-05,LOG-03",
+      "mandatory_references": [
+        "MATH-05",
+        "LOG-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Specify label and meaningful baseline on toy task",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Features/labels can be explained with picture examples before stats distributions.",
+        "proposal": "Make conceptual ML primer available immediately; statistical modeling proof later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-03",
+      "title": "Partition data respecting time groups and evaluation protocol",
+      "source_prerequisites": "ML-02,MATH-06",
+      "mandatory_references": [
+        "ML-02",
+        "MATH-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Prevent contamination from train to test",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "First holdout split can be taught before advanced sampling/inference.",
+        "proposal": "Introduce train/test separation early; require time/group-aware splitting for advanced proof."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-04",
+      "title": "Implement constant or simple rule-based baseline before complex model",
+      "source_prerequisites": "ML-02,ML-03",
+      "mandatory_references": [
+        "ML-02",
+        "ML-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Compare baseline with model using appropriate metrics",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Constant baseline can be proposed conceptually before full split protocol mastery.",
+        "proposal": "Teach baseline idea alongside problem framing; independently evaluated baseline still requires sound split."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-05",
+      "title": "Fit and explain regression and overfitting with error metrics",
+      "source_prerequisites": "ML-01,ML-04,MATH-02",
+      "mandatory_references": [
+        "ML-01",
+        "ML-04",
+        "MATH-02"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain model error and failure cases",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-06",
+      "title": "Fit and evaluate classification with threshold reasoning",
+      "source_prerequisites": "ML-01,ML-04,MATH-04",
+      "mandatory_references": [
+        "ML-01",
+        "ML-04",
+        "MATH-04"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Choose confusion-based metric and explain tradeoffs",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-07",
+      "title": "Select and interpret holdout and cross-validation metrics",
+      "source_prerequisites": "ML-05,ML-06,MATH-06",
+      "mandatory_references": [
+        "ML-05",
+        "ML-06",
+        "MATH-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Explain misleading evaluation and choose sound split",
+      "desk_review": {
+        "issue": "ANY_ROUTE",
+        "priority": "P0",
+        "finding": "Original ML-07 requires both regression and classification before teaching evaluation/CV, even if learner does one type.",
+        "proposal": "Use regression OR classification evaluation branch; require metric appropriate to chosen task and split validity."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-08",
+      "title": "Build leakage-safe preprocessing within training pipeline",
+      "source_prerequisites": "ML-01,ML-03,ML-07",
+      "mandatory_references": [
+        "ML-01",
+        "ML-03",
+        "ML-07"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass intentionally leaking preprocessing test",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Safe preprocessing can be taught before full cross-validation mastery.",
+        "proposal": "Teach split-before-fit and train-only transformers early; CV belongs to later model-comparison unit."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-09",
+      "title": "Use tuning and validation without test-set peeking",
+      "source_prerequisites": "ML-07,ML-08",
+      "mandatory_references": [
+        "ML-07",
+        "ML-08"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Separate validation tuning and final test correctly",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-10",
+      "title": "Perform error analysis and describe fairness limitations",
+      "source_prerequisites": "ML-07,CS-14",
+      "mandatory_references": [
+        "ML-07",
+        "CS-14"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Analyze failure slices and identify risk of biased use",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Fairness and error case awareness can be introduced before quantitative model evaluation.",
+        "proposal": "Expose qualitative case critiques early; advanced quantitative subgroup analysis needs metrics."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-11",
+      "title": "Record reproducibility data licenses experiment and model versions",
+      "source_prerequisites": "ML-09,TOOL-05,DA-12",
+      "mandatory_references": [
+        "ML-09",
+        "TOOL-05",
+        "DA-12"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Reproduce result and state data limitations",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P0",
+        "finding": "Reproducible datasets/seeds/provenance matter before any tuning; ML-09 prerequisite places them too late.",
+        "proposal": "Teach reproducibility with first notebook; advance to full experiment registration later."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-12",
+      "title": "Complete independent applied ML capstone on safe dataset",
+      "source_prerequisites": "ML-04,ML-08,ML-09,ML-10,ML-11",
+      "mandatory_references": [
+        "ML-04",
+        "ML-08",
+        "ML-09",
+        "ML-10",
+        "ML-11"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Pass leakage, baseline, reproducibility, honesty and error-analysis gates",
+      "desk_review": {
+        "issue": "NO_SPECIFIC_OBJECTION",
+        "priority": "P2",
+        "finding": "No high-confidence prerequisite defect identified in this desk audit; pedagogy and proof gate remain unvalidated.",
+        "proposal": "Treat current edges as possible demonstration/recommended relationships, not compulsory lesson entry locks."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-13",
+      "title": "Deploy simple inference artifact with bounded resource and inputs",
+      "source_prerequisites": "ML-12,BE-03",
+      "mandatory_references": [
+        "ML-12",
+        "BE-03"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Validate inference inputs and show safe model update",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "A simple inference demo need not require full independent modeling capstone.",
+        "proposal": "Allow demonstrative safe input/outputs early; standalone engineering proof remains advanced."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    },
+    {
+      "competency_id": "ML-14",
+      "title": "Monitor drift errors and performance on new samples",
+      "source_prerequisites": "ML-13,DA-06",
+      "mandatory_references": [
+        "ML-13",
+        "DA-06"
+      ],
+      "any_of_references": [],
+      "candidate_proof": "Detect shifted input distribution and explain response",
+      "desk_review": {
+        "issue": "ENTRY_GATE",
+        "priority": "P1",
+        "finding": "Drift visualizations can be studied from prepared examples without deploying a model.",
+        "proposal": "Introduce conceptual drift scenarios before serving; real monitoring outcome requires runnable deployment."
+      },
+      "status": "PROPOSAL_ONLY_NO_APPROVAL"
+    }
+  ]
+}

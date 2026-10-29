@@ -1,0 +1,428 @@
+﻿proposed_unit_id,family_or_parent,proposed_learning_objective,related_competencies,proposed_evidence_method_or_status,material_status
+`CM-001-L01`,Foundations / `CM-001` File and device literacy,Locate and organize a project folder on a computer,`DIG-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-001-L02`,Foundations / `CM-001` File and device literacy,"Recognize filenames, extensions and misleading file types",`DIG-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-001-L03`,Foundations / `CM-001` File and device literacy,"Copy, rename and back up a small project safely",`DIG-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-002-L01`,"Foundations / `CM-002` Editor, terminal and browser orientation","Distinguish editor, shell, runtime and browser",`DIG-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-002-L02`,"Foundations / `CM-002` Editor, terminal and browser orientation",Navigate a folder using an authorized terminal,`DIG-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-002-L03`,"Foundations / `CM-002` Editor, terminal and browser orientation",Find a file and interpret its absolute and relative paths,`DIG-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-002-L04`,"Foundations / `CM-002` Editor, terminal and browser orientation",Inspect a webpage with browser developer tools,`DIG-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-003-L01`,Foundations / `CM-003` Web and online safety,"Explain URLs, domains, protocols and site origins","`DIG-03`, `DIG-05`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-003-L02`,Foundations / `CM-003` Web and online safety,"Recognize risky downloads, permissions and phishing prompts","`DIG-03`, `DIG-05`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-003-L03`,Foundations / `CM-003` Web and online safety,Explain what data a browser and a website may retain,"`DIG-03`, `DIG-05`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-004-L01`,Foundations / `CM-004` Documentation and reliable search,Find official documentation for a technical problem,`DIG-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-004-L02`,Foundations / `CM-004` Documentation and reliable search,Compare claims with original sources and version dates,`DIG-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-004-L03`,Foundations / `CM-004` Documentation and reliable search,Verify an AI-generated instruction without trusting it blindly,`DIG-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-005-L01`,Foundations / `CM-005` Execution tracing and state,Trace sequential variable assignments by hand,`LOG-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-005-L02`,Foundations / `CM-005` Execution tracing and state,Predict outputs after arithmetic and string operations,`LOG-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-005-L03`,Foundations / `CM-005` Execution tracing and state,Explain state changes in a short program,`LOG-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-006-L01`,Foundations / `CM-006` Boolean and conditional reasoning,Evaluate Boolean operators and comparison cases,`LOG-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-006-L02`,Foundations / `CM-006` Boolean and conditional reasoning,Draw a truth table for combined conditions,`LOG-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-006-L03`,Foundations / `CM-006` Boolean and conditional reasoning,Trace nested conditional branches and edge inputs,`LOG-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-007-L01`,Foundations / `CM-007` Problem decomposition,"Define inputs, outputs and constraints for a simple task",`LOG-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-007-L02`,Foundations / `CM-007` Problem decomposition,Decompose a task into smaller deterministic steps,`LOG-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-007-L03`,Foundations / `CM-007` Problem decomposition,Write and check language-neutral pseudocode,`LOG-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-008-L01`,Foundations / `CM-008` Debugging and edge-case thinking,Reproduce a mistake and distinguish error categories,"`LOG-04`, `LOG-05`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-008-L02`,Foundations / `CM-008` Debugging and edge-case thinking,"Choose boundary, empty and invalid-input tests","`LOG-04`, `LOG-05`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-008-L03`,Foundations / `CM-008` Debugging and edge-case thinking,Change one hypothesis at a time and document the fix,"`LOG-04`, `LOG-05`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-009-L01`,Math / `CM-009` Numeracy and percentages,"Operate with fractions, signed numbers and decimals",`MATH-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-009-L02`,Math / `CM-009` Numeracy and percentages,Compute and interpret ratios and proportions,`MATH-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-009-L03`,Math / `CM-009` Numeracy and percentages,Explain percentage change and percentage points,`MATH-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-009-L04`,Math / `CM-009` Numeracy and percentages,Convert units and check magnitude,`MATH-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-010-L01`,Math / `CM-010` Algebra and functions,Solve single-variable and simultaneous equations,`MATH-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-010-L02`,Math / `CM-010` Algebra and functions,Interpret inequalities and their solution ranges,`MATH-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-010-L03`,Math / `CM-010` Algebra and functions,Relate a function table to a graph,`MATH-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-010-L04`,Math / `CM-010` Algebra and functions,Apply algebra to a quantitative word problem,`MATH-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-011-L01`,Math / `CM-011` Discrete reasoning,Represent simple problems using sets and relations,`MATH-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-011-L02`,Math / `CM-011` Discrete reasoning,Translate plain-language claims into Boolean logic,`MATH-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-011-L03`,Math / `CM-011` Discrete reasoning,"Distinguish examples, counterexamples and informal proofs",`MATH-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-012-L01`,Math / `CM-012` Counting and probability,Count arrangements and selections without double counting,`MATH-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-012-L02`,Math / `CM-012` Counting and probability,Model events and compute elementary probabilities,`MATH-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-012-L03`,Math / `CM-012` Counting and probability,Calculate conditional probability and explain assumptions,`MATH-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-013-L01`,Math / `CM-013` Data descriptions,"Calculate mean, median, mode and spread",`MATH-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-013-L02`,Math / `CM-013` Data descriptions,Recognize outliers and shape in charts,`MATH-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-013-L03`,Math / `CM-013` Data descriptions,Compare distributions without misleading summary statistics,`MATH-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-014-L01`,Math / `CM-014` Statistical conclusions,"Identify populations, samples and selection bias","`MATH-06`, `MATH-09`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-014-L02`,Math / `CM-014` Statistical conclusions,Interpret uncertainty and confidence intervals cautiously,"`MATH-06`, `MATH-09`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-014-L03`,Math / `CM-014` Statistical conclusions,"Distinguish correlation, hypothesis claims and causality","`MATH-06`, `MATH-09`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-015-L01`,Math / `CM-015` Linear algebra for ML,Represent vectors and matrices with compatible dimensions,`MATH-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-015-L02`,Math / `CM-015` Linear algebra for ML,Compute basic products and vector operations,`MATH-07`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-015-L03`,Math / `CM-015` Linear algebra for ML,Interpret geometric transformations used in data models,`MATH-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-016-L01`,Math / `CM-016` Change and calculus awareness,Explain slopes and rates of change from graphs,`MATH-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-016-L02`,Math / `CM-016` Change and calculus awareness,Use derivative intuition to reason about optimization,`MATH-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-016-L03`,Math / `CM-016` Change and calculus awareness,Recognize cases requiring advanced calculus beyond introduction,`MATH-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-017-L01`,Programming / `CM-017` Program semantics in any chosen language,"Distinguish values, variables, expressions and state","`PROG-01`, `PROG-04`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-017-L02`,Programming / `CM-017` Program semantics in any chosen language,"Trace selection, iteration and function calls in a chosen language","`PROG-01`, `PROG-04`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-017-L03`,Programming / `CM-017` Program semantics in any chosen language,"Explain mutability, aliasing and references with examples","`PROG-01`, `PROG-04`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-018-L01`,Programming / `CM-018` Algorithms as code,Convert pseudocode into a callable function,"`PROG-02`, `PROG-03`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-018-L02`,Programming / `CM-018` Algorithms as code,"Design inputs, outputs and return values","`PROG-02`, `PROG-03`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-018-L03`,Programming / `CM-018` Algorithms as code,"Break an algorithm into named, testable subprocedures","`PROG-02`, `PROG-03`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-019-L01`,Python / `CM-019` Python first run and expressions,Verify a trusted Python interpreter and run a first script,`PROG-PY-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-019-L02`,Python / `CM-019` Python first run and expressions,"Evaluate Python literals, variables and expressions",`PROG-PY-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-019-L03`,Python / `CM-019` Python first run and expressions,Read console output and distinguish save from run,`PROG-PY-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-020-L01`,Python / `CM-020` Python strings and input,Create and transform strings using indexing and methods,`PROG-PY-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-020-L02`,Python / `CM-020` Python strings and input,Convert textual input to numbers safely,`PROG-PY-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-020-L03`,Python / `CM-020` Python strings and input,Handle missing and invalid user input,`PROG-PY-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-021-L01`,Python / `CM-021` Branches and loops,"Trace if, elif and else decisions",`PROG-PY-03`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-021-L02`,Python / `CM-021` Branches and loops,Implement for loops over bounded collections,`PROG-PY-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-021-L03`,Python / `CM-021` Branches and loops,Implement while loops and avoid infinite termination errors,`PROG-PY-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-021-L04`,Python / `CM-021` Branches and loops,Compare nested loop state on small inputs,`PROG-PY-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-022-L01`,Python / `CM-022` Functions and modular tasks,Define functions with parameters and return results,`PROG-PY-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-022-L02`,Python / `CM-022` Functions and modular tasks,Explain local variables and call scope at beginner level,`PROG-PY-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-022-L03`,Python / `CM-022` Functions and modular tasks,Refactor repeated program logic into functions,`PROG-PY-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-023-L01`,Python / `CM-023` Sequences and text,Index and slice sequences safely,`PROG-PY-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-023-L02`,Python / `CM-023` Sequences and text,Traverse and transform a list or string,`PROG-PY-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-023-L03`,Python / `CM-023` Sequences and text,Identify and repair off-by-one errors,`PROG-PY-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-024-L01`,Python / `CM-024` Collections and lookup,"Choose lists, tuples, sets and dictionaries appropriately",`PROG-PY-06`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-024-L02`,Python / `CM-024` Collections and lookup,"Perform lookup, mutation and counting tasks",`PROG-PY-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-024-L03`,Python / `CM-024` Collections and lookup,Explain missing-key and duplicate-value behavior,`PROG-PY-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-025-L01`,Python / `CM-025` Files and JSON data,Read and write UTF-8 text safely,`PROG-PY-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-025-L02`,Python / `CM-025` Files and JSON data,Serialize and deserialize simple JSON data,`PROG-PY-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-025-L03`,Python / `CM-025` Files and JSON data,"Handle absent files, malformed JSON and paths",`PROG-PY-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-026-L01`,"Python / `CM-026` Testing, exceptions and debugging",Read Python tracebacks and isolate the failing statement,`PROG-PY-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-026-L02`,"Python / `CM-026` Testing, exceptions and debugging",Write assertions for normal and edge cases,`PROG-PY-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-026-L03`,"Python / `CM-026` Testing, exceptions and debugging",Catch expected exceptions without hiding bugs,`PROG-PY-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-027-L01`,"Python / `CM-027` Scope, identity and imports",Explain local versus enclosing or global name lookup,`PROG-PY-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-027-L02`,"Python / `CM-027` Scope, identity and imports",Trace aliasing and mutable-object behavior,`PROG-PY-09`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-027-L03`,"Python / `CM-027` Scope, identity and imports",Import a module and locate its documentation,`PROG-PY-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-028-L01`,Python / `CM-028` Modules and isolated environments,Create and activate a project virtual environment,`PROG-PY-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-028-L02`,Python / `CM-028` Modules and isolated environments,Install a package from a trusted source with version awareness,`PROG-PY-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-028-L03`,Python / `CM-028` Modules and isolated environments,Reproduce an environment from documented dependencies,`PROG-PY-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-029-L01`,Python / `CM-029` Python OOP introduction,Define a class with meaningful state and methods,`PROG-PY-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-029-L02`,Python / `CM-029` Python OOP introduction,"Compare composition, inheritance and plain functions",`PROG-PY-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-029-L03`,Python / `CM-029` Python OOP introduction,Test class behavior without unnecessary abstraction,`PROG-PY-11`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-030-L01`,JavaScript / `CM-030` JavaScript first principles,Run JavaScript in a browser developer console,`PROG-JS-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-030-L02`,JavaScript / `CM-030` JavaScript first principles,"Compare declarations, values and type conversions",`PROG-JS-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-030-L03`,JavaScript / `CM-030` JavaScript first principles,Explain equality behavior with representative cases,`PROG-JS-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-031-L01`,JavaScript / `CM-031` JavaScript program control,Implement conditions and loops in JavaScript,`PROG-JS-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-031-L02`,JavaScript / `CM-031` JavaScript program control,Design a function with parameters and return values,`PROG-JS-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-031-L03`,JavaScript / `CM-031` JavaScript program control,Debug typical JavaScript errors and unintended coercion,`PROG-JS-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-032-L01`,"JavaScript / `CM-032` Arrays, objects and modules",Transform arrays without accidental mutation,`PROG-JS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-032-L02`,"JavaScript / `CM-032` Arrays, objects and modules",Represent related fields in objects,`PROG-JS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-032-L03`,"JavaScript / `CM-032` Arrays, objects and modules",Split and import JavaScript code using modules,`PROG-JS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-033-L01`,JavaScript / `CM-033` Async operations,Explain asynchronous requests and promise states,`PROG-JS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-033-L02`,JavaScript / `CM-033` Async operations,Use async and await with successful and failing operations,`PROG-JS-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-033-L03`,JavaScript / `CM-033` Async operations,Implement error and loading transitions,`PROG-JS-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-034-L01`,Engineering / `CM-034` Version-control basics,Inspect Git status and changes before committing,`TOOL-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-034-L02`,Engineering / `CM-034` Version-control basics,Create a local commit and inspect history,`TOOL-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-034-L03`,Engineering / `CM-034` Version-control basics,Undo a safe local change without erasing unrelated work,`TOOL-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-035-L01`,Engineering / `CM-035` Branches and reviewed changes,Create and switch branches for isolated changes,`TOOL-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-035-L02`,Engineering / `CM-035` Branches and reviewed changes,Explain a pull request review and merge conflict,`TOOL-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-035-L03`,Engineering / `CM-035` Branches and reviewed changes,Practice non-destructive branch recovery,`TOOL-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-036-L01`,Engineering / `CM-036` Executable testing and diagnosis,Write small deterministic automated tests,"`TOOL-03`, `TOOL-04`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-036-L02`,Engineering / `CM-036` Executable testing and diagnosis,Reproduce and isolate a failing test,"`TOOL-03`, `TOOL-04`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-036-L03`,Engineering / `CM-036` Executable testing and diagnosis,Create an actionable bug report with expected versus actual behavior,"`TOOL-03`, `TOOL-04`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-037-L01`,Engineering / `CM-037` Documentation and responsible projects,Write a README with setup and reproduction steps,`TOOL-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-037-L02`,Engineering / `CM-037` Documentation and responsible projects,"Explain project decisions, trade-offs and limitations",`TOOL-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-037-L03`,Engineering / `CM-037` Documentation and responsible projects,Prepare honest evidence for a project demonstration,`TOOL-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-038-L01`,"Engineering / `CM-038` Secrets, dependency hygiene and licenses",Keep secrets outside source control and logs,`TOOL-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-038-L02`,"Engineering / `CM-038` Secrets, dependency hygiene and licenses",Identify risky dependency and license assumptions,`TOOL-06`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-038-L03`,"Engineering / `CM-038` Secrets, dependency hygiene and licenses",Explain safe attribution and third-party asset reuse,`TOOL-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-039-L01`,CS-Core / `CM-039` Computer representation,Represent numbers and text as bits and bytes,`CS-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-039-L02`,CS-Core / `CM-039` Computer representation,"Compare CPU, RAM, storage and basic instruction execution",`CS-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-039-L03`,CS-Core / `CM-039` Computer representation,Convert storage units and reason about encoding,`CS-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-040-L01`,CS-Core / `CM-040` Processes and scheduling,"Distinguish processes, threads and programs",`CS-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-040-L02`,CS-Core / `CM-040` Processes and scheduling,Trace a simple scheduling timeline,`CS-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-040-L03`,CS-Core / `CM-040` Processes and scheduling,Explain context switching and scheduling trade-offs,`CS-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-041-L01`,CS-Core / `CM-041` Concurrency and deadlock,Illustrate race conditions with interleaved steps,`CS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-041-L02`,CS-Core / `CM-041` Concurrency and deadlock,Compare locking and critical sections,`CS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-041-L03`,CS-Core / `CM-041` Concurrency and deadlock,Diagnose deadlock using a wait-for graph,`CS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-042-L01`,"CS-Core / `CM-042` Memory, files and I/O",Explain virtual memory and address spaces,`CS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-042-L02`,"CS-Core / `CM-042` Memory, files and I/O",Interpret file permissions and process I/O,`CS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-042-L03`,"CS-Core / `CM-042` Memory, files and I/O",Compare buffered I/O and storage access scenarios,`CS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-043-L01`,CS-Core / `CM-043` Networking foundations,Trace DNS resolution and an IP-based connection,`CS-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-043-L02`,CS-Core / `CM-043` Networking foundations,Compare TCP and UDP for concrete use cases,`CS-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-043-L03`,CS-Core / `CM-043` Networking foundations,"Explain ports, routing and HTTPS protection at a basic level",`CS-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-044-L01`,CS-Core / `CM-044` HTTP communication,"Trace an HTTP request, response and headers",`CS-06`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-044-L02`,CS-Core / `CM-044` HTTP communication,Select methods and status codes for typical actions,`CS-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-044-L03`,CS-Core / `CM-044` HTTP communication,"Debug missing resources, malformed JSON and network errors",`CS-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-045-L01`,CS-Core / `CM-045` Relational structure,"Identify rows, columns, keys and table grain",`CS-07`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-045-L02`,CS-Core / `CM-045` Relational structure,Explain NULL and referential integrity,`CS-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-045-L03`,CS-Core / `CM-045` Relational structure,Find duplicate keys and inconsistent relationships,`CS-07`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-046-L01`,CS-Core / `CM-046` SQL foundations,Write SELECT and WHERE queries on prepared data,`CS-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-046-L02`,CS-Core / `CM-046` SQL foundations,"Handle NULL, ordering and limiting results",`CS-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-046-L03`,CS-Core / `CM-046` SQL foundations,Predict SQL output for edge-case records,`CS-08`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-047-L01`,CS-Core / `CM-047` Joins and aggregation,Build joins and predict row multiplication,`CS-09`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-047-L02`,CS-Core / `CM-047` Joins and aggregation,Aggregate at the correct grain with GROUP BY,`CS-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-047-L03`,CS-Core / `CM-047` Joins and aggregation,Distinguish WHERE and HAVING in grouped queries,`CS-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-048-L01`,CS-Core / `CM-048` DB design and transactions,Normalize a simple relational schema,`CS-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-048-L02`,CS-Core / `CM-048` DB design and transactions,Explain index trade-offs with a query example,`CS-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-048-L03`,CS-Core / `CM-048` DB design and transactions,Trace ACID properties and transaction anomalies,`CS-10`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-049-L01`,CS-Core / `CM-049` OOP principles,Explain abstraction and encapsulation with code,`CS-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-049-L02`,CS-Core / `CM-049` OOP principles,Compare composition and inheritance,`CS-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-049-L03`,CS-Core / `CM-049` OOP principles,Reason about polymorphism and interface contracts,`CS-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-050-L01`,CS-Core / `CM-050` Requirements and SDLC,Elicit requirements and identify acceptance criteria,`CS-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-050-L02`,CS-Core / `CM-050` Requirements and SDLC,Map change impact across files or services,`CS-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-050-L03`,CS-Core / `CM-050` Requirements and SDLC,"Compare iterative testing, delivery and maintenance stages",`CS-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-051-L01`,CS-Core / `CM-051` Security and privacy,"Distinguish authentication, authorization and identity",`CS-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-051-L02`,CS-Core / `CM-051` Security and privacy,Identify insecure storage and exposed secrets,`CS-13`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-051-L03`,CS-Core / `CM-051` Security and privacy,Explain safe data handling and common web risks,`CS-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-052-L01`,CS-Core / `CM-052` Responsible AI,Identify data provenance and consent concerns,`CS-14`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-052-L02`,CS-Core / `CM-052` Responsible AI,Discuss bias and evaluation limitations of AI outputs,`CS-14`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-052-L03`,CS-Core / `CM-052` Responsible AI,Design a human-verifiable AI-assisted workflow,`CS-14`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-053-L01`,CS-Core / `CM-053` Distributed-system awareness,Recognize concurrency and partial network failure,`CS-15`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-053-L02`,CS-Core / `CM-053` Distributed-system awareness,Explain replication and consistency trade-offs,`CS-15`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-053-L03`,CS-Core / `CM-053` Distributed-system awareness,Reason about retries and idempotency at introduction level,`CS-15`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-054-L01`,CS-Core / `CM-054` Human-computer interaction,Observe a user journey for accessibility obstacles,`CS-16`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-054-L02`,CS-Core / `CM-054` Human-computer interaction,Compare error states and actionable recovery guidance,`CS-16`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-054-L03`,CS-Core / `CM-054` Human-computer interaction,"Evaluate labels, focus order and usability assumptions",`CS-16`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-055-L01`,CS-Core / `CM-055` Architecture literacy,Draw a component and data-flow diagram,`CS-17`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-055-L02`,CS-Core / `CM-055` Architecture literacy,"Describe boundaries, inputs, outputs and dependencies",`CS-17`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-055-L03`,CS-Core / `CM-055` Architecture literacy,Compare maintainability trade-offs between alternative designs,`CS-17`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-056-L01`,DSA / `CM-056` Collections and complexity,Compare core data structure operations and costs,"`DSA-01`, `DSA-02`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-056-L02`,DSA / `CM-056` Collections and complexity,Estimate time and space for simple loops,"`DSA-01`, `DSA-02`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-056-L03`,DSA / `CM-056` Collections and complexity,Relate input growth to asymptotic notation,"`DSA-01`, `DSA-02`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-057-L01`,"DSA / `CM-057` Arrays, strings and hashing",Traverse arrays and strings with boundaries,`DSA-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-057-L02`,"DSA / `CM-057` Arrays, strings and hashing",Solve frequency and hash lookup problems,`DSA-03`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-057-L03`,"DSA / `CM-057` Arrays, strings and hashing",Explain complexity and collision-related assumptions,`DSA-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-058-L01`,DSA / `CM-058` Sorting and binary search,Compare elementary sort strategies,`DSA-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-058-L02`,DSA / `CM-058` Sorting and binary search,Trace binary search and its sorted-data invariant,`DSA-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-058-L03`,DSA / `CM-058` Sorting and binary search,Fix common off-by-one binary-search variants,`DSA-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-059-L01`,DSA / `CM-059` Two pointers and windows,Use two pointers to narrow a search space,`DSA-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-059-L02`,DSA / `CM-059` Two pointers and windows,Apply a sliding window to a sequence,`DSA-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-059-L03`,DSA / `CM-059` Two pointers and windows,Compute prefix sums and explain correctness,`DSA-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-060-L01`,DSA / `CM-060` Recursion,Trace recursive calls and base cases,`DSA-06`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-060-L02`,DSA / `CM-060` Recursion,Explain recursion stack frames and termination,`DSA-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-060-L03`,DSA / `CM-060` Recursion,Convert a simple recursion to iteration,`DSA-06`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-061-L01`,"DSA / `CM-061` Lists, stacks and queues",Implement stack and queue operations,`DSA-07`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-061-L02`,"DSA / `CM-061` Lists, stacks and queues",Use linked structures and explain pointer updates,`DSA-07`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-061-L03`,"DSA / `CM-061` Lists, stacks and queues",Solve a task using FIFO or LIFO behavior,`DSA-07`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-062-L01`,DSA / `CM-062` Trees,Traverse binary trees in multiple orders,`DSA-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-062-L02`,DSA / `CM-062` Trees,Maintain BST ordering through searches,`DSA-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-062-L03`,DSA / `CM-062` Trees,"Reason about depth, balance and empty-tree cases",`DSA-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-063-L01`,DSA / `CM-063` Heaps and priority,Implement heap insertion and extraction conceptually,`DSA-09`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-063-L02`,DSA / `CM-063` Heaps and priority,Use a priority queue for ordered processing,`DSA-09`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-063-L03`,DSA / `CM-063` Heaps and priority,Compare heap selection with sorting alternatives,`DSA-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-064-L01`,DSA / `CM-064` Graphs and traversal,Represent graphs as adjacency lists,`DSA-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-064-L02`,DSA / `CM-064` Graphs and traversal,Implement BFS with a queue and visited structure,`DSA-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-064-L03`,DSA / `CM-064` Graphs and traversal,Implement DFS with explicit stack or recursion,`DSA-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-064-L04`,DSA / `CM-064` Graphs and traversal,Diagnose traversal cycles and disconnected components,`DSA-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-065-L01`,DSA / `CM-065` Greedy design,Choose a plausible greedy ordering,`DSA-11`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-065-L02`,DSA / `CM-065` Greedy design,Construct counterexamples to greedy proposals,`DSA-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-065-L03`,DSA / `CM-065` Greedy design,Explain an exchange argument on a simple example,`DSA-11`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-066-L01`,DSA / `CM-066` Backtracking and search,Model a state tree for combinational search,`DSA-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-066-L02`,DSA / `CM-066` Backtracking and search,Apply pruning without omitting valid solutions,`DSA-12`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-066-L03`,DSA / `CM-066` Backtracking and search,Analyze branching and memory trade-offs,`DSA-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-067-L01`,DSA / `CM-067` Dynamic programming,Define a dynamic-programming state and recurrence,`DSA-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-067-L02`,DSA / `CM-067` Dynamic programming,Compare memoization and tabulation,`DSA-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-067-L03`,DSA / `CM-067` Dynamic programming,Recognize overlapping subproblems and invalid state design,`DSA-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-068-L01`,DSA / `CM-068` Bitwise and representation,"Trace bitwise AND, OR, XOR and shifts",`DSA-14`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-068-L02`,DSA / `CM-068` Bitwise and representation,Use bit masks for set membership,`DSA-14`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-068-L03`,DSA / `CM-068` Bitwise and representation,Reason about signed integer and width boundaries,`DSA-14`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-069-L01`,DSA / `CM-069` Mixed unfamiliar interviews,Analyze an unseen mixed-pattern coding question,`DSA-15`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-069-L02`,DSA / `CM-069` Mixed unfamiliar interviews,Explain a solution with complexity and counterexamples,`DSA-15`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-069-L03`,DSA / `CM-069` Mixed unfamiliar interviews,Practice optional timed coding under documented conditions,`DSA-15`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-070-L01`,Placement / `CM-070` Arithmetic aptitude,"Compute ratios, averages and percent changes",`APT-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-070-L02`,Placement / `CM-070` Arithmetic aptitude,"Solve profit, loss, discounts and interest problems",`APT-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-070-L03`,Placement / `CM-070` Arithmetic aptitude,Compare shortcut methods with mathematically justified methods,`APT-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-070-L04`,Placement / `CM-070` Arithmetic aptitude,Solve mixtures and weighted-average cases,`APT-01`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-071-L01`,Placement / `CM-071` Applied aptitude and interpretation,Solve work-rate and combined-work questions,`APT-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-071-L02`,Placement / `CM-071` Applied aptitude and interpretation,"Solve speed, distance and time questions",`APT-02`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-071-L03`,Placement / `CM-071` Applied aptitude and interpretation,Interpret multi-table charts and data sets,`APT-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-071-L04`,Placement / `CM-071` Applied aptitude and interpretation,Analyze numeric series and patterns,`APT-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-072-L01`,Placement / `CM-072` Logical reasoning,Represent arrangements as explicit constraints,`APT-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-072-L02`,Placement / `CM-072` Logical reasoning,Solve syllogisms and logical deductions,`APT-03`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-072-L03`,Placement / `CM-072` Logical reasoning,Distinguish valid inference from plausible guessing,`APT-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-072-L04`,Placement / `CM-072` Logical reasoning,Practice multi-step reasoning puzzles,`APT-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-073-L01`,Placement / `CM-073` Verbal ability,Find claims and evidence in reading passages,`APT-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-073-L02`,Placement / `CM-073` Verbal ability,Choose grammar and sentence-correction alternatives,`APT-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-073-L03`,Placement / `CM-073` Verbal ability,Infer context-sensitive word meanings,`APT-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-073-L04`,Placement / `CM-073` Verbal ability,Summarize an argument without adding unsupported facts,`APT-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-074-L01`,Placement / `CM-074` Mock screening strategy,Distinguish untimed learning from timed simulation,`APT-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-074-L02`,Placement / `CM-074` Mock screening strategy,Review section-specific errors without inflated scores,`APT-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-074-L03`,Placement / `CM-074` Mock screening strategy,Plan aptitude and coding time allocation,`APT-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-074-L04`,Placement / `CM-074` Mock screening strategy,Identify accommodations and test-condition limits,`APT-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-075-L01`,Placement / `CM-075` Technical communication,Explain a programming solution aloud or in writing,`APT-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-075-L02`,Placement / `CM-075` Technical communication,Compare technical design alternatives clearly,`APT-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-075-L03`,Placement / `CM-075` Technical communication,Describe debugging evidence and uncertainty,`APT-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-076-L01`,Placement / `CM-076` Resume and portfolio evidence,Prepare a factually defensible resume entry,`APT-07`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-076-L02`,Placement / `CM-076` Resume and portfolio evidence,"Show project setup, screenshots and test artifacts",`APT-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-076-L03`,Placement / `CM-076` Resume and portfolio evidence,Explain personal contributions and AI assistance honestly,`APT-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-077-L01`,Placement / `CM-077` Interviews and teamwork,Structure an interview example using a situation/task/action/result pattern,`APT-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-077-L02`,Placement / `CM-077` Interviews and teamwork,Practice listening and clarifying questions,`APT-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-077-L03`,Placement / `CM-077` Interviews and teamwork,Participate respectfully in a group discussion,`APT-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-077-L04`,Placement / `CM-077` Interviews and teamwork,Explain eligibility checks and safe job-application practices,`APT-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-078-L01`,Exploration / `CM-078` Try a web page,Build a small semantic HTML page,`EXP-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-078-L02`,Exploration / `CM-078` Try a web page,Style and preview the page in a browser,`EXP-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-078-L03`,Exploration / `CM-078` Try a web page,Explain and revise a visible accessibility issue,`EXP-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-079-L01`,Exploration / `CM-079` Try real SQL,Load prepared tables and make a first SQL query,`EXP-02`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-079-L02`,Exploration / `CM-079` Try real SQL,Join two prepared tables and predict duplicates,`EXP-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-079-L03`,Exploration / `CM-079` Try real SQL,Explain why returned rows are correct,`EXP-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-080-L01`,Exploration / `CM-080` Try HTTP/API,Send a safe sample HTTP request,`EXP-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-080-L02`,Exploration / `CM-080` Try HTTP/API,"Inspect a response status, headers and JSON",`EXP-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-080-L03`,Exploration / `CM-080` Try HTTP/API,Explain a failed request and next diagnostic step,`EXP-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-081-L01`,Exploration / `CM-081` Try a chart,Choose a chart for a simple comparison,`EXP-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-081-L02`,Exploration / `CM-081` Try a chart,Identify truncated axes and misleading labels,`EXP-04`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-081-L03`,Exploration / `CM-081` Try a chart,Write a cautious finding based on plotted data,`EXP-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-082-L01`,Exploration / `CM-082` Try ML concepts,"Identify features, targets and training data",`EXP-05`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-082-L02`,Exploration / `CM-082` Try ML concepts,Compare a trivial baseline with model predictions,`EXP-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-082-L03`,Exploration / `CM-082` Try ML concepts,Explain what test leakage means conceptually,`EXP-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-083-L01`,Frontend / `CM-083` Semantic HTML,Use semantic headings and landmark structure,`FE-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-083-L02`,Frontend / `CM-083` Semantic HTML,Build a labeled form with appropriate control types,`FE-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-083-L03`,Frontend / `CM-083` Semantic HTML,"Add meaningful links, lists and image alternatives",`FE-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-084-L01`,Frontend / `CM-084` Accessible controls and focus,Implement keyboard-accessible controls,"`FE-02`, `FE-10`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-084-L02`,Frontend / `CM-084` Accessible controls and focus,Trace and repair focus order and visibility,"`FE-02`, `FE-10`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-084-L03`,Frontend / `CM-084` Accessible controls and focus,Verify accessible labels and error messages,"`FE-02`, `FE-10`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-085-L01`,Frontend / `CM-085` CSS basics and typography,"Explain cascade, specificity and inheritance",`FE-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-085-L02`,Frontend / `CM-085` CSS basics and typography,Construct layouts using the CSS box model,`FE-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-085-L03`,Frontend / `CM-085` CSS basics and typography,Style readable text and responsive spacing,`FE-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-086-L01`,Frontend / `CM-086` Responsive design,Build a flexible Flexbox layout,`FE-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-086-L02`,Frontend / `CM-086` Responsive design,Build a Grid layout and prevent overflow,`FE-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-086-L03`,Frontend / `CM-086` Responsive design,Test a page at narrow widths and zoom,`FE-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-087-L01`,Frontend / `CM-087` Browser interactivity,Select and update DOM elements safely,`FE-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-087-L02`,Frontend / `CM-087` Browser interactivity,Handle events and derive visible state,`FE-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-087-L03`,Frontend / `CM-087` Browser interactivity,Explain the flow from input through event to output,`FE-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-088-L01`,Frontend / `CM-088` Fetch and API failure,Fetch JSON and present valid results,`FE-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-088-L02`,Frontend / `CM-088` Fetch and API failure,"Design loading, empty and retry states",`FE-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-088-L03`,Frontend / `CM-088` Fetch and API failure,Handle HTTP and network failure without misleading UI,`FE-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-089-L01`,Frontend / `CM-089` Components and UI state,Decompose a UI into components,"`FE-07`, `FE-08`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-089-L02`,Frontend / `CM-089` Components and UI state,Validate form values and show targeted errors,"`FE-07`, `FE-08`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-089-L03`,Frontend / `CM-089` Components and UI state,Manage navigation and shared UI state consistently,"`FE-07`, `FE-08`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-090-L01`,Frontend / `CM-090` All application states,"Represent loading, empty, unauthorized and offline states",`FE-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-090-L02`,Frontend / `CM-090` All application states,Build a retry route without losing input,`FE-09`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-090-L03`,Frontend / `CM-090` All application states,Check focus and screen-reader announcements after errors,`FE-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-091-L01`,Frontend / `CM-091` Testing and performance,Test UI units and critical user journeys,"`FE-11`, `FE-14`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-091-L02`,Frontend / `CM-091` Testing and performance,Measure and explain a performance regression,"`FE-11`, `FE-14`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-091-L03`,Frontend / `CM-091` Testing and performance,Verify keyboard and accessible usage in a test plan,"`FE-11`, `FE-14`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-092-L01`,Frontend / `CM-092` Deployment and independent capstone,Build and deploy a small static frontend safely,"`FE-12`, `FE-13`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-092-L02`,Frontend / `CM-092` Deployment and independent capstone,Prepare frontend project documentation and tests,"`FE-12`, `FE-13`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-092-L03`,Frontend / `CM-092` Deployment and independent capstone,Complete an independently explainable accessible frontend capstone,"`FE-12`, `FE-13`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-093-L01`,Backend / `CM-093` HTTP services and CRUD,Create a small HTTP endpoint and JSON response,"`BE-01`, `BE-02`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-093-L02`,Backend / `CM-093` HTTP services and CRUD,Implement CRUD resource operations,"`BE-01`, `BE-02`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-093-L03`,Backend / `CM-093` HTTP services and CRUD,Choose correct HTTP statuses and response contracts,"`BE-01`, `BE-02`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-094-L01`,Backend / `CM-094` Input validation and errors,Validate malformed and missing request inputs,`BE-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-094-L02`,Backend / `CM-094` Input validation and errors,"Return safe, useful errors without revealing secrets",`BE-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-094-L03`,Backend / `CM-094` Input validation and errors,Test negative cases against a boundary schema,`BE-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-095-L01`,Backend / `CM-095` Relational schemas and migration,Design relational keys and constraints for an API,`BE-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-095-L02`,Backend / `CM-095` Relational schemas and migration,Write a safe schema migration,`BE-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-095-L03`,Backend / `CM-095` Relational schemas and migration,Explain rollback and compatibility after a schema change,`BE-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-096-L01`,Backend / `CM-096` Parameterized SQL and reporting,Use parameterized SQL against untrusted inputs,`BE-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-096-L02`,Backend / `CM-096` Parameterized SQL and reporting,Write grouped reporting queries without wrong grain,`BE-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-096-L03`,Backend / `CM-096` Parameterized SQL and reporting,Inspect a simple query plan and indexing trade-off,`BE-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-097-L01`,Backend / `CM-097` Authentication,Explain authentication and session lifecycles,`BE-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-097-L02`,Backend / `CM-097` Authentication,Store password verifier data safely in principle,`BE-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-097-L03`,Backend / `CM-097` Authentication,Test login and logout boundary cases,`BE-06`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-098-L01`,Backend / `CM-098` Resource authorization,Enforce resource ownership on server requests,`BE-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-098-L02`,Backend / `CM-098` Resource authorization,Test an unauthorized object-ID substitution,`BE-07`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-098-L03`,Backend / `CM-098` Resource authorization,Explain difference between UI hiding and server authorization,`BE-07`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-099-L01`,Backend / `CM-099` Transactions and consistency,Group data changes within transactions,`BE-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-099-L02`,Backend / `CM-099` Transactions and consistency,Reproduce a partial-failure consistency bug,`BE-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-099-L03`,Backend / `CM-099` Transactions and consistency,Reason about safe retries and idempotency,`BE-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-100-L01`,Backend / `CM-100` API testing and observability,Write API integration tests with isolated fixtures,"`BE-09`, `BE-10`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-100-L02`,Backend / `CM-100` API testing and observability,Record diagnostic logs without leaking personal data,"`BE-09`, `BE-10`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-100-L03`,Backend / `CM-100` API testing and observability,Trace a failed request across services,"`BE-09`, `BE-10`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-101-L01`,"Backend / `CM-101` Secrets, deployment and maintenance",Load configuration from environment secrets,"`BE-11`, `BE-12`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-101-L02`,"Backend / `CM-101` Secrets, deployment and maintenance",Define a basic health check and deployment procedure,"`BE-11`, `BE-12`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-101-L03`,"Backend / `CM-101` Secrets, deployment and maintenance",Explain safe rollback and incident triage,"`BE-11`, `BE-12`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-102-L01`,Backend / `CM-102` Independent secured API capstone,Define a secure API capstone's acceptance criteria,`BE-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-102-L02`,Backend / `CM-102` Independent secured API capstone,Implement and test its critical workflows,`BE-13`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-102-L03`,Backend / `CM-102` Independent secured API capstone,Demonstrate security negative tests and explain the design,`BE-13`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-103-L01`,FullStack / `CM-103` Client/API integration,Define frontend-backend request and response contracts,"`FS-01`, `FS-02`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-103-L02`,FullStack / `CM-103` Client/API integration,Integrate a client with a real API endpoint,"`FS-01`, `FS-02`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-103-L03`,FullStack / `CM-103` Client/API integration,Handle version mismatches and error propagation,"`FS-01`, `FS-02`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-104-L01`,FullStack / `CM-104` Cross-layer authentication,Compare cookie session and token approaches,`FS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-104-L02`,FullStack / `CM-104` Cross-layer authentication,Enforce server-side authorization for cross-layer features,`FS-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-104-L03`,FullStack / `CM-104` Cross-layer authentication,Test expired and unauthorized sessions in the UI and API,`FS-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-105-L01`,FullStack / `CM-105` End-to-end testing,Design one end-to-end browser-API-database test,`FS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-105-L02`,FullStack / `CM-105` End-to-end testing,Isolate test data and restore state,`FS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-105-L03`,FullStack / `CM-105` End-to-end testing,Diagnose cross-layer failures from reproducible evidence,`FS-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-106-L01`,FullStack / `CM-106` Deployment and integrated capstone,Deploy an integrated small application,"`FS-05`, `FS-06`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-106-L02`,FullStack / `CM-106` Deployment and integrated capstone,Diagnose partial failures across frontend and API,"`FS-05`, `FS-06`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-106-L03`,FullStack / `CM-106` Deployment and integrated capstone,Build and explain a secure independently evaluated full-stack capstone,"`FS-05`, `FS-06`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-107-L01`,DataAnalyst / `CM-107` Spreadsheets and formulas,Use a free spreadsheet tool and create a clean table,`DA-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-107-L02`,DataAnalyst / `CM-107` Spreadsheets and formulas,Apply formulas and filtering to structured data,`DA-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-107-L03`,DataAnalyst / `CM-107` Spreadsheets and formulas,Validate data types and missing-cell behavior,`DA-01`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-108-L01`,DataAnalyst / `CM-108` Data cleaning,Detect and explain duplicate or missing records,"`DA-02`, `DA-06`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-108-L02`,DataAnalyst / `CM-108` Data cleaning,Apply a documented data-cleaning rule,"`DA-02`, `DA-06`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-108-L03`,DataAnalyst / `CM-108` Data cleaning,Record source lineage and validation results,"`DA-02`, `DA-06`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-109-L01`,DataAnalyst / `CM-109` SQL filtering,Filter and sort data in SQL,`DA-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-109-L02`,DataAnalyst / `CM-109` SQL filtering,Apply safe calculated expressions and NULL conditions,`DA-03`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-109-L03`,DataAnalyst / `CM-109` SQL filtering,Reuse shared SQL foundation exercises at analyst depth,`DA-03`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-110-L01`,DataAnalyst / `CM-110` SQL joins and grain,Recognize table grain before joining,`DA-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-110-L02`,DataAnalyst / `CM-110` SQL joins and grain,Investigate one-to-many row multiplication,`DA-04`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-110-L03`,DataAnalyst / `CM-110` SQL joins and grain,Repair a join that inflates a KPI,`DA-04`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-111-L01`,DataAnalyst / `CM-111` KPI and aggregation,Define business metrics and correct denominators,"`DA-05`, `DA-07`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-111-L02`,DataAnalyst / `CM-111` KPI and aggregation,Aggregate by meaningful time windows,"`DA-05`, `DA-07`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-111-L03`,DataAnalyst / `CM-111` KPI and aggregation,Explain how filtering changes an analytic KPI,"`DA-05`, `DA-07`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-112-L01`,DataAnalyst / `CM-112` Descriptive stats,Use descriptive statistics to compare cohorts,`DA-08`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-112-L02`,DataAnalyst / `CM-112` Descriptive stats,Distinguish correlation and causation in a report,`DA-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-112-L03`,DataAnalyst / `CM-112` Descriptive stats,Explain sampling limitations and outliers,`DA-08`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-113-L01`,DataAnalyst / `CM-113` Visual reasoning,Choose a graph type for an analytic question,`DA-09`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-113-L02`,DataAnalyst / `CM-113` Visual reasoning,Detect misleading scales and truncated axes,`DA-09`,unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-113-L03`,DataAnalyst / `CM-113` Visual reasoning,"Improve captions, labels and nonvisual descriptions",`DA-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-114-L01`,DataAnalyst / `CM-114` Reports and dashboards,Build a navigable multi-view report,`DA-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-114-L02`,DataAnalyst / `CM-114` Reports and dashboards,Apply accessible filters without breaking metrics,`DA-10`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-114-L03`,DataAnalyst / `CM-114` Reports and dashboards,Present a concise stakeholder summary,`DA-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-115-L01`,DataAnalyst / `CM-115` Stakeholder communication and privacy,Explain uncertainty and limitations to stakeholders,"`DA-11`, `DA-12`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-115-L02`,DataAnalyst / `CM-115` Stakeholder communication and privacy,Minimize personal data in an analysis,"`DA-11`, `DA-12`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-115-L03`,DataAnalyst / `CM-115` Stakeholder communication and privacy,Propose an ethical evidence-supported recommendation,"`DA-11`, `DA-12`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-116-L01`,DataAnalyst / `CM-116` Analyst advanced SQL and capstone,Use a window function for row-aware analysis,"`DA-13`, `DA-14`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-116-L02`,DataAnalyst / `CM-116` Analyst advanced SQL and capstone,Validate an advanced SQL finding independently,"`DA-13`, `DA-14`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-116-L03`,DataAnalyst / `CM-116` Analyst advanced SQL and capstone,Deliver a reproducible analyst capstone with a defensible KPI,"`DA-13`, `DA-14`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-117-L01`,AppliedML / `CM-117` Python numerical data,Load and inspect tabular data with Python,`ML-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-117-L02`,AppliedML / `CM-117` Python numerical data,Apply NumPy and pandas operations appropriately,`ML-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-117-L03`,AppliedML / `CM-117` Python numerical data,Save reproducible data-cleaning and environment steps,`ML-01`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-118-L01`,AppliedML / `CM-118` ML problem framing,"Translate a question into features, targets and evaluation",`ML-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-118-L02`,AppliedML / `CM-118` ML problem framing,Explain training versus prediction,`ML-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-118-L03`,AppliedML / `CM-118` ML problem framing,Design a trivial baseline and its limitations,`ML-02`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-119-L01`,AppliedML / `CM-119` Dataset split and baseline,Create train-test splits suited to data grouping or time,"`ML-03`, `ML-04`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-119-L02`,AppliedML / `CM-119` Dataset split and baseline,Measure a baseline before model selection,"`ML-03`, `ML-04`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-119-L03`,AppliedML / `CM-119` Dataset split and baseline,Demonstrate why leakage changes reported performance,"`ML-03`, `ML-04`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-120-L01`,AppliedML / `CM-120` Regression,Train and interpret a basic regression model,`ML-05`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-120-L02`,AppliedML / `CM-120` Regression,Compare numerical regression metrics,`ML-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-120-L03`,AppliedML / `CM-120` Regression,Diagnose overfitting and generalization problems,`ML-05`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-121-L01`,AppliedML / `CM-121` Classification,Train a simple classification model,`ML-06`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-121-L02`,AppliedML / `CM-121` Classification,Interpret confusion matrices and class imbalance,`ML-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-121-L03`,AppliedML / `CM-121` Classification,"Compare precision, recall and threshold choices",`ML-06`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-122-L01`,AppliedML / `CM-122` Validation and safe preprocessing,Apply cross-validation correctly,"`ML-07`, `ML-08`",practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-122-L02`,AppliedML / `CM-122` Validation and safe preprocessing,Fit transformations within training-only pipelines,"`ML-07`, `ML-08`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-122-L03`,AppliedML / `CM-122` Validation and safe preprocessing,Find and repair common preprocessing leakage bugs,"`ML-07`, `ML-08`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-123-L01`,AppliedML / `CM-123` Tuning and model selection,Separate tuning data from the final test set,`ML-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-123-L02`,AppliedML / `CM-123` Tuning and model selection,Compare candidate models with a justified criterion,`ML-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-123-L03`,AppliedML / `CM-123` Tuning and model selection,Document unsuccessful trials and model-selection uncertainty,`ML-09`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-124-L01`,AppliedML / `CM-124` Error and fairness analysis,Analyze model errors by subgroup,`ML-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-124-L02`,AppliedML / `CM-124` Error and fairness analysis,Explain dataset coverage and fairness limitations,`ML-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-124-L03`,AppliedML / `CM-124` Error and fairness analysis,Present uncertainty without unwarranted deployment claims,`ML-10`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-125-L01`,AppliedML / `CM-125` Reproducibility and records,"Record data rights, versions and provenance",`ML-11`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-125-L02`,AppliedML / `CM-125` Reproducibility and records,Reproduce training outcomes with controlled randomness,`ML-11`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-125-L03`,AppliedML / `CM-125` Reproducibility and records,Create an honest concise model documentation record,`ML-11`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-126-L01`,AppliedML / `CM-126` Independent ML capstone,State acceptance criteria for an ML capstone,`ML-12`,explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-126-L02`,AppliedML / `CM-126` Independent ML capstone,Train and evaluate a leakage-safe baseline and final model,`ML-12`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-126-L03`,AppliedML / `CM-126` Independent ML capstone,Deliver reproducible artifacts and defend model limitations,`ML-12`,practical artifact + observed or self-reported verification separated,OUTLINE_ONLY
+`CM-127-L01`,AppliedML / `CM-127` Serving and monitoring extensions,Demonstrate a safe inference interface for known inputs,"`ML-13`, `ML-14`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CM-127-L02`,AppliedML / `CM-127` Serving and monitoring extensions,Detect invalid inputs and monitor simple data shift,"`ML-13`, `ML-14`",unfamiliar worked response + correctness and reasoning rubric,OUTLINE_ONLY
+`CM-127-L03`,AppliedML / `CM-127` Serving and monitoring extensions,Distinguish optional serving and drift work from first-capstone requirements,"`ML-13`, `ML-14`",explanation/comparison + novel scenario or counterexample,OUTLINE_ONLY
+`CG-01-S01`,Gap supplement / `CG-01`,Compare supported Windows/macOS/Linux setup routes,"`DIG-01`, `DIG-02`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-01-S02`,Gap supplement / `CG-01`,Resolve blocked installs without reducing device security,`DIG-02`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-02-S03`,Gap supplement / `CG-02`,"Classify install, syntax, runtime, logic and permission errors","`LOG-04`, `PROG-PY-08`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-03-S04`,Gap supplement / `CG-03`,Repair signed-number and fraction misconceptions,`MATH-01`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-04-S05`,Gap supplement / `CG-04`,Solve compound interest and successive percentage applications,`APT-01`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-05-S06`,Gap supplement / `CG-05`,Interpret verbal analogies and sentence-order puzzles,`APT-04`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-06-S07`,Gap supplement / `CG-06`,Practice listening and summarizing a spoken explanation,"`APT-06`, `APT-08`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-06-S08`,Gap supplement / `CG-06`,Describe a project clearly to a nontechnical interviewer,`APT-06`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-07-S09`,Gap supplement / `CG-07`,Use monotonic stack and interval patterns on unfamiliar problems,`DSA-15`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-07-S10`,Gap supplement / `CG-07`,Distinguish graph shortest-path and traversal problems,"`DSA-10`, `DSA-15`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-08-S11`,Gap supplement / `CG-08`,Explain loop invariants with a counterexample and proof sketch,"`MATH-03`, `DSA-04`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-09-S12`,Gap supplement / `CG-09`,Diagnose an OS scheduling or deadlock scenario,"`CS-02`, `CS-03`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-10-S13`,Gap supplement / `CG-10`,Troubleshoot a failed DNS/TLS/HTTP request safely,"`CS-05`, `CS-06`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-11-S14`,Gap supplement / `CG-11`,Analyze a transaction isolation anomaly,`CS-10`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-12-S15`,Gap supplement / `CG-12`,Implement a small interface contract in one supported language,`CS-11`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-13-S16`,Gap supplement / `CG-13`,Compare current company eligibility rules to personal circumstances without predicting selection,`APT-07`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-13-S17`,Gap supplement / `CG-13`,Identify fraudulent recruitment payments or requests,`APT-08`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-14-S18`,Gap supplement / `CG-14`,Review a capstone against noncompensable criteria,`TOOL-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-15-S19`,Gap supplement / `CG-15`,Choose next learning steps after multiple career samplers,"`EXP-01`, `EXP-05`",`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-16-S20`,Gap supplement / `CG-16`,Repair a keyboard-inaccessible form,`FE-02`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-17-S21`,Gap supplement / `CG-17`,Test asynchronous UI error and cancellation cases,`FE-06`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-18-S22`,Gap supplement / `CG-18`,Run a harmless object-level authorization negative test in an isolated API,`BE-07`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-19-S23`,Gap supplement / `CG-19`,Trace cross-layer failure and recovery without data loss,`FS-04`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-20-S24`,Gap supplement / `CG-20`,Compare KPI definitions using an independent data fixture,`DA-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-21-S25`,Gap supplement / `CG-21`,Diagnose data leakage in an applied ML pipeline,`ML-08`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-22-S26`,Gap supplement / `CG-22`,Explain when model serving and drift monitoring become necessary,`ML-13`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-23-S27`,Gap supplement / `CG-23`,"Recognize regular expressions, automata and language acceptors conceptually",`CS-17`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-23-S28`,Gap supplement / `CG-23`,"Explain compiler lexing, parsing and basic execution stages",`CS-17`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-24-S29`,Gap supplement / `CG-24`,Compare an algorithm implementation in two chosen languages without demanding both,`DSA-03`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-25-S30`,Gap supplement / `CG-25`,Explain the difference between untimed mastery and timed screening results,`APT-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-26-S31`,Gap supplement / `CG-26`,Explain a nonvisual algorithm trace using accessible text,`TOOL-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-27-S32`,Gap supplement / `CG-27`,Resume a laptop coding task from mobile reading without claiming execution,`DIG-02`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-28-S33`,Gap supplement / `CG-28`,Complete a delayed retrieval practice using an unfamiliar question,`APT-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-29-S34`,Gap supplement / `CG-29`,Trace an old exercise attempt to its original content revision,`TOOL-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
+`CG-30-S35`,Gap supplement / `CG-30`,"Measure research, drafting, test, review and rework time on a complete lesson",`TOOL-05`,`GAP_OUTLINE_ONLY`,GAP_OUTLINE_ONLY
