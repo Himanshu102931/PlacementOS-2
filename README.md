@@ -1,75 +1,81 @@
-# React + TypeScript + Vite
+# PlacementOS 2.0
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A research-driven learning and placement preparation platform for computer science students.**
 
-Currently, two official plugins are available:
+PlacementOS 2.0 aims to help learners strengthen their computer science foundations, develop practical skills, explore career directions, and prepare for assessments and interviews.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The platform is being developed from scratch, using original structured teaching content and evidence-aware learning progress.
 
-## React Compiler
+> **Project status:** Early development. The environment foundation is verified; learner-facing product functionality is not yet implemented. This repository is private and is not production-ready.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Product Principles
 
-## Expanding the ESLint configuration
+- General CS Foundations without forcing an early career choice
+- Structured, original, non-AI learner-facing teaching
+- Progressive learning and practical problem-solving
+- Placement preparation alongside foundational education
+- Honest separation of verified, assisted, and self-reported progress
+- Local-first learner data and privacy-conscious architecture
+- Accessible, responsive, and original interface design
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Technology Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Area | Technology |
+| --- | --- |
+| Frontend | React 19, TypeScript |
+| Build | Vite 8 |
+| Testing | Vitest, React Testing Library |
+| Code quality | ESLint |
+| Version control | Git and GitHub |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Additional libraries will be selected as development requirements become concrete.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
 
+Requirements: Node.js 24.x and npm.
+
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL displayed by Vite.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Development Checks
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run test
+npm run lint
+npm run build
 ```
+
+## Repository Structure
+
+- `src/` - Application code and automated tests
+- `public/` - Public assets and branding
+- `docs/PROJECT_STATUS.md` - Current verified project status
+- `docs/research-baseline/` - Preserved planning and research specifications
+- `.agents/skills/` - Development-agent skills and procedures
+- `AGENTS.md` - Project-wide agent instructions
+
+## Development Roadmap
+
+1. **M1 - Environment foundation:** Complete (30 October 2026).
+2. **M2 - First learning experience:** Original UI, navigation, curriculum entry, and learner interaction.
+3. **Later milestones:** Curriculum expansion, assessment, evidence-aware progress, persistence, quality assurance, and release preparation.
+
+Scope and acceptance criteria are governed by the development master and approved project decisions.
+
+## Project Documentation
+
+- [Current Project Status](docs/PROJECT_STATUS.md)
+- [Development Master Plan](docs/research-baseline/01_MASTER_PLAN/PLACEMENTOS2_DEVELOPMENT_MASTER_v1.0.md)
+- [Architecture Contract](docs/research-baseline/02_SPECIFICATIONS/ARCHITECTURE_AND_DATA_CONTRACT.md)
+- [Curriculum Contract](docs/research-baseline/02_SPECIFICATIONS/CURRICULUM_AND_TEACHING_CONTRACT.md)
+- [Agent Operating Rules](AGENTS.md)
+
+The curriculum inventories describe planning structure, not completed or published lessons.
+
+## Repository Policy
+
+This is a private development repository. Changes are reviewed, tested, and committed at meaningful milestones. Secrets, private learner data, generated outputs, and unrelated project files must not be committed.

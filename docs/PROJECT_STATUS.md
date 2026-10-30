@@ -1,6 +1,6 @@
-﻿# PlacementOS 2.0 — Live Project Status
+# PlacementOS 2.0 — Live Project Status
 
-Updated: 2026-10-29
+Updated: 2026-10-30
 
 ## Project identity
 - Name: PlacementOS 2.0
@@ -23,6 +23,18 @@ Updated: 2026-10-29
 - First commit: 16d8ad4
 - First commit pushed to private GitHub repository
 
+## M1 Environment Foundation - Verified 2026-10-30
+- Independent private repository initialized and synchronized.
+- Research baseline imported and version-controlled.
+- Root AGENTS.md created with project operating rules.
+- Seven project-owned skills structurally validated.
+- Vercel React Best Practices installed.
+- Web Design Guidelines not installed; evaluation deferred.
+- Vitest, Testing Library, and jsdom configured.
+- Two automated tests passed across two test files.
+- ESLint and production build passed.
+- Application features and production lessons are not yet implemented.
+- M1 environment foundation verified and ready for its consolidated checkpoint.
 ## Research baseline
 - Location: docs/research-baseline/
 - Active planning files imported: 14
@@ -45,11 +57,11 @@ Updated: 2026-10-29
 - Prefer free and open-source tools.
 - Avoid unapproved services, costs, and deployments.
 
-## Still pending
-- Current agent instructions and workspace rules
-- Antigravity project-owned skills
+## Development work remaining
+- Agent compliance verification during first development task
+- Optional external web-design skill review (deferred)
 - Final architecture review and design foundation
-- Test infrastructure and continuous integration
+- Continuous integration and browser E2E testing (development phase)
 - Curriculum content schema and quality checks
 - Original PlacementOS 2.0 branding and app icon
 - First integrated product development milestone
