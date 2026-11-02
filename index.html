@@ -1,13 +1,61 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>placementos-2</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="PlacementOS 2.0 — A structured, non-AI learning platform for computer science foundations and career preparation." />
+  <title>PlacementOS 2.0 — CS Foundations &amp; Career Preparation</title>
+  <script>
+    (function () {
+      var storedFamily = 'studio';
+      var storedMode = 'system';
+      try {
+        if (typeof window !== 'undefined') {
+          var params = new URLSearchParams(window.location.search);
+          var qp = params.get('preset');
+          if (qp === 'obsidian-dark') { storedFamily = 'studio'; storedMode = 'dark'; }
+          else if (qp === 'technical-light') { storedFamily = 'studio'; storedMode = 'light'; }
+          else if (qp === 'editorial-parchment') { storedFamily = 'editorial'; storedMode = 'light'; }
+          else if (qp === 'editorial-night') { storedFamily = 'editorial'; storedMode = 'dark'; }
+          else if (window.localStorage) {
+            var f = window.localStorage.getItem('placementos_design_family');
+            if (f === 'studio' || f === 'editorial') storedFamily = f;
+            var m = window.localStorage.getItem('placementos_theme');
+            if (m === 'light' || m === 'dark' || m === 'system') storedMode = m;
+          }
+        }
+      } catch (e) { }
+
+      var prefersDark = false;
+      try {
+        if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+        }
+      } catch (e) { }
+
+      var resolvedMode = storedMode === 'dark' ? 'dark' : (storedMode === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
+      var presetId = storedFamily === 'editorial'
+        ? (resolvedMode === 'dark' ? 'editorial-night' : 'editorial-parchment')
+        : (resolvedMode === 'dark' ? 'obsidian-dark' : 'technical-light');
+
+      try {
+        var root = document.documentElement;
+        root.setAttribute('data-family', storedFamily);
+        root.setAttribute('data-theme', resolvedMode);
+        root.setAttribute('data-preset', presetId);
+        root.setAttribute('data-theme-preference', storedMode);
+        root.style.colorScheme = resolvedMode;
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

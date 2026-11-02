@@ -33,3 +33,6 @@ dist-ssr
 coverage/
 playwright-report/
 test-results/
+
+# Temporary UI prototypes and screenshots
+docs/design/

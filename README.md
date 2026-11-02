@@ -6,7 +6,7 @@ PlacementOS 2.0 aims to help learners strengthen their computer science foundati
 
 The platform is being developed from scratch, using original structured teaching content and evidence-aware learning progress.
 
-> **Project status:** Early development. The environment foundation is verified; learner-facing product functionality is not yet implemented. This repository is private and is not production-ready.
+> **Project status:** Active development (M2). The responsive application shell, navigation, and four selectable visual presets are implemented. Production lessons, assessments, and learner-progress storage are not yet available. This repository is private and is not production-ready.
 
 ## Product Principles
 
