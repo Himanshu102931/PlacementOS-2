@@ -2,24 +2,34 @@ import type { ResolvedLearningPath } from '../../data/curriculum/learningPaths'
 
 interface PathCardProps {
   path: ResolvedLearningPath
+  isActivePath?: boolean
 }
 
-export function PathCard({ path }: PathCardProps) {
+export function PathCard({ path, isActivePath = false }: PathCardProps) {
   const isFeatured = path.isRecommended
 
   return (
     <article
-      className={`path-card ${isFeatured ? 'path-card-featured' : ''}`}
+      className={`path-card ${isFeatured ? 'path-card-featured' : ''} ${
+        isActivePath ? 'path-card-active' : ''
+      }`}
       data-path-id={path.id}
       aria-labelledby={`path-title-${path.id}`}
     >
       <div className="path-card-content">
         <header className="path-card-header">
-          <span
-            className={`path-badge ${isFeatured ? 'path-badge-featured' : ''}`}
-          >
-            {path.badge}
-          </span>
+          <div className="path-badge-group">
+            <span
+              className={`path-badge ${isFeatured ? 'path-badge-featured' : ''}`}
+            >
+              {path.badge}
+            </span>
+            {isActivePath && (
+              <span className="path-badge path-badge-active" role="status">
+                ★ Active Path
+              </span>
+            )}
+          </div>
           <h2 id={`path-title-${path.id}`} className="path-card-title">
             {path.title}
           </h2>

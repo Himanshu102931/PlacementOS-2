@@ -17,6 +17,8 @@
   --color-primary-pale: #e0f2fe;
   --color-primary-border: rgba(2, 132, 199, 0.4);
 
+  --color-lesson-current-border: #2563eb; /* High-contrast blue for active lesson border */
+
   --color-success: #059669;
   --color-success-bg: #d1fae5;
   --color-success-border: #a7f3d0;
@@ -84,6 +86,8 @@
   --color-primary-pale: rgba(56, 189, 248, 0.12);
   --color-primary-border: rgba(56, 189, 248, 0.35);
 
+  --color-lesson-current-border: #38bdf8;
+
   --color-success: #34d399;
   --color-success-bg: rgba(52, 211, 153, 0.12);
   --color-success-border: #059669;
@@ -127,6 +131,8 @@
   --color-primary-pale: #e0f2fe;
   --color-primary-border: rgba(2, 132, 199, 0.4);
 
+  --color-lesson-current-border: #2563eb;
+
   --color-success: #059669;
   --color-success-bg: #d1fae5;
   --color-success-border: #a7f3d0;
@@ -165,6 +171,8 @@
   --color-primary-hover: #9a3412;
   --color-primary-pale: #ffedd5;
   --color-primary-border: rgba(194, 65, 12, 0.4);
+
+  --color-lesson-current-border: #1d4ed8;
 
   --color-success: #15803d;
   --color-success-bg: #dcfce7;
@@ -211,6 +219,8 @@
   --color-primary-hover: #fdba74;
   --color-primary-pale: rgba(251, 146, 60, 0.15);
   --color-primary-border: rgba(251, 146, 60, 0.4);
+
+  --color-lesson-current-border: #60a5fa;
 
   --color-success: #34d399;
   --color-success-bg: rgba(52, 211, 153, 0.15);

@@ -1,4 +1,5 @@
 import type { CurriculumLeafRecord } from '../../types/curriculum'
+import type { LessonActivityRecord } from '../../storage/types'
 import './module-accordion.css'
 
 export interface ModuleAccordionProps {
@@ -13,6 +14,7 @@ export interface ModuleAccordionProps {
   idPrefix?: string
   matchedLeafIds?: Set<string>
   currentLessonId?: string
+  lessonActivities?: Record<string, LessonActivityRecord>
 }
 
 export function ModuleAccordion({
@@ -23,6 +25,7 @@ export function ModuleAccordion({
   idPrefix = 'module',
   matchedLeafIds,
   currentLessonId,
+  lessonActivities,
 }: ModuleAccordionProps) {
   const resolvedLeaves = leaves ?? module.leaves ?? []
   const cleanId = module.id.replace(/[^a-zA-Z0-9_-]/g, '_')
@@ -69,12 +72,31 @@ export function ModuleAccordion({
                   ? 'Files, Folders, and Project Organization'
                   : leaf.learningObjective
 
+              const activity =
+                lessonActivities?.[leaf.id] ||
+                lessonActivities?.[leaf.id.toUpperCase()] ||
+                lessonActivities?.[leaf.id.toLowerCase()]
+              const isLearnerCompleted = activity?.learnerReportedCompleted ?? false
+
+              // Determine border state according to exact owner rules:
+              // - Completed: leaf-completed (GREEN border, takes precedence even if current)
+              // - Current incomplete: leaf-current-incomplete (BLUE border)
+              // - Otherwise: leaf-neutral (neutral border)
+              let borderStateClass = 'leaf-neutral'
+              if (isPublished) {
+                if (isLearnerCompleted) {
+                  borderStateClass = 'leaf-completed'
+                } else if (isCurrentLesson) {
+                  borderStateClass = 'leaf-current-incomplete'
+                }
+              }
+
               return (
                 <li
                   key={leaf.id}
                   className={`module-leaf-row ${
                     isPublished ? 'module-leaf-published' : 'module-leaf-planned'
-                  } ${isMatched ? 'module-leaf-matched' : ''} ${
+                  } ${borderStateClass} ${isMatched ? 'module-leaf-matched' : ''} ${
                     isCurrentLesson ? 'module-leaf-current' : ''
                   }`}
                   data-leaf-id={leaf.id}
@@ -90,7 +112,24 @@ export function ModuleAccordion({
                       <span className="module-lesson-icon" aria-hidden="true">
                         📖
                       </span>
-                      <span className="module-lesson-title">{displayTitle}</span>
+                      <span className="module-lesson-title">
+                        {displayTitle}
+                        {isLearnerCompleted && (
+                          <span className="visually-hidden"> (Completed)</span>
+                        )}
+                        {isCurrentLesson && (
+                          <span className="visually-hidden"> (Current lesson)</span>
+                        )}
+                      </span>
+                      {isLearnerCompleted && (
+                        <span
+                          className="module-leaf-completion-icon"
+                          aria-hidden="true"
+                          title="Completed (Self-Reported)"
+                        >
+                          ✓
+                        </span>
+                      )}
                     </a>
                   ) : (
                     <div className="module-planned-row">

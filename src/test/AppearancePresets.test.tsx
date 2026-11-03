@@ -80,24 +80,24 @@ describe('Appearance Presets & Multi-Design System (Task 01C)', () => {
     // Both render canonical title
     expect(screen.getByText('Curriculum Progression & Evidence Architecture')).toBeInTheDocument()
 
-    // Studio active by default: Welcome renders the Schematic workbench presentation
+    // Editorial Night active by default: Welcome renders the Broadsheet layout & Taxonomy plate
+    expect(document.querySelector('.svg-plate')).toBeInTheDocument()
+    expect(screen.getByText(/FIG. 1.0 • PEDAGOGICAL STACK/i)).toBeInTheDocument()
+    expect(screen.getByText(/The computer scientist is an artisan of abstractions/i)).toBeInTheDocument()
+    expect(document.querySelector('.svg-diagram')).not.toBeInTheDocument()
+    expect(screen.queryByText('Pedagogical Standard')).not.toBeInTheDocument()
+
+    // Switch to Obsidian Dark (Studio)
+    await user.click(trigger)
+    const obsidianRadio = screen.getByRole('radio', { name: /Obsidian Dark/i })
+    await user.click(obsidianRadio)
+
+    // Studio active: Welcome renders the Schematic workbench presentation
+    expect(screen.getByText('Curriculum Progression & Evidence Architecture')).toBeInTheDocument()
     expect(screen.getByText('Pedagogical Standard')).toBeInTheDocument()
     expect(document.querySelector('.svg-diagram')).toBeInTheDocument()
     expect(document.querySelector('.svg-plate')).not.toBeInTheDocument()
     expect(screen.queryByText(/FIG. 1.0 • PEDAGOGICAL STACK/i)).not.toBeInTheDocument()
-
-    // Switch to Editorial Parchment
-    await user.click(trigger)
-    const parchmentRadio = screen.getByRole('radio', { name: /Editorial Parchment/i })
-    await user.click(parchmentRadio)
-
-    // Editorial active: Welcome renders the Broadsheet layout & Taxonomy plate
-    expect(screen.getByText('Curriculum Progression & Evidence Architecture')).toBeInTheDocument()
-    expect(screen.getByText(/FIG. 1.0 • PEDAGOGICAL STACK/i)).toBeInTheDocument()
-    expect(screen.getByText(/The computer scientist is an artisan of abstractions/i)).toBeInTheDocument()
-    expect(document.querySelector('.svg-plate')).toBeInTheDocument()
-    expect(document.querySelector('.svg-diagram')).not.toBeInTheDocument()
-    expect(screen.queryByText('Pedagogical Standard')).not.toBeInTheDocument()
   })
 
   it('3. confirms selection persists across remount/refresh when storage is available', async () => {
@@ -156,8 +156,8 @@ describe('Appearance Presets & Multi-Design System (Task 01C)', () => {
     })
 
     const state = getStoredThemeState()
-    expect(state.family).toBe('studio')
-    expect(state.mode).toBe('system')
+    expect(state.family).toBe('editorial')
+    expect(state.mode).toBe('dark')
     expect(state.storageAvailable).toBe(false)
   })
 

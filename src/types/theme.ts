@@ -169,23 +169,33 @@ export interface StoredThemeState {
 
 /**
  * Safely reads the stored theme and family preferences from localStorage.
+ * Defaults to Editorial Night (family: 'editorial', mode: 'dark') for fresh visits.
  * Gracefully migrates legacy single-preference values and falls back safely on storage error.
  */
 export function getStoredThemeState(): StoredThemeState {
   try {
     if (typeof window === 'undefined' || !window.localStorage) {
-      return { family: 'studio', mode: 'system', storageAvailable: false }
+      return { family: 'editorial', mode: 'dark', storageAvailable: false }
     }
 
     const rawFamily = window.localStorage.getItem(FAMILY_STORAGE_KEY)
     const rawMode = window.localStorage.getItem(THEME_STORAGE_KEY)
 
-    const family: DesignFamily = isValidFamily(rawFamily) ? rawFamily : 'studio'
-    const mode: ThemeMode = isValidThemeMode(rawMode) ? rawMode : 'system'
+    const hasValidFamily = isValidFamily(rawFamily)
+    const hasValidMode = isValidThemeMode(rawMode)
+
+    // If a returning user has a stored mode (e.g. from M2 Task 01A) but no stored family,
+    // they were using the Studio family (the only family that existed in Task 01A).
+    const family: DesignFamily = hasValidFamily
+      ? (rawFamily as DesignFamily)
+      : (hasValidMode && rawMode !== null ? 'studio' : 'editorial')
+
+    // If no mode is stored or stored value is corrupted, default to 'dark' (Editorial Night)
+    const mode: ThemeMode = hasValidMode ? (rawMode as ThemeMode) : 'dark'
 
     return { family, mode, storageAvailable: true }
   } catch {
-    return { family: 'studio', mode: 'system', storageAvailable: false }
+    return { family: 'editorial', mode: 'dark', storageAvailable: false }
   }
 }
 
@@ -254,7 +264,7 @@ export function applyThemeToDocument(
   if (typeof document === 'undefined') return
   const root = document.documentElement
 
-  let family: DesignFamily = 'studio'
+  let family: DesignFamily = 'editorial'
   let resolved: ResolvedMode
   let preference: ThemeMode
 

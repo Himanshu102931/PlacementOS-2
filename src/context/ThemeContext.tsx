@@ -171,18 +171,18 @@ export function useTheme(): ThemeContextValue {
   if (!context) {
     // Graceful fallback when rendered in isolated standalone component tests
     return {
-      family: 'studio',
-      mode: 'system',
-      resolvedMode: 'light',
-      activePreset: 'technical-light',
-      isSystem: true,
+      family: 'editorial',
+      mode: 'dark',
+      resolvedMode: 'dark',
+      activePreset: 'editorial-night',
+      isSystem: false,
       storageAvailable: true,
       selectPreset: () => {},
       setFamily: () => {},
       setMode: () => {},
       setSystemMode: () => {},
-      preference: 'system',
-      resolvedTheme: 'light',
+      preference: 'dark',
+      resolvedTheme: 'dark',
       setTheme: () => {},
     }
   }

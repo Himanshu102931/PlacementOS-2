@@ -30,16 +30,16 @@ describe('Theme utilities & storage safety', () => {
     expect(isValidThemePreference(123)).toBe(false)
   })
 
-  it('defaults to system when no stored preference exists', () => {
+  it('defaults to dark (Editorial Night) when no stored preference exists', () => {
     const { preference, storageAvailable } = getStoredThemePreference()
-    expect(preference).toBe('system')
+    expect(preference).toBe('dark')
     expect(storageAvailable).toBe(true)
   })
 
-  it('sanitizes corrupted or invalid stored preferences to system', () => {
+  it('sanitizes corrupted or invalid stored preferences to dark (Editorial Night)', () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'corrupted_theme_value')
     const { preference } = getStoredThemePreference()
-    expect(preference).toBe('system')
+    expect(preference).toBe('dark')
   })
 
   it('correctly reads and writes valid preferences', () => {
@@ -59,7 +59,7 @@ describe('Theme utilities & storage safety', () => {
     })
 
     const { preference, storageAvailable } = getStoredThemePreference()
-    expect(preference).toBe('system')
+    expect(preference).toBe('dark')
     expect(storageAvailable).toBe(false)
   })
 
@@ -105,7 +105,7 @@ describe('Theme utilities & storage safety', () => {
       const validPref =
         stored === 'light' || stored === 'dark' || stored === 'system'
           ? stored
-          : 'system'
+          : 'dark'
       let prefersDark = false
       try {
         if (
@@ -129,8 +129,8 @@ describe('Theme utilities & storage safety', () => {
     }
 
     const result = runPreHydrationLogic()
-    expect(result.validPref).toBe('system')
-    expect(result.resolved).toBe('light')
+    expect(result.validPref).toBe('dark')
+    expect(result.resolved).toBe('dark')
 
     localStorage.getItem = originalGetItem
   })

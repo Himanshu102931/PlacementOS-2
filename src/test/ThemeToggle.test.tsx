@@ -34,13 +34,15 @@ describe('ThemeToggle component', () => {
     expect(darkRadio).toBeInTheDocument()
   })
 
-  it('defaults to System as the active option', () => {
+  it('defaults to Dark (Editorial Night) as the active option on fresh visit', () => {
     renderWithTheme(<ThemeToggle />)
 
+    const darkRadio = screen.getByRole('radio', { name: /Dark/i })
     const systemRadio = screen.getByRole('radio', { name: /System/i })
     const lightRadio = screen.getByRole('radio', { name: /Light/i })
 
-    expect(systemRadio).toHaveAttribute('aria-checked', 'true')
+    expect(darkRadio).toHaveAttribute('aria-checked', 'true')
+    expect(systemRadio).toHaveAttribute('aria-checked', 'false')
     expect(lightRadio).toHaveAttribute('aria-checked', 'false')
   })
 
@@ -91,35 +93,27 @@ describe('ThemeToggle component', () => {
     const headerDark = within(headerSection).getByRole('radio', { name: /Dark/i })
     const settingsDark = within(settingsSection).getByRole('radio', { name: /Dark/i })
 
-    expect(headerDark).toHaveAttribute('aria-checked', 'false')
-    expect(settingsDark).toHaveAttribute('aria-checked', 'false')
-
-    // Click Dark in Header
-    await user.click(headerDark)
-
-    // Both reflect Dark
+    // Both start in Dark (Editorial Night) by default
     expect(headerDark).toHaveAttribute('aria-checked', 'true')
     expect(settingsDark).toHaveAttribute('aria-checked', 'true')
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
 
-    // Click Light in Settings
-    const settingsLight = within(settingsSection).getByRole('radio', { name: /Light/i })
+    // Click Light in Header
     const headerLight = within(headerSection).getByRole('radio', { name: /Light/i })
-
-    await user.click(settingsLight)
+    await user.click(headerLight)
 
     // Both reflect Light
-    expect(settingsLight).toHaveAttribute('aria-checked', 'true')
+    const settingsLight = within(settingsSection).getByRole('radio', { name: /Light/i })
     expect(headerLight).toHaveAttribute('aria-checked', 'true')
+    expect(settingsLight).toHaveAttribute('aria-checked', 'true')
     expect(document.documentElement.getAttribute('data-theme')).toBe('light')
 
-    // Switch back to System in Header
-    const headerSystem = within(headerSection).getByRole('radio', { name: /System/i })
+    // Switch to System in Settings
     const settingsSystem = within(settingsSection).getByRole('radio', { name: /System/i })
+    const headerSystem = within(headerSection).getByRole('radio', { name: /System/i })
 
-    await user.click(headerSystem)
-    expect(headerSystem).toHaveAttribute('aria-checked', 'true')
+    await user.click(settingsSystem)
     expect(settingsSystem).toHaveAttribute('aria-checked', 'true')
+    expect(headerSystem).toHaveAttribute('aria-checked', 'true')
     expect(document.documentElement.getAttribute('data-theme-preference')).toBe('system')
   })
 

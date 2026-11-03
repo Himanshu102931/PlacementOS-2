@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ResolvedLearningPath } from '../../data/curriculum/learningPaths'
 import { ModuleAccordion } from '../curriculum/ModuleAccordion'
+import { getProgressRepository } from '../../storage/progressRepository'
+import type { LearnerProfile, LessonActivityRecord } from '../../storage/types'
 
 interface PathSyllabusProps {
   path: ResolvedLearningPath
@@ -16,6 +18,75 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
   const [expandedModuleIds, setExpandedModuleIds] = useState<Set<string>>(
     () => new Set()
   )
+
+  // Real stored learner activity & profile
+  const [lessonActivities, setLessonActivities] = useState<Record<string, LessonActivityRecord>>({})
+  const [profile, setProfile] = useState<LearnerProfile | null>(null)
+
+  useEffect(() => {
+    let isCancelled = false
+    const repo = getProgressRepository()
+
+    async function loadStoredData() {
+      try {
+        const [allActivities, userProfile] = await Promise.all([
+          repo.getAllLessonActivities(),
+          repo.getProfile(),
+        ])
+        if (!isCancelled) {
+          const map: Record<string, LessonActivityRecord> = {}
+          for (const act of allActivities) {
+            map[act.lessonId] = act
+            map[act.lessonId.toUpperCase()] = act
+          }
+          setLessonActivities(map)
+          setProfile(userProfile)
+        }
+      } catch {
+        // Fallback
+      }
+    }
+
+    loadStoredData()
+    return () => {
+      isCancelled = true
+    }
+  }, [path.id])
+
+  const isSelectedPath = profile?.selectedPathId === path.id
+
+  const handleSelectPath = async () => {
+    try {
+      const repo = getProgressRepository()
+      const updated = await repo.updateSelectedPath(path.id)
+      setProfile(updated)
+    } catch {
+      // Graceful fallback
+    }
+  }
+
+  const handleClearPath = async () => {
+    try {
+      const repo = getProgressRepository()
+      const updated = await repo.updateSelectedPath(null)
+      setProfile(updated)
+    } catch {
+      // Graceful fallback
+    }
+  }
+
+  const allPathLeaves = useMemo(() => path.sections.flatMap(s => s.leaves), [path])
+  const publishedPathLeaves = useMemo(() => allPathLeaves.filter(l => l.isPublished), [allPathLeaves])
+  const totalLeavesCount = path.leafCount
+  const publishedLeavesCount = publishedPathLeaves.length
+  const plannedLeavesCount = Math.max(0, totalLeavesCount - publishedLeavesCount)
+
+  const completedPublishedCount = useMemo(() => {
+    return publishedPathLeaves.filter(l => lessonActivities[l.id]?.learnerReportedCompleted).length
+  }, [publishedPathLeaves, lessonActivities])
+  const visitedPublishedCount = useMemo(() => {
+    return publishedPathLeaves.filter(l => (lessonActivities[l.id]?.visitCount ?? 0) > 0).length
+  }, [publishedPathLeaves, lessonActivities])
 
   const toggleSection = (sectionId: string) => {
     setExpandedSectionIds(prev => {
@@ -76,6 +147,50 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
             </h1>
             <p className="view-lead">
               {path.detailedDescription}
+            </p>
+          </div>
+
+          {/* Path Selection Action Bar */}
+          <div className="syllabus-path-selection-bar">
+            {isSelectedPath ? (
+              <div className="path-selected-group" role="status">
+                <span className="path-selected-pill">
+                  <span aria-hidden="true">★</span> Active Learning Path
+                </span>
+                <button
+                  type="button"
+                  className="button button-outline button-sm btn-clear-path"
+                  onClick={handleClearPath}
+                  aria-label="Remove as active path"
+                >
+                  Clear Path Selection
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="button button-secondary button-sm btn-select-path"
+                onClick={handleSelectPath}
+                aria-label={`Set ${path.title} as your active path`}
+              >
+                ★ Set as My Learning Path
+              </button>
+            )}
+          </div>
+
+          {/* Honest Syllabus Progress Card */}
+          <div className="syllabus-progress-card" role="region" aria-label="Course Progress">
+            <div className="syllabus-progress-header">
+              <span className="syllabus-progress-label">Syllabus Progress (Local Data)</span>
+              <span className="syllabus-progress-count">
+                {completedPublishedCount} of {publishedLeavesCount} published lesson{publishedLeavesCount === 1 ? '' : 's'} completed (self-reported)
+              </span>
+            </div>
+            <p className="syllabus-progress-subtext">
+              {visitedPublishedCount > 0
+                ? `${visitedPublishedCount} of ${publishedLeavesCount} published lessons visited`
+                : 'No lessons visited yet in this path'}{' '}
+              &bull; {plannedLeavesCount} planned outlines &bull; {totalLeavesCount} total curriculum outcomes in track sequence
             </p>
           </div>
 
@@ -189,6 +304,7 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
                             isExpanded={expandedModuleIds.has(module.id)}
                             onToggle={() => toggleModule(module.id)}
                             idPrefix={`syllabus-sec-${section.id}-mod`}
+                            lessonActivities={lessonActivities}
                           />
                         )
                       })}

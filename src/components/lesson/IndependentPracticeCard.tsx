@@ -1,20 +1,50 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import type { IndependentPractice } from '../../types/lesson'
+import type { AttemptEventRecord } from '../../storage/types'
+import { getProgressRepository } from '../../storage'
 
 interface IndependentPracticeCardProps {
   practice: IndependentPractice
+  lessonId?: string
+  moduleId?: string
+  savedAttempts?: AttemptEventRecord[]
+  onAttemptSaved?: (attempt: AttemptEventRecord) => void
 }
 
-export function IndependentPracticeCard({ practice }: IndependentPracticeCardProps) {
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
-  const [submitted, setSubmitted] = useState<boolean>(false)
+export function IndependentPracticeCard({
+  practice,
+  lessonId,
+  moduleId,
+  savedAttempts,
+  onAttemptSaved,
+}: IndependentPracticeCardProps) {
+  const practiceAttempts = useMemo(() => {
+    return (savedAttempts ?? []).filter((a) => a.exerciseId === practice.id)
+  }, [savedAttempts, practice.id])
+
+  const latestAttempt = practiceAttempts.length > 0 ? practiceAttempts[practiceAttempts.length - 1] : null
+
+  // User-driven interaction states
+  const [localSelectedId, setLocalSelectedId] = useState<string | null>(null)
+  const [localSubmitted, setLocalSubmitted] = useState<boolean | null>(null)
+  const [userHasReset, setUserHasReset] = useState<boolean>(false)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+
+  // Pure state derivation without cascading effect re-renders
+  const selectedOptionId = userHasReset
+    ? localSelectedId
+    : (localSelectedId ?? latestAttempt?.selectedOptionId ?? null)
+  const submitted = userHasReset
+    ? (localSubmitted ?? false)
+    : (localSubmitted ?? (latestAttempt !== null))
+  const restoredFromHistory = !userHasReset && localSubmitted === null && latestAttempt !== null
 
   const selectedOption = practice.options.find((opt) => opt.id === selectedOptionId)
 
   const handleSelect = (optionId: string) => {
-    setSelectedOptionId(optionId)
+    setLocalSelectedId(optionId)
     if (submitted) {
-      setSubmitted(false)
+      setLocalSubmitted(false)
     }
   }
 
@@ -22,13 +52,47 @@ export function IndependentPracticeCard({ practice }: IndependentPracticeCardPro
     if (e) {
       e.preventDefault()
     }
-    if (!selectedOptionId) return
-    setSubmitted(true)
+    if (!selectedOptionId || isSubmitting) return
+
+    const option = practice.options.find((opt) => opt.id === selectedOptionId)
+    if (!option) return
+
+    // Immediately show feedback
+    setUserHasReset(false)
+    setLocalSubmitted(true)
+
+    if (lessonId && moduleId) {
+      setIsSubmitting(true)
+      const repo = getProgressRepository()
+      repo
+        .recordAttempt({
+          lessonId,
+          moduleId,
+          exerciseId: practice.id,
+          exerciseType: 'independent-practice',
+          selectedOptionId,
+          isCorrect: option.isCorrect,
+          hintsUsed: 0,
+          assistanceLevel: 'none',
+          verifier: 'client_deterministic_rule',
+          rubricCriteriaMet: option.isCorrect ? practice.rubric.observableCriteria : [],
+        })
+        .then((attempt) => {
+          onAttemptSaved?.(attempt)
+        })
+        .catch(() => {
+          // Graceful fallback
+        })
+        .finally(() => {
+          setIsSubmitting(false)
+        })
+    }
   }
 
   const handleReset = () => {
-    setSelectedOptionId(null)
-    setSubmitted(false)
+    setUserHasReset(true)
+    setLocalSelectedId(null)
+    setLocalSubmitted(false)
   }
 
   return (
@@ -36,6 +100,11 @@ export function IndependentPracticeCard({ practice }: IndependentPracticeCardPro
       <div className="practice-card-header">
         <span className="practice-tag">INDEPENDENT PRACTICE • NOVEL SCENARIO</span>
         <span className="practice-target-badge">{practice.rubric.targetDepth}</span>
+        {practiceAttempts.length > 0 && (
+          <span className="check-history-tag">
+            {practiceAttempts.length} attempt{practiceAttempts.length > 1 ? 's' : ''} logged
+          </span>
+        )}
       </div>
 
       <h3 id="practice-heading" className="practice-title">
@@ -135,6 +204,7 @@ export function IndependentPracticeCard({ practice }: IndependentPracticeCardPro
         >
           <div className="feedback-badge">
             {selectedOption.isCorrect ? '✓ Robust Architectural Reasoning' : '✗ Incomplete Traversal Reasoning'}
+            {restoredFromHistory && ' (Restored from previous attempt)'}
           </div>
           <p className="feedback-explanation">{selectedOption.explanation}</p>
         </div>

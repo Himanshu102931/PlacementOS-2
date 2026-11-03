@@ -451,3 +451,66 @@
     white-space: nowrap;
   }
 }
+
+/* ==========================================================================
+   Learner-Reported Completion & Evidence Status Controls (M3 Task 02)
+   ========================================================================== */
+.learner-completion-box {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.completion-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.completion-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-completed {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.completion-btn-icon {
+  font-weight: bold;
+}
+
+.lesson-visit-meta {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+}
+
+.completion-disclaimer {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.check-history-tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  border: 1px solid var(--color-border-subtle);
+}

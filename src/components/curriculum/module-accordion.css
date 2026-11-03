@@ -100,6 +100,7 @@
 
 .module-leaf-row {
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border); /* Default neutral border */
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -107,15 +108,22 @@
 }
 
 .module-leaf-row:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-border);
+  background-color: var(--color-surface-subtle);
 }
 
-.module-leaf-published {
+/* 1. Completed published lesson: GREEN left border (takes precedence for left border) */
+.module-leaf-row.leaf-completed {
   border-left: 3px solid var(--color-success);
 }
 
-.module-leaf-current {
-  border-left: 3px solid var(--color-primary);
+/* 2. Current published lesson, NOT marked complete: BLUE left border */
+.module-leaf-row.leaf-current-incomplete {
+  border-left: 3px solid var(--color-lesson-current-border);
+}
+
+/* 3. Subtle secondary active-page styling for current lesson */
+.module-leaf-row.module-leaf-current {
   background-color: var(--color-surface-subtle);
 }
 
@@ -138,7 +146,6 @@
 
 .module-lesson-link-current {
   font-weight: 700;
-  color: var(--color-primary);
 }
 
 .module-lesson-link:hover .module-lesson-title {
@@ -164,6 +171,16 @@
   overflow-wrap: break-word;
   word-break: normal;
   line-height: 1.35;
+}
+
+/* Tiny unobtrusive check icon for completed lessons */
+.module-leaf-completion-icon {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-success);
+  flex-shrink: 0;
+  margin-left: auto;
+  line-height: 1;
 }
 
 /* Planned Lesson Row */

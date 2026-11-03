@@ -1,5 +1,6 @@
 import { useTheme } from '../context/ThemeContext'
 import { CANONICAL_WELCOME_CONTENT } from '../data/welcomeContent'
+import { ContinueLearningCard } from '../components/home/ContinueLearningCard'
 
 export function WelcomeView() {
   const { family } = useTheme()
@@ -33,6 +34,9 @@ export function WelcomeView() {
                   </span>
                 ))}
               </div>
+
+              {/* Continue / Start Learning Card */}
+              <ContinueLearningCard family="studio" />
 
               {/* Primary Action Pathways */}
               <div className="hero-actions-grid studio-actions-grid" role="region" aria-label="Primary learning pathways">
@@ -202,6 +206,9 @@ export function WelcomeView() {
                   </span>
                 ))}
               </div>
+
+              {/* Continue / Start Learning Card */}
+              <ContinueLearningCard family="editorial" />
 
               {/* Primary Action Pathways */}
               <div className="hero-actions-grid editorial-actions-grid" role="region" aria-label="Primary learning pathways">

@@ -468,3 +468,85 @@
     margin-top: 0.25rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   M3 Task 03: Path Selection & Syllabus Progress Indicators
+   -------------------------------------------------------------------------- */
+
+.path-badge-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.path-badge-active {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  font-weight: 600;
+}
+
+.syllabus-path-selection-bar {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+}
+
+.path-selected-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.path-selected-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-primary);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  font-weight: 600;
+}
+
+/* Syllabus Progress Card */
+.syllabus-progress-card {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.syllabus-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: 2px;
+}
+
+.syllabus-progress-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+}
+
+.syllabus-progress-count {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.syllabus-progress-subtext {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0;
+  line-height: 1.4;
+}

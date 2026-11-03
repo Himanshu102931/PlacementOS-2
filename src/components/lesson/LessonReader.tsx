@@ -5,6 +5,11 @@ import { CourseNavSidebar } from './CourseNavSidebar'
 import { IndependentPracticeCard } from './IndependentPracticeCard'
 import { LessonCheck } from './LessonCheck'
 import { ProjectStructureDiagram } from './ProjectStructureDiagram'
+import {
+  getProgressRepository,
+  type AttemptEventRecord,
+  type LessonActivityRecord,
+} from '../../storage'
 import './lesson-reader.css'
 
 interface LessonReaderProps {
@@ -54,6 +59,96 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
   const [mobileTocOpen, setMobileTocOpen] = useState(false)
   const courseBtnRef = useRef<HTMLButtonElement>(null)
   const tocBtnRef = useRef<HTMLButtonElement>(null)
+
+  // Local progress persistence state (M3 Task 02)
+  const [savedAttempts, setSavedAttempts] = useState<AttemptEventRecord[]>([])
+  const [lessonActivity, setLessonActivity] = useState<LessonActivityRecord | null>(null)
+  const [allActivitiesMap, setAllActivitiesMap] = useState<Record<string, LessonActivityRecord>>({})
+  const [isStorageDurable, setIsStorageDurable] = useState<boolean>(() => getProgressRepository().isStorageAvailable())
+  const [isCompleted, setIsCompleted] = useState<boolean>(false)
+  const visitRecordedRef = useRef<string | null>(null)
+
+  // Connect lesson visit and load saved attempts
+  useEffect(() => {
+    let isCancelled = false
+    const repo = getProgressRepository()
+
+    async function initializeLessonState() {
+      try {
+        // Load existing attempts for this lesson
+        const attempts = await repo.getAttemptsForLesson(metadata.id)
+        if (!isCancelled) {
+          setSavedAttempts(attempts)
+        }
+
+        // Record study visit only once per genuine lesson navigation
+        // Prevents React StrictMode remounts or theme toggles from inflating visit counts
+        if (visitRecordedRef.current !== metadata.id) {
+          visitRecordedRef.current = metadata.id
+          try {
+            const activity = await repo.recordLessonVisit(metadata.id, metadata.moduleId)
+            if (!isCancelled) {
+              setLessonActivity(activity)
+              setIsCompleted(activity.learnerReportedCompleted)
+            }
+          } catch {
+            setIsStorageDurable(false)
+          }
+        } else {
+          const activity = await repo.getLessonActivity(metadata.id)
+          if (!isCancelled && activity) {
+            setLessonActivity(activity)
+            setIsCompleted(activity.learnerReportedCompleted)
+          }
+        }
+
+        const allActivities = await repo.getAllLessonActivities()
+        if (!isCancelled) {
+          const map: Record<string, LessonActivityRecord> = {}
+          for (const act of allActivities) {
+            map[act.lessonId] = act
+            map[act.lessonId.toUpperCase()] = act
+          }
+          setAllActivitiesMap(map)
+        }
+      } catch {
+        // Graceful error fallback
+      }
+    }
+
+    initializeLessonState()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [metadata.id, metadata.moduleId])
+
+  // Handle saving new attempt from interactive check
+  const handleAttemptSaved = (newAttempt: AttemptEventRecord) => {
+    setSavedAttempts((prev) => [
+      ...prev.filter((a) => a.eventId !== newAttempt.eventId),
+      newAttempt,
+    ])
+  }
+
+  // Handle learner-reported completion toggle
+  const handleToggleCompletion = async () => {
+    const nextState = !isCompleted
+    setIsCompleted(nextState)
+    try {
+      const repo = getProgressRepository()
+      const updated = await repo.setLearnerReportedCompletion(metadata.id, nextState)
+      setLessonActivity(updated)
+      setAllActivitiesMap((prev) => ({
+        ...prev,
+        [metadata.id]: updated,
+        [metadata.id.toUpperCase()]: updated,
+      }))
+    } catch {
+      // Revert on error
+      setIsCompleted(!nextState)
+    }
+  }
 
   // Track active section as learner scrolls
   useEffect(() => {
@@ -132,6 +227,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
       <CourseNavSidebar
         coursePath={coursePath}
         currentLessonId={metadata.id}
+        lessonActivities={allActivitiesMap}
       />
 
       {/* ===================================================================
@@ -201,6 +297,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             <CourseNavSidebar
               coursePath={coursePath}
               currentLessonId={metadata.id}
+              lessonActivities={allActivitiesMap}
             />
           </div>
         )}
@@ -280,10 +377,20 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
 
         {/* Formative Notice Banner (Low-Emphasis, Calm Presentation) */}
         <div className="notice-banner session-notice-banner session-status-note" role="status">
-          <span className="session-status-badge" aria-hidden="true">Formative Learning Mode:</span>
+          <span className="session-status-badge" aria-hidden="true">
+            {isStorageDurable ? 'Local-First Storage:' : 'Formative Learning Mode:'}
+          </span>
           <div>
             <p className="notice-text">
-              <strong>Session-Only Practice:</strong> Interactive checks and practice answers are evaluated in memory for immediate feedback during this study session. Refreshing this page resets in-memory answer selections. Complete local progress persistence is scheduled for Milestone 3.
+              {isStorageDurable ? (
+                <>
+                  <strong>Local Progress Active:</strong> Your study visits, practice checks, and self-reported completion are saved privately in your browser's local database. No cloud account or external synchronization is required.
+                </>
+              ) : (
+                <>
+                  <strong>Session-Only Practice:</strong> Interactive checks and practice answers are evaluated in memory for immediate feedback during this study session. Refreshing this page resets in-memory answer selections. Complete local progress persistence is active when browser IndexedDB is supported.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -493,7 +600,13 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
               Check your understanding of relative path resolution before proceeding to the hands-on assignment.
             </p>
           </div>
-          <LessonCheck check={guidedCheck} />
+          <LessonCheck
+            check={guidedCheck}
+            lessonId={metadata.id}
+            moduleId={metadata.moduleId}
+            savedAttempts={savedAttempts}
+            onAttemptSaved={handleAttemptSaved}
+          />
         </section>
 
         {/* Section 8: Assignment */}
@@ -509,7 +622,13 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
               Test your ability to navigate multi-level directories on an unseen project scenario. Work through the instructions step-by-step.
             </p>
           </div>
-          <IndependentPracticeCard practice={independentPractice} />
+          <IndependentPracticeCard
+            practice={independentPractice}
+            lessonId={metadata.id}
+            moduleId={metadata.moduleId}
+            savedAttempts={savedAttempts}
+            onAttemptSaved={handleAttemptSaved}
+          />
         </section>
 
         {/* Section 9: Lesson Summary & Deliberate Practice */}
@@ -532,6 +651,30 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           <div className="deliberate-practice-box">
             <h3 className="deliberate-title">Hands-On Practice Exercise</h3>
             <p className="deliberate-text">{recap.deliberatePracticePrompt}</p>
+          </div>
+
+          {/* Explicit Learner-Reported Completion Control (M3 Task 02) */}
+          <div className="learner-completion-box" data-testid="learner-completion-box">
+            <div className="completion-toggle-row">
+              <button
+                type="button"
+                className={`button ${isCompleted ? 'button-completed' : 'button-secondary'} completion-toggle-btn`}
+                onClick={handleToggleCompletion}
+                aria-pressed={isCompleted}
+                data-testid="completion-toggle-btn"
+              >
+                <span className="completion-btn-icon" aria-hidden="true">{isCompleted ? '✓' : '○'}</span>
+                <span>{isCompleted ? 'Completed (Self-Reported)' : 'Mark Lesson Completed'}</span>
+              </button>
+              {lessonActivity && lessonActivity.visitCount > 0 && (
+                <span className="lesson-visit-meta" data-testid="lesson-visit-count">
+                  Study visits: {lessonActivity.visitCount}
+                </span>
+              )}
+            </div>
+            <p className="completion-disclaimer">
+              Self-reported study record. Check off lessons to track your personal reading journey. This does not award verified competency or placement certification.
+            </p>
           </div>
 
           <div className="next-lesson-preview">

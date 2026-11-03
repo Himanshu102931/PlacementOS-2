@@ -142,7 +142,12 @@ export function parseRouteFromHash(hash: string, currentFallback: RouteId = 'wel
   if (cleanHash === '#/settings') {
     return 'settings'
   }
-  if (cleanHash === '#/lesson' || cleanHash.startsWith('#/lesson/')) {
+  if (
+    cleanHash === '#/lesson' ||
+    cleanHash.startsWith('#/lesson/') ||
+    cleanHash === '#/lessons' ||
+    cleanHash.startsWith('#/lessons/')
+  ) {
     return 'lesson'
   }
 
@@ -171,6 +176,11 @@ export function parseLessonIdFromHash(hash: string, defaultId: string = 'CM-001-
   const cleanHash = hash.startsWith('#') ? hash : `#${hash}`
   if (cleanHash.startsWith('#/lesson/')) {
     const rawId = cleanHash.slice('#/lesson/'.length).trim()
+    const strippedId = rawId.split('#')[0]
+    return strippedId || defaultId
+  }
+  if (cleanHash.startsWith('#/lessons/')) {
+    const rawId = cleanHash.slice('#/lessons/'.length).trim()
     const strippedId = rawId.split('#')[0]
     return strippedId || defaultId
   }

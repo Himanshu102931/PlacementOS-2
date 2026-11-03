@@ -486,6 +486,188 @@ Updated: 2026-11-03
   - TypeScript & Vite build: successful compilation (`tsc -b && vite build`).
   - Git diff: 0 whitespace errors.
 
+## M3 Task 01: Editorial Night Default & Local Progress Foundation — Implemented 2026-11-03
+- **Editorial Night Default Appearance:**
+  - Default preset permanently set to **Editorial Night** (`editorial-night`: Editorial design family + Dark mode) for all fresh visitors and installations with no saved preferences.
+  - Pre-hydration script in `index.html` updated with `storedFamily = 'editorial'` and `storedMode = 'dark'`, guaranteeing 0 initial theme flash before React mounts.
+  - All four visual presets (Obsidian Dark, Technical Light, Editorial Parchment, Editorial Night) remain fully selectable across Header appearance popover, Settings view, and Mobile Navigation drawer.
+  - Existing valid saved user preferences (`placementos_theme` and `placementos_design_family`) preserved without alteration.
+  - Legacy single-preference returning users (e.g. from M2 Task 01A) who have only `placementos_theme` stored gracefully preserve their Studio experience without reset.
+  - Explicit System preference remains fully supported and tracks OS changes live; System is optional and not the first-visit default.
+  - Invalid, corrupted, or blocked `localStorage` gracefully falls back to Editorial Night without throwing exceptions or crashing the application shell.
+- **Local Progress Storage Architecture (`src/storage/`):**
+  - Small, typed, versioned local-first storage foundation created according to `ARCHITECTURE_AND_DATA_CONTRACT.md` (Sections 1–3).
+  - Native browser `IndexedDbProgressAdapter` provides durable local-first persistence under database `placementos_learning_records` (version 1) across 5 typed object stores:
+    - `profile`: Local anonymous profile (`id: 'default'`) tracking voluntary `selectedPathId`, `lastVisitedLessonId`, and timestamps. Zero personal identifying information (PII).
+    - `lesson_activity`: Lesson reading engagement tracking `visitCount`, `firstVisitedAt`, `lastVisitedAt`, `completedSections`, and `learnerReportedCompleted`.
+    - `attempt_events`: Immutable practice attempt event ledger (`eventId`, `lessonId`, `moduleId`, `exerciseId`, `exerciseType`, `attemptedAt`, `selectedOptionId`, `isCorrect`, `hintsUsed`, `assistanceLevel`, `provenance`, `verifier`, `evidenceThresholdSatisfied`).
+    - `spaced_reviews`: Prepared support for future spaced-review schedules (`recordId`, `topicOrLessonId`, `competencyId`, `repetitionCount`, `intervalDays`, `easeFactor`, `lastReviewedAt`, `nextReviewDueAt`, `status`). Zero premature notifications generated before real assessment history exists.
+    - `meta`: Storage versioning and schema migration metadata.
+  - `MemoryProgressAdapter` provides an identical, completely decoupled in-memory repository fallback for blocked, private, or test environments without IndexedDB.
+  - Factory provider `getProgressRepository()` performs runtime feature detection and safe degraded fallback.
+  - Non-mastery and honest evidence provenance invariants enforced at validation boundary:
+    - Reading cursor orientation and visit counts can NEVER be promoted to competency or mastery.
+    - Using hints or revealing solutions permanently classifies practice evidence as Tier 3 (Assisted), preventing fraudulent Tier 4 (Independent) promotion.
+    - Voluntary learner-reported completion is explicitly tracked as distinct from verified independent evidence.
+  - Portable, versioned JSON backup envelope export (`LearnerBackupEnvelope`) implemented with schema versioning (`CURRENT_STORAGE_VERSION = 1`, `APP_STORAGE_VERSION = '2.0.0-m3'`) and envelope structure validator.
+- **Real Headless Chrome CDP Verification:**
+  - Fresh Chrome profile verified: `data-preset="editorial-night"`, `data-family="editorial"`, `data-theme="dark"`, `data-theme-preference="dark"`, `colorScheme="dark"`, and computed body background `rgb(21, 20, 19)` (`#151413`).
+  - Native IndexedDB verified in Chrome: database opened, 5 object stores created, and round-trip persistence confirmed.
+- **Automated Verification Receipts:**
+  - Vitest: 150 automated tests across 20 test files passing cleanly (+20 new tests in `themeEditorialNight.test.ts` and `progressStorage.test.ts`).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: clean compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M3 Task 02: Persistent Lesson Activity & Practice Evidence — Implemented 2026-11-03
+- **Canonical Identifier Compatibility & Audit:**
+  - Audited canonical curriculum leaf identifiers against `docs/research-baseline/02_SPECIFICATIONS/data/CURRICULUM_427_LEAF_OUTLINES.csv` and `src/data/curriculum/canonicalCatalog.ts`.
+  - Resolved gap leaf pattern discrepancy: Canonical data uses `CG-01` through `CG-30` for gap modules and `CG-xx-Sxx` for gap leaves (`CM-GAP` does not exist in any canonical data).
+  - Updated `LESSON_ID_PATTERN` in `src/storage/validation.ts` to `/^(CM-\d{3}-L\d{2}|CG-\d{2}-S\d{2})$/i` to validate both primary and gap supplement leaves without modifying canonical data.
+- **Wired Lesson Experience & Persistence:**
+  - `LessonReader` wired to `getProgressRepository()`. On navigation, records study visit using canonical lesson ID and updates anonymous profile's `lastVisitedLessonId`.
+  - Guarded against StrictMode development double-mounts, theme toggling, and component rerenders using route-keyed ref (`visitRecordedRef.current !== metadata.id`) to ensure honest visit counts.
+  - Planned/unpublished lessons cannot record visits.
+  - Low-emphasis storage notice in reader header honestly indicates persistence capability (`Local-First Storage: Progress and attempts are safely recorded on this device` vs `Formative Learning Mode: Running in session-only mode`).
+- **Guided Knowledge Check Persistence (`LessonCheck`):**
+  - Connected to `attempt_events` object store.
+  - Submitting an answer creates an immutable attempt record with UUIDv4 event ID, stable lesson ID, check ID, selected option, correctness, hints used count, assistance level (`independent` vs `hint_used`), and honest provenance.
+  - Submissions provide immediate synchronous UI feedback while persisting asynchronously without double-submits.
+  - Previous attempts restored on page return or refresh via pure render derivation (no cascading setState in effects).
+  - Learners can click "Reset & Try Again" to re-attempt formative checks without overwriting previous immutable attempts.
+- **Independent Practice Card (`IndependentPracticeCard`):**
+  - Connected to `attempt_events` object store.
+  - Records attempts with observable rubric criteria.
+  - Enforces honest evidence classification: browser multiple-choice check without proctor/evaluator strictly records as `tier_2_self_check` (or `tier_3_assisted` if hints used), never promoted to `tier_4_independent`.
+- **Learner-Reported Completion:**
+  - Added explicit, accessible, reversible learner-reported completion toggle (`.learner-completion-box` with `aria-pressed`, disclaimer, and honest visit counter).
+  - Explicitly classified as voluntary self-reported completion (`learnerReportedCompleted: boolean`), distinct from verified competency.
+- **Real Google Chrome CDP Browser Verification:**
+  - Verified in real Google Chrome with temporary isolated user profile:
+    - Initial study visit recorded in native IndexedDB (`visitCount: 1`, `lastVisitedLessonId: 'CM-001-L01'`).
+    - Guided check submitted and stored (`opt-b`, `isCorrect: true`, `tier_2_self_check`).
+    - Learner completion toggled to completed (`learnerReportedCompleted: true`).
+    - Full page reload executed via Chrome CDP (`Page.reload({ ignoreCache: true })`).
+    - On reload, saved attempt restored, completion toggle restored, and `visitCount` honestly incremented to 2.
+- **Automated Verification Receipts:**
+  - Vitest: 160 automated tests across 21 test files passing cleanly (+10 comprehensive integration tests in `LessonProgressIntegration.test.tsx`).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: clean production compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M3 Task 03: Continue Learning Dashboard & Honest Progress Indicators — Implemented 2026-11-03
+- **Route Normalization & Verification:**
+  - Verified canonical lesson route is `#/lesson/<canonical-id>`.
+  - Enhanced `parseRouteFromHash` and `parseLessonIdFromHash` in `src/types/navigation.ts` to recognize both `#/lesson/` and `#/lessons/` gracefully, preventing 404s while strictly maintaining `#/lesson/<id>` for all canonical internal links.
+- **Continue Learning on Home (`WelcomeView.tsx` & `ContinueLearningCard.tsx`):**
+  - Implemented Boot.dev-inspired Continue Learning hierarchy in both Studio and Editorial hero sections with strict four-theme structural parity.
+  - First-time visitors see a welcoming Start Learning card recommending the published introductory lesson (`CM-001-L01`) with direct links to Explore Paths and Browse Topics.
+  - Returning learners see their genuine last visited lesson title, path/module context, visit count, self-reported completion status, practice check count, and a direct "Continue Lesson →" button.
+  - Invalid, removed, or unpublished stored IDs fail gracefully to introductory lesson recommendations without broken links.
+- **Real Progress Screen (`ProgressView.tsx` & `progress.css`):**
+  - Replaced placeholder progress messaging with a local-first learner dashboard.
+  - Top cards: Continue Learning (with quick resume link) and Current Learning Path (with clear option to view syllabus, switch, or clear selection).
+  - Activity summary: Displays genuine counts for Published Lessons Visited, Practice Checks Attempted, and Completions (Self-Reported).
+  - Recent Practice & Activity Ledger: Displays chronological log of submitted checks with human-readable lesson titles, exercise IDs, timestamps, and pedagogical evidence tier tags (`Tier 2: Self-Checked Practice`, `Tier 3: Assisted (Hints Used)`).
+  - Clean, welcoming empty state when no activity has been recorded yet (no empty grid of zeros).
+  - Transparent storage state notice (Local-First IndexedDB vs In-Memory Session mode).
+- **Honest Syllabus Progress Indicators:**
+  - Enhanced `PathSyllabus`, `CourseNavSidebar`, and `ModuleAccordion` to reflect stored learning activity.
+  - Published lessons display minimal, accessible status tags: `Available` (unvisited), `Visited` (in-progress with visit count), and `Completed` (self-reported).
+  - Planned topics remain clearly marked `(Planned)` and unclickable.
+  - Explicit progress counts and denominators (e.g. `1 of 1 published lessons completed (self-reported) • 242 total curriculum topics planned`). Never claims 100% course completion based on single published lessons.
+- **Voluntary Learning Path Selection:**
+  - Added "★ Set as My Learning Path" and "Clear Path Selection" controls in `PathSyllabus` and `ProgressView`.
+  - Persists `selectedPathId` to anonymous profile in storage.
+  - Changing or clearing paths never deletes attempts, never locks published lessons, never alters publication status, and preserves shared module activity.
+- **Real Google Chrome CDP Browser Verification:**
+  - 10/10 real-browser acceptance checks passed in headless Google Chrome with an isolated user profile:
+    1. Fresh visitor at 1440px sees Editorial Night default with Start Learning card pointing to `#/lesson/CM-001-L01`.
+    2. Visited `#/lesson/CM-001-L01`, study visit recorded in IndexedDB.
+    3. Submitted guided check: stored in `attempt_events` with `tier_2_self_check`.
+    4. Marked lesson completed: persisted in `lesson_activity`.
+    5. Navigated Home: Continue card immediately reflected returning state (`Studied 1 time`, `✓ Completed`, `1 check attempted`).
+    6. Navigated to `#/progress`: Progress dashboard showed `[1, 1, 1]` with formatted ledger item.
+    7. Selected learning path in `#/paths/cs-foundations`: active path pill rendered.
+    8. Hard browser reload: active path, completion status, and attempt ledger persisted cleanly.
+    9. Progress screen after reload: confirmed selected path and persisted metrics.
+    10. Mobile viewport 360px: verified layout with zero horizontal overflow (`scrollWidth === clientWidth === 360px`).
+- **Automated Verification Receipts:**
+  - Vitest: 172 automated tests across 23 test files passing cleanly (+12 new tests in `ContinueLearningAndDashboard.test.tsx` and `SyllabusProgressIndicators.test.tsx`).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: clean production compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M3 Task 04: Spaced Revision & Assessment Checkpoint Foundation - Implemented 2026-11-03
+- **Deterministic Spaced Revision Scheduling Service (`src/services/spacedReview/spacedReviewService.ts`):**
+  - Implements the conservative retrieval interval sequence `[1, 3, 7, 14, 30]` days (`placementos-conservative-v1`) based on research-backed memory retention curves.
+  - Decoupled from React and fully deterministic via dependency-injected reference time (`now: Date`).
+  - **Remediation & Provenance Integrity:**
+    - Incorrect attempts reset repetition count to 0, mark status as `lapsed`, and reset next interval to 1 day.
+    - Assisted attempts (staged hints viewed) are classified as Tier 3; interval is capped at 1 day and does NOT advance repetition level toward retention.
+    - Unassisted correct attempts (Tier 2/4) expand intervals across 1d, 3d, 7d, 14d, and reach `retained` at 30d.
+    - Reaching `retained` status represents formative retrieval mastery, never proctored Tier 4 independent transfer evidence.
+    - Reading/visiting a lesson alone never schedules spaced reviews (strictly requires submitted formative practice attempts).
+- **Assessment Checkpoint Architecture & Availability Gates (`src/services/assessment/checkpointService.ts`):**
+  - Defines the four assessment tiers: Tier A (Topic Checks), Tier B (Module Checkpoints), Tier C (Cumulative Reviews), and Tier D (Placement Readiness).
+  - Evaluates availability gates honestly based on real authored content:
+    - Topic Check: evaluates to `available` for published lessons, `in_progress` when attempted, and `passed` when passed.
+    - Module Checkpoint (CM-001): strictly reports `unavailable_pending_content` with honest disclosure: *"Requires all 4 module topics to be authored and published (currently 1 published; 3 in planning)."*
+    - Cumulative Reviews & Capstones: honestly report `unavailable_pending_content` or `future_milestone`. Zero fabricated test banks or fake readiness scores.
+- **Progress View Spaced Revision & Assessment Section (`src/views/ProgressView.tsx` & `src/views/progress.css`):**
+  - Added dedicated Spaced Revision & Assessment Gates section to the progress view.
+  - Automatically synchronizes stored reviews via `syncSpacedReviewsForLearner(repo)`.
+  - Displays Due Reviews list with direct "Start Review →" action links.
+  - Displays Scheduled Reviews list with exact due dates and repetition intervals.
+  - Displays Checkpoint Hierarchy card with accessible status pills (`Available Now`, `Passed`, `In Progress`, `Waiting for Content`, `Future Milestone`).
+  - Honest empty state when no practice checks have been submitted yet.
+- **Resolved Three Task 03 Presentation Issues:**
+  - **Issue A (Syllabus Badges):** Replaced noisy text badges (`Available`, `Visited`, `Completed`) in `ModuleAccordion.tsx` with restrained, accessible indicators (`✓` completed, `●` visited, no noisy badge for unvisited).
+  - **Issue B (Curriculum Denominators):** Derived accurate curriculum denominators dynamically in `PathSyllabus.tsx` (`1 of 1 published lesson completed • 241 planned outlines • 242 total curriculum outcomes in track sequence`).
+  - **Issue C (Human-Readable Activity Titles):** Replaced internal exercise IDs like `chk-relative-path` with human-readable titles (`Guided Understanding Check: Navigating Between Folders`) in learner-facing activity lists via `getExerciseDisplayTitle`.
+- **Automated Verification Receipts:**
+  - Vitest: 182 automated tests across 24 test files passing cleanly (+10 new tests in `SpacedReviewAndCheckpoints.test.tsx`).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: clean production compilation (`tsc -b && vite build`).
+  - Google Chrome CDP real-browser verification:
+    - Guided check submission automatically scheduled spaced retrieval review in IndexedDB.
+    - Progress view rendered Spaced Revision & Assessment Gates section with scheduled review.
+    - Topic Check marked `Passed`, Module Checkpoint marked `Waiting for Content`.
+    - Activity ledger rendered human-readable exercise titles.
+    - Viewport test at 360px and 320px mobile widths confirmed zero horizontal overflow.
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted against baseline `492b154`.
+
+## M3 Task 05: Final QA, Sidebar Status Refinement & Milestone Audit - Implemented 2026-11-03
+- **Clean Colored Sidebar Lesson Status Refinement:**
+  - In `ModuleAccordion.tsx` and `module-accordion.css`:
+    - Current published lesson, not marked complete: **BLUE left border** (`.leaf-current-incomplete`, `--color-lesson-current-border`).
+    - Published lesson explicitly marked complete: **GREEN left border** (`.leaf-completed`, `--color-success`).
+    - Visited but not completed: **neutral border** (`.leaf-neutral`), NO noisy "Visited" text badge or dot.
+    - Not visited: **neutral border** (`.leaf-neutral`), NO noisy "Available" badge.
+    - Planned / unpublished outline: muted text, non-clickable row, explicit `(Planned)` label.
+    - **Precedence Rule:** If a completed lesson is also currently open, its left border remains **GREEN** (`.leaf-completed`), while active page styling (`.module-leaf-current` background tint, bold title, and `aria-current="page"`) cleanly indicates that it is currently open.
+    - Applied consistently across Desktop `CourseNavSidebar`, Mobile Course Syllabus drawer, and shared `ModuleAccordion` across all views.
+    - Screen-reader accessible: visually hidden `(Completed)` and `(Current lesson)` status text; subtle right checkmark icon `✓` for completed lessons that never squeezes lesson titles.
+- **Full 13-Step Spaced Revision Lifecycle Verified:**
+  - Deterministic chronological replay implemented in `syncSpacedReviewsForLearner` by calculating sequentially against each attempt's exact `attemptedAt` timestamp.
+  - Advancing test clock past `nextReviewDueAt` accurately reveals the review as due.
+  - Submitting a new unassisted attempt advances `repetitionCount` (1 → 2 → 3 → 4 → 5), expands intervals (`[1, 3, 7, 14, 30]` days), and immediately resolves the previous due state.
+  - Repeated synchronization is provably idempotent (zero duplicate review records, zero artificial advancement).
+  - Remediation path verified: incorrect attempts reset repetition count to 0, mark status as `lapsed`, and reset interval to 1 day.
+  - Assistance-aware path verified: attempts with hints viewed cap next interval at 1 day and do not advance repetition count.
+- **Persistent Data Safety & JSON Backup/Restore Implemented:**
+  - Implemented `importBackupEnvelope` across `IndexedDbProgressAdapter` and `MemoryProgressAdapter`.
+  - Atomic transaction: IndexedDB stores (`profile`, `lesson_activity`, `attempt_events`, `spaced_reviews`) are cleared and populated within a single atomic `'readwrite'` transaction; rolls back on failure without corrupting data.
+  - Deep validation via `validateAndSanitizeBackupEnvelope` checks schema versions (rejecting unsupported future versions > `CURRENT_STORAGE_VERSION`), validates module and lesson IDs against canonical regex patterns, checks path IDs, and validates attempt event fields prior to touching storage.
+  - User-facing backup and restore controls integrated into `SettingsView.tsx`:
+    - "Export Learning Ledger (JSON)" triggers browser download of `placementos-backup-<date>.json`.
+    - "Restore from Backup JSON..." triggers file picker, validates backup file, presents explicit confirmation prompt with summary statistics, and performs safe atomic restoration.
+- **Automated Verification Receipts:**
+  - Vitest: **195 automated tests across 25 test files passing cleanly** (+11 new tests in `FinalM3Acceptance.test.tsx` and +2 in `SpacedReviewAndCheckpoints.test.tsx`).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**. All changes local and uncommitted against baseline `492b154`.
+
 ## Research baseline
 - Location: docs/research-baseline/
 - Active planning files imported: 14

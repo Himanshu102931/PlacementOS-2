@@ -10,8 +10,8 @@
   <title>PlacementOS 2.0 — CS Foundations &amp; Career Preparation</title>
   <script>
     (function () {
-      var storedFamily = 'studio';
-      var storedMode = 'system';
+      var storedFamily = 'editorial';
+      var storedMode = 'dark';
       try {
         if (typeof window !== 'undefined') {
           var params = new URLSearchParams(window.location.search);
@@ -24,7 +24,11 @@
             var f = window.localStorage.getItem('placementos_design_family');
             if (f === 'studio' || f === 'editorial') storedFamily = f;
             var m = window.localStorage.getItem('placementos_theme');
-            if (m === 'light' || m === 'dark' || m === 'system') storedMode = m;
+            if (m === 'light' || m === 'dark' || m === 'system') {
+              storedMode = m;
+              // If returning user had a mode saved without family, default family was studio
+              if (!f) storedFamily = 'studio';
+            }
           }
         }
       } catch (e) { }

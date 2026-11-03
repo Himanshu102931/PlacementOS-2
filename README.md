@@ -6,7 +6,7 @@ PlacementOS 2.0 aims to help learners strengthen their computer science foundati
 
 The platform is being developed from scratch, using original structured teaching content and evidence-aware learning progress.
 
-> **Project status:** Milestone M2 Complete (Verified 3 November 2026). The responsive application shell, navigation, four selectable visual presets, All Paths discovery, centered Course Syllabus, 127-module Browse Topics catalog, and the TOP-inspired three-column Lesson Reader are implemented with full responsive and keyboard accessibility. Exactly 1 canonical lesson (`CM-001-L01`) is published in the lesson registry; all other 426 leaf outcomes represent curriculum planning outlines. Local-first progress persistence and assessment evaluation are scheduled for M3. This repository is private and under active development.
+> **Project status:** Milestone M3 Complete (Verified 3 November 2026). Native browser IndexedDB local-first storage, Editorial Night first-visit default, Continue Learning experience on Home, authentic Progress View with evidence provenance tiers (Tiers 1–4), clean colored sidebar lesson border states (blue active, green completed), deterministic spaced revision retrieval engine (`[1, 3, 7, 14, 30]` days), honest curriculum checkpoint availability gates, and atomic JSON backup export/restore. Exactly 1 canonical lesson (`CM-001-L01`) is published in the lesson registry; all other 426 leaf outcomes represent curriculum planning outlines. This repository is private and under active development.
 
 ## Product Principles
 
@@ -62,7 +62,7 @@ npm run build
 
 1. **M1 - Environment foundation:** Complete (30 October 2026).
 2. **M2 - First learning experience:** Complete (3 November 2026). Application shell, four visual presets, All Paths discovery, centered Path Syllabus, Browse Topics catalog (127 modules / 427 leaf outcomes), TOP-inspired three-column Lesson Reader, and canonical first lesson (`CM-001-L01`).
-3. **M3 - Local-first progress & persistence:** Local learner storage adapter, Continue Learning dashboard, evidence provenance, and assessment evaluation.
+3. **M3 - Local-first progress & persistence:** Complete (3 November 2026). Native browser IndexedDB local storage, Continue Learning dashboard, evidence provenance, clean sidebar border states, deterministic spaced revision lifecycle, assessment availability gates, and JSON backup/restore portability.
 4. **Later milestones:** Curriculum expansion, capstone rubrics, career track specialization, and release gates.
 
 Scope and acceptance criteria are governed by the development master and approved project decisions.

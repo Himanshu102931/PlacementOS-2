@@ -1,22 +1,54 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import type { InteractiveCheck } from '../../types/lesson'
+import type { AttemptEventRecord } from '../../storage/types'
+import { getProgressRepository } from '../../storage'
 
 interface LessonCheckProps {
   check: InteractiveCheck
+  lessonId?: string
+  moduleId?: string
+  savedAttempts?: AttemptEventRecord[]
+  onAttemptSaved?: (attempt: AttemptEventRecord) => void
 }
 
-export function LessonCheck({ check }: LessonCheckProps) {
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
-  const [submitted, setSubmitted] = useState<boolean>(false)
-  const [showHint, setShowHint] = useState<boolean>(false)
+export function LessonCheck({
+  check,
+  lessonId,
+  moduleId,
+  savedAttempts,
+  onAttemptSaved,
+}: LessonCheckProps) {
+  // Find saved attempts for this specific question
+  const checkAttempts = useMemo(() => {
+    return (savedAttempts ?? []).filter((a) => a.exerciseId === check.id)
+  }, [savedAttempts, check.id])
+
+  const latestAttempt = checkAttempts.length > 0 ? checkAttempts[checkAttempts.length - 1] : null
+
+  // User-driven interaction states
+  const [localSelectedId, setLocalSelectedId] = useState<string | null>(null)
+  const [localSubmitted, setLocalSubmitted] = useState<boolean | null>(null)
+  const [localShowHint, setLocalShowHint] = useState<boolean | null>(null)
+  const [userHasReset, setUserHasReset] = useState<boolean>(false)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+
+  // Pure state derivation without cascading effect re-renders
+  const selectedOptionId = userHasReset
+    ? localSelectedId
+    : (localSelectedId ?? latestAttempt?.selectedOptionId ?? null)
+  const submitted = userHasReset
+    ? (localSubmitted ?? false)
+    : (localSubmitted ?? (latestAttempt !== null))
+  const showHint = localShowHint ?? (latestAttempt ? latestAttempt.hintsUsed > 0 : false)
+  const restoredFromHistory = !userHasReset && localSubmitted === null && latestAttempt !== null
 
   const selectedOption = check.options.find((opt) => opt.id === selectedOptionId)
 
   const handleSelect = (optionId: string) => {
-    setSelectedOptionId(optionId)
+    setLocalSelectedId(optionId)
     // If user changes selection after submitting, reset submission state so they can re-check
     if (submitted) {
-      setSubmitted(false)
+      setLocalSubmitted(false)
     }
   }
 
@@ -24,20 +56,62 @@ export function LessonCheck({ check }: LessonCheckProps) {
     if (e) {
       e.preventDefault()
     }
-    if (!selectedOptionId) return
-    setSubmitted(true)
+    if (!selectedOptionId || isSubmitting) return
+
+    const option = check.options.find((opt) => opt.id === selectedOptionId)
+    if (!option) return
+
+    // Synchronously display feedback immediately
+    setUserHasReset(false)
+    setLocalSubmitted(true)
+
+    if (lessonId && moduleId) {
+      setIsSubmitting(true)
+      const repo = getProgressRepository()
+      const hintsCount = showHint ? 1 : 0
+      repo
+        .recordAttempt({
+          lessonId,
+          moduleId,
+          exerciseId: check.id,
+          exerciseType: 'guided-check',
+          selectedOptionId,
+          isCorrect: option.isCorrect,
+          hintsUsed: hintsCount,
+          assistanceLevel: hintsCount > 0 ? 'hints_viewed' : 'none',
+          verifier: 'client_deterministic_rule',
+        })
+        .then((attempt) => {
+          onAttemptSaved?.(attempt)
+        })
+        .catch(() => {
+          // Graceful error fallback
+        })
+        .finally(() => {
+          setIsSubmitting(false)
+        })
+    }
   }
 
   const handleReset = () => {
-    setSelectedOptionId(null)
-    setSubmitted(false)
+    setUserHasReset(true)
+    setLocalSelectedId(null)
+    setLocalSubmitted(false)
   }
+
+  const isDurable = typeof window !== 'undefined' && !!window.indexedDB
 
   return (
     <section id="sec-check" className="lesson-check-card" aria-labelledby="check-heading">
       <div className="check-card-header">
         <span className="check-tag">GUIDED UNDERSTANDING CHECK</span>
-        <span className="check-status-badge">Session Evaluation Only</span>
+        {isDurable && checkAttempts.length > 0 ? (
+          <span className="check-history-tag">
+            {checkAttempts.length} attempt{checkAttempts.length > 1 ? 's' : ''} logged
+          </span>
+        ) : (
+          <span className="check-status-badge">Session Evaluation Only</span>
+        )}
       </div>
 
       <h3 id="check-heading" className="check-title">
@@ -57,7 +131,7 @@ export function LessonCheck({ check }: LessonCheckProps) {
           <button
             type="button"
             className="hint-toggle-btn"
-            onClick={() => setShowHint((prev) => !prev)}
+            onClick={() => setLocalShowHint(!showHint)}
             aria-expanded={showHint}
             aria-controls="check-hint-content"
           >
@@ -139,6 +213,7 @@ export function LessonCheck({ check }: LessonCheckProps) {
         >
           <div className="feedback-badge">
             {selectedOption.isCorrect ? '✓ Correct Understanding' : '✗ Need to Re-evaluate'}
+            {restoredFromHistory && ' (Restored from previous attempt)'}
           </div>
           <p className="feedback-explanation">{selectedOption.explanation}</p>
         </div>

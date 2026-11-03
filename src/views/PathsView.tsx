@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import '../components/paths/paths.css'
 import { PathCard } from '../components/paths/PathCard'
 import { PathSyllabus } from '../components/paths/PathSyllabus'
@@ -6,6 +6,8 @@ import {
   getAllResolvedLearningPaths,
   getResolvedLearningPathById,
 } from '../data/curriculum/learningPaths'
+import { getProgressRepository } from '../storage/progressRepository'
+import type { LearnerProfile } from '../storage/types'
 
 interface PathsViewProps {
   pathId?: string
@@ -13,6 +15,21 @@ interface PathsViewProps {
 
 export function PathsView({ pathId }: PathsViewProps) {
   const allPaths = useMemo(() => getAllResolvedLearningPaths(), [])
+  const [profile, setProfile] = useState<LearnerProfile | null>(null)
+
+  useEffect(() => {
+    let isCancelled = false
+    const repo = getProgressRepository()
+    repo.getProfile().then((p) => {
+      if (!isCancelled) {
+        setProfile(p)
+      }
+    }).catch(() => {})
+
+    return () => {
+      isCancelled = true
+    }
+  }, [])
 
   // If a specific path was requested, attempt to resolve it
   const selectedPath = useMemo(() => {
@@ -64,7 +81,11 @@ export function PathsView({ pathId }: PathsViewProps) {
 
         <div className="paths-grid">
           {allPaths.map((path) => (
-            <PathCard key={path.id} path={path} />
+            <PathCard
+              key={path.id}
+              path={path}
+              isActivePath={profile?.selectedPathId === path.id}
+            />
           ))}
         </div>
       </section>

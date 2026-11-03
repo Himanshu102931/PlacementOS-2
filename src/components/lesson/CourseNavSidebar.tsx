@@ -1,17 +1,20 @@
 import { useMemo, useState } from 'react'
 import type { ResolvedLearningPath } from '../../data/curriculum/learningPaths'
 import { ModuleAccordion } from '../curriculum/ModuleAccordion'
+import type { LessonActivityRecord } from '../../storage/types'
 
 export interface CourseNavSidebarProps {
   coursePath: ResolvedLearningPath
   currentLessonId: string
   className?: string
+  lessonActivities?: Record<string, LessonActivityRecord>
 }
 
 export function CourseNavSidebar({
   coursePath,
   currentLessonId,
   className = '',
+  lessonActivities,
 }: CourseNavSidebarProps) {
   // Find initial parent section and module containing the current lesson
   const parentSection = useMemo(() => {
@@ -139,6 +142,7 @@ export function CourseNavSidebar({
                           onToggle={() => toggleModule(module.id)}
                           idPrefix={`course-nav-m-${module.id}`}
                           currentLessonId={currentLessonId}
+                          lessonActivities={lessonActivities}
                         />
                       )
                     })}

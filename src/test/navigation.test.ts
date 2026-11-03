@@ -35,6 +35,8 @@ describe('Navigation route parsing', () => {
     expect(parseRouteFromHash('#/settings')).toBe('settings')
     expect(parseRouteFromHash('#/lesson')).toBe('lesson')
     expect(parseRouteFromHash('#/lesson/CM-001-L01')).toBe('lesson')
+    expect(parseRouteFromHash('#/lessons')).toBe('lesson')
+    expect(parseRouteFromHash('#/lessons/CM-001-L01')).toBe('lesson')
   })
 
   it('safely recovers lesson in-page section anchors to lesson route', () => {
@@ -75,8 +77,11 @@ describe('Navigation route parsing', () => {
 
   it('correctly extracts lesson IDs from URL hashes', () => {
     expect(parseLessonIdFromHash('#/lesson/CM-001-L01')).toBe('CM-001-L01')
+    expect(parseLessonIdFromHash('#/lessons/CM-001-L01')).toBe('CM-001-L01')
     expect(parseLessonIdFromHash('#/lesson/CM-002-L01#sec-diagram')).toBe('CM-002-L01')
+    expect(parseLessonIdFromHash('#/lessons/CM-002-L01#sec-diagram')).toBe('CM-002-L01')
     expect(parseLessonIdFromHash('#/lesson')).toBe('CM-001-L01')
+    expect(parseLessonIdFromHash('#/lessons')).toBe('CM-001-L01')
     expect(parseLessonIdFromHash('#/foundations', 'CM-001-L01')).toBe('CM-001-L01')
   })
 })
