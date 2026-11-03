@@ -1,0 +1,470 @@
+/* ==========================================================================
+   PlacementOS 2.0 - Learning Paths & Course Syllabus Styles
+   Inspired by The Odin Project: Centered, structured, distraction-free syllabus.
+   Mandatory parity across Obsidian Dark, Technical Light, Editorial Parchment,
+   and Editorial Night presets.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   All Paths Discovery Screen
+   -------------------------------------------------------------------------- */
+
+.paths-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+  width: 100%;
+}
+
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-6, 1.5rem);
+  margin-top: var(--space-4, 1rem);
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-6, 1.5rem);
+  transition: border-color var(--transition-fast, 150ms ease), transform var(--transition-fast, 150ms ease);
+}
+
+.path-card:hover {
+  border-color: var(--color-primary);
+}
+
+.path-card-featured {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-surface) 96%, var(--color-primary) 4%);
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .path-card-featured {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-6, 1.5rem);
+    align-items: center;
+  }
+}
+
+.path-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.path-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.path-badge-featured {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.path-card-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.path-card-featured .path-card-title {
+  font-size: var(--font-size-2xl, 1.5rem);
+}
+
+.path-card-desc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-4, 1rem) 0;
+  flex: 1;
+}
+
+.path-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 0.75rem);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5, 1.25rem);
+  padding-top: var(--space-3, 0.75rem);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.path-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.path-meta-published {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.path-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  margin-top: auto;
+}
+
+.path-card-featured .path-card-actions {
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Centered Course Syllabus (The Odin Project Pattern)
+   -------------------------------------------------------------------------- */
+
+.syllabus-container {
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.syllabus-header-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-6, 1.5rem);
+}
+
+.syllabus-header-card .view-header {
+  max-width: 100%;
+}
+
+.syllabus-header-card .view-lead {
+  max-width: 100%;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.syllabus-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-3, 0.75rem) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.syllabus-nav-links {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+}
+
+.syllabus-toggle-all {
+  display: flex;
+  gap: var(--space-2, 0.5rem);
+}
+
+.syllabus-prereq-box {
+  background: color-mix(in srgb, var(--color-surface-subtle) 90%, var(--color-primary) 10%);
+  border-left: 3px solid var(--color-primary);
+  padding: var(--space-4, 1rem);
+  border-radius: 0 var(--radius-sm, 4px) var(--radius-sm, 4px) 0;
+  margin-top: var(--space-4, 1rem);
+}
+
+.syllabus-prereq-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.syllabus-prereq-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Syllabus Sections List */
+.syllabus-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+.syllabus-section-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  transition: border-color var(--transition-fast, 150ms ease);
+}
+
+.syllabus-section-card:hover {
+  border-color: var(--color-border-strong, var(--color-primary));
+}
+
+.syllabus-section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 1rem);
+  padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.syllabus-section-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.section-toggle-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.section-toggle-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.section-toggle-desc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.section-toggle-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-muted);
+}
+
+.section-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+.syllabus-section-card[data-expanded="true"] .section-chevron {
+  transform: rotate(180deg);
+}
+
+/* Section Body Panel */
+.syllabus-section-panel {
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+  padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
+}
+
+.syllabus-modules-group,
+.syllabus-lessons-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+}
+
+.syllabus-module-block {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm, 4px);
+  padding: var(--space-4, 1rem);
+}
+
+.syllabus-module-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2, 0.5rem) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+}
+
+.syllabus-leaf-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+}
+
+/* Minimal TOP-Inspired Lesson Rows */
+.syllabus-leaf-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+.syllabus-leaf-row:hover {
+  border-color: var(--color-border);
+}
+
+.syllabus-leaf-published {
+  background: color-mix(in srgb, var(--color-surface) 96%, var(--color-primary) 4%);
+  border-color: color-mix(in srgb, var(--color-border) 80%, var(--color-primary) 20%);
+}
+
+.syllabus-leaf-published:hover {
+  border-color: var(--color-primary);
+}
+
+/* Published lesson link */
+.syllabus-lesson-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  width: 100%;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.syllabus-lesson-link:hover,
+.syllabus-lesson-link:focus-visible {
+  text-decoration: underline;
+  color: var(--color-primary-hover, var(--color-primary));
+}
+
+.syllabus-lesson-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.syllabus-lesson-title {
+  flex: 1;
+  word-break: break-word;
+}
+
+.syllabus-lesson-arrow {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  transition: transform var(--transition-fast, 150ms ease);
+  flex-shrink: 0;
+}
+
+.syllabus-lesson-link:hover .syllabus-lesson-arrow {
+  transform: translateX(3px);
+  color: var(--color-primary);
+}
+
+/* Planned topic row */
+.syllabus-planned-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3, 0.75rem);
+  width: 100%;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-secondary);
+}
+
+.syllabus-planned-bullet {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.syllabus-planned-title {
+  flex: 1;
+  word-break: break-word;
+}
+
+.syllabus-planned-note {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+/* Responsive Overrides */
+@media (max-width: 640px) {
+  .syllabus-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .syllabus-nav-links,
+  .syllabus-toggle-all {
+    justify-content: space-between;
+  }
+
+  .syllabus-section-toggle {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-toggle-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .syllabus-leaf-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .syllabus-leaf-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+  }
+}

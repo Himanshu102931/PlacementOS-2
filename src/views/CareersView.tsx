@@ -35,9 +35,9 @@ export function CareersView() {
           {/* Track 1: Frontend */}
           <div className="career-card">
             <div className="career-header">
-              <span className="career-code">Role Track 01</span>
+              <span className="career-code">Specialization 01</span>
               <h3 className="career-title">Frontend Engineer</h3>
-              <span className="status-tag">Skeleton &bull; CM-083&ndash;092</span>
+              <span className="status-tag">10 Modules &bull; Curriculum Outline</span>
             </div>
             <p className="career-desc">
               Build accessible, responsive, and resilient user interfaces using semantic HTML, modern CSS, JavaScript/TypeScript, component architecture, and comprehensive UI testing.
@@ -50,9 +50,9 @@ export function CareersView() {
           {/* Track 2: Backend */}
           <div className="career-card">
             <div className="career-header">
-              <span className="career-code">Role Track 02</span>
+              <span className="career-code">Specialization 02</span>
               <h3 className="career-title">Backend Engineer</h3>
-              <span className="status-tag">Skeleton &bull; CM-093&ndash;102</span>
+              <span className="status-tag">10 Modules &bull; Curriculum Outline</span>
             </div>
             <p className="career-desc">
               Design and implement secure RESTful services, relational database schemas, SQL query optimization, authentication/authorization, input validation, and automated API tests.
@@ -65,9 +65,9 @@ export function CareersView() {
           {/* Track 3: Full-Stack */}
           <div className="career-card">
             <div className="career-header">
-              <span className="career-code">Role Track 03</span>
+              <span className="career-code">Specialization 03</span>
               <h3 className="career-title">Full-Stack Engineer</h3>
-              <span className="status-tag">Skeleton &bull; CM-103&ndash;106</span>
+              <span className="status-tag">4 Modules &bull; Curriculum Outline</span>
             </div>
             <p className="career-desc">
               Connect robust backend services to accessible frontend clients with shared validation contracts, end-to-end integration tests, and structured deployment pipelines.
@@ -80,9 +80,9 @@ export function CareersView() {
           {/* Track 4: Data Analyst */}
           <div className="career-card">
             <div className="career-header">
-              <span className="career-code">Role Track 04</span>
+              <span className="career-code">Specialization 04</span>
               <h3 className="career-title">Data Analyst</h3>
-              <span className="status-tag">Skeleton &bull; CM-107&ndash;116</span>
+              <span className="status-tag">10 Modules &bull; Curriculum Outline</span>
             </div>
             <p className="career-desc">
               Extract business insights from messy datasets using structured spreadsheets, SQL aggregations, grain analysis, descriptive statistics, and ethical visual storytelling.
@@ -95,9 +95,9 @@ export function CareersView() {
           {/* Track 5: Applied ML */}
           <div className="career-card">
             <div className="career-header">
-              <span className="career-code">Role Track 05</span>
+              <span className="career-code">Specialization 05</span>
               <h3 className="career-title">Data Scientist / Applied ML</h3>
-              <span className="status-tag">Skeleton &bull; CM-117&ndash;127</span>
+              <span className="status-tag">11 Modules &bull; Curriculum Outline</span>
             </div>
             <p className="career-desc">
               Formulate ML problems, prepare clean feature splits without data leakage, establish rigorous heuristic baselines, evaluate model trade-offs, and inspect prediction errors.

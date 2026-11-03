@@ -47,7 +47,7 @@ describe('AppShell layout, landmarks, and navigation', () => {
 
     // Next Tab moves to first interactive control inside main content (the breadcrumb link)
     await user.tab()
-    const breadcrumbLink = within(mainElement).getByRole('link', { name: 'Welcome' })
+    const breadcrumbLink = within(mainElement).getByRole('link', { name: 'Home' })
     expect(document.activeElement).toBe(breadcrumbLink)
   })
 
@@ -76,7 +76,7 @@ describe('AppShell layout, landmarks, and navigation', () => {
 
     // Subsequent Tab reaches first interactive element in main (the breadcrumb link)
     await user.tab()
-    const breadcrumbLink = within(mainElement).getByRole('link', { name: 'Welcome' })
+    const breadcrumbLink = within(mainElement).getByRole('link', { name: 'Home' })
     expect(document.activeElement).toBe(breadcrumbLink)
   })
 
@@ -188,7 +188,7 @@ describe('AppShell layout, landmarks, and navigation', () => {
       }),
     ).toBeInTheDocument()
     const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' })
-    expect(within(primaryNav).getByRole('link', { name: 'Browse Subjects' })).toHaveAttribute(
+    expect(within(primaryNav).getByRole('link', { name: 'Browse Topics' })).toHaveAttribute(
       'aria-current',
       'page',
     )
@@ -231,34 +231,34 @@ describe('AppShell layout, landmarks, and navigation', () => {
     render(<AppShell />)
 
     const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' })
-    const welcomeLink = within(primaryNav).getByRole('link', { name: 'Welcome' })
-    const foundationsLink = within(primaryNav).getByRole('link', { name: 'Foundations' })
-    const subjectsLink = within(primaryNav).getByRole('link', { name: 'Browse Subjects' })
-    const careersLink = within(primaryNav).getByRole('link', { name: 'Explore Career Paths' })
+    const homeLink = within(primaryNav).getByRole('link', { name: 'Home' })
+    const pathsLink = within(primaryNav).getByRole('link', { name: 'Paths' })
+    const subjectsLink = within(primaryNav).getByRole('link', { name: 'Browse Topics' })
+    const progressLink = within(primaryNav).getByRole('link', { name: 'Progress' })
 
-    expect(primaryNav).toContainElement(welcomeLink)
-    expect(primaryNav).toContainElement(foundationsLink)
+    expect(primaryNav).toContainElement(homeLink)
+    expect(primaryNav).toContainElement(pathsLink)
     expect(primaryNav).toContainElement(subjectsLink)
-    expect(primaryNav).toContainElement(careersLink)
+    expect(primaryNav).toContainElement(progressLink)
 
-    expect(welcomeLink).toHaveAttribute('aria-current', 'page')
-    expect(foundationsLink).not.toHaveAttribute('aria-current')
+    expect(homeLink).toHaveAttribute('aria-current', 'page')
+    expect(pathsLink).not.toHaveAttribute('aria-current')
   })
 
   it('switches views when hash changes via browser navigation or link click', async () => {
     render(<AppShell />)
     const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' })
 
-    // Switch to foundations
+    // Switch to paths
     act(() => {
-      window.location.hash = '#/foundations'
+      window.location.hash = '#/paths'
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     })
 
     expect(
-      screen.getByRole('heading', { name: /Computer Science Foundations/i, level: 1 }),
+      screen.getByRole('heading', { name: /Explore Learning Paths/i, level: 1 }),
     ).toBeInTheDocument()
-    expect(within(primaryNav).getByRole('link', { name: 'Foundations' })).toHaveAttribute(
+    expect(within(primaryNav).getByRole('link', { name: 'Paths' })).toHaveAttribute(
       'aria-current',
       'page',
     )
@@ -388,8 +388,8 @@ describe('AppShell layout, landmarks, and navigation', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     })
 
-    expect(screen.getByText(/Foundations modules are currently structured as planning outlines/i)).toBeInTheDocument()
-    expect(screen.getByText(/scheduled for implementation in/i)).toBeInTheDocument()
+    expect(screen.getByText(/Lesson CM-001-L01 above is the first fully authored/i)).toBeInTheDocument()
+    expect(screen.getByText(/The remaining 126 curriculum modules and 426 leaf units in the register currently represent planned outlines/i)).toBeInTheDocument()
 
     // Go to careers
     act(() => {

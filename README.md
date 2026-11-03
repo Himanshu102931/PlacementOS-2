@@ -6,7 +6,7 @@ PlacementOS 2.0 aims to help learners strengthen their computer science foundati
 
 The platform is being developed from scratch, using original structured teaching content and evidence-aware learning progress.
 
-> **Project status:** Active development (M2). The responsive application shell, navigation, and four selectable visual presets are implemented. Production lessons, assessments, and learner-progress storage are not yet available. This repository is private and is not production-ready.
+> **Project status:** Milestone M2 Complete (Verified 3 November 2026). The responsive application shell, navigation, four selectable visual presets, All Paths discovery, centered Course Syllabus, 127-module Browse Topics catalog, and the TOP-inspired three-column Lesson Reader are implemented with full responsive and keyboard accessibility. Exactly 1 canonical lesson (`CM-001-L01`) is published in the lesson registry; all other 426 leaf outcomes represent curriculum planning outlines. Local-first progress persistence and assessment evaluation are scheduled for M3. This repository is private and under active development.
 
 ## Product Principles
 
@@ -61,8 +61,9 @@ npm run build
 ## Development Roadmap
 
 1. **M1 - Environment foundation:** Complete (30 October 2026).
-2. **M2 - First learning experience:** Original UI, navigation, curriculum entry, and learner interaction.
-3. **Later milestones:** Curriculum expansion, assessment, evidence-aware progress, persistence, quality assurance, and release preparation.
+2. **M2 - First learning experience:** Complete (3 November 2026). Application shell, four visual presets, All Paths discovery, centered Path Syllabus, Browse Topics catalog (127 modules / 427 leaf outcomes), TOP-inspired three-column Lesson Reader, and canonical first lesson (`CM-001-L01`).
+3. **M3 - Local-first progress & persistence:** Local learner storage adapter, Continue Learning dashboard, evidence provenance, and assessment evaluation.
+4. **Later milestones:** Curriculum expansion, capstone rubrics, career track specialization, and release gates.
 
 Scope and acceptance criteria are governed by the development master and approved project decisions.
 

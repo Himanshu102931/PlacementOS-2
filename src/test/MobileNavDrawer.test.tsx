@@ -169,8 +169,8 @@ describe('Mobile Navigation Drawer & Scroll Isolation', () => {
     await user.click(toggleBtn)
 
     const drawer = screen.getByRole('dialog', { name: /Mobile navigation/i })
-    const foundationsLink = within(drawer).getByRole('link', { name: /Foundations/i })
-    await user.click(foundationsLink)
+    const pathsLink = within(drawer).getByRole('link', { name: /Paths/i })
+    await user.click(pathsLink)
 
     expect(screen.queryByRole('dialog', { name: /Mobile navigation/i })).not.toBeInTheDocument()
     expect(document.body).not.toHaveClass('mobile-menu-open')
@@ -255,14 +255,14 @@ describe('Mobile Navigation Drawer & Scroll Isolation', () => {
     await user.click(toggleBtn)
     expect(document.body).toHaveClass('mobile-menu-open')
 
-    // Navigate to Careers via mobile menu
+    // Navigate to Paths via mobile menu
     const drawer = screen.getByRole('dialog', { name: /Mobile navigation/i })
-    const careersLink = within(drawer).getByRole('link', { name: /Explore Career Paths/i })
-    await user.click(careersLink)
+    const pathsLink = within(drawer).getByRole('link', { name: /Paths/i })
+    await user.click(pathsLink)
 
     // Drawer is closed and scroll lock removed
     expect(screen.queryByRole('dialog', { name: /Mobile navigation/i })).not.toBeInTheDocument()
     expect(document.body).not.toHaveClass('mobile-menu-open')
-    expect(window.location.hash).toBe('#/careers')
+    expect(window.location.hash).toBe('#/paths')
   })
 })

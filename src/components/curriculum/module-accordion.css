@@ -1,0 +1,215 @@
+/* PlacementOS 2.0 — Unified Module Accordion Styles (Paths & Browse Topics) */
+
+.module-accordion {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+  width: 100%;
+}
+
+.module-accordion:hover {
+  border-color: var(--color-primary);
+}
+
+.module-accordion-expanded {
+  border-color: var(--color-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.module-accordion-heading {
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.module-accordion-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--color-ink);
+  transition: background-color 0.15s ease;
+}
+
+.module-accordion-toggle:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+.module-accordion-toggle:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+.module-accordion-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  word-break: break-word;
+}
+
+.module-accordion-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.module-accordion-toggle:hover .module-accordion-chevron {
+  color: var(--color-primary);
+}
+
+.module-accordion-toggle[aria-expanded="true"] .module-accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+/* Expanded Lessons Panel */
+.module-accordion-panel {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-canvas);
+  padding: var(--space-3) var(--space-4);
+}
+
+.module-accordion-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.module-leaf-row {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  overflow: hidden;
+}
+
+.module-leaf-row:hover {
+  border-color: var(--color-primary);
+}
+
+.module-leaf-published {
+  border-left: 3px solid var(--color-success);
+}
+
+.module-leaf-current {
+  border-left: 3px solid var(--color-primary);
+  background-color: var(--color-surface-subtle);
+}
+
+.module-leaf-matched {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* Published Lesson Link */
+.module-lesson-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.module-lesson-link-current {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.module-lesson-link:hover .module-lesson-title {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.module-lesson-link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+.module-lesson-icon {
+  font-size: 0.9375rem;
+  flex-shrink: 0;
+}
+
+.module-lesson-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.35;
+}
+
+/* Planned Lesson Row */
+.module-planned-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+}
+
+.module-planned-bullet {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.module-planned-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-muted);
+  word-break: break-word;
+}
+
+.module-planned-tag {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Mobile Adjustments (320px - 480px) */
+@media (max-width: 480px) {
+  .module-accordion-toggle {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .module-accordion-panel {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .module-lesson-link,
+  .module-planned-row {
+    padding: var(--space-2) var(--space-2);
+    font-size: 0.8125rem;
+  }
+}

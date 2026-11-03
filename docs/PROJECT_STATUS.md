@@ -1,6 +1,6 @@
 # PlacementOS 2.0 — Live Project Status
 
-Updated: 2026-11-02
+Updated: 2026-11-03
 
 ## Project identity
 - Name: PlacementOS 2.0
@@ -169,6 +169,323 @@ Updated: 2026-11-02
 - **66 automated tests across 9 test files passing cleanly** (+11 new tests in `src/test/MobileNavDrawer.test.tsx` verifying toggle accessibility, body scroll-lock lifecycle, modal dialog semantics, backdrop dismissal, Escape restoration, focus trap, route-change cleanup, appearance preset switching stability, unmount cleanup, resize auto-close, and AppShell integration).
 - ESLint: 0 errors, 0 warnings. TypeScript production build: clean. Bundle: 283 kB JS / 36 kB CSS (129ms). All changes unstaged; no commits made.
 
+## M2 Task 02: First Production Learning Experience & Mandatory Unified Layout - Verified 2026-11-02
+- **Canonical first lesson identified and authored**:
+  - Module ID: `CM-001` (File and device literacy)
+  - Canonical Leaf ID: `CM-001-L01`
+  - Competency ID: `DIG-01` (Navigate files folders extensions downloads and safe backups)
+  - Title: "Files, Folders, and Project Organization"
+  - Prerequisites: None (entry-level foundations, 0 prior requirements)
+  - Estimated learning duration: 12–15 minutes (explicitly labeled as an estimate)
+- **Typed, reusable lesson data contract** (`src/types/lesson.ts`):
+  - Extensible, non-JSX data schema supporting metadata, why, before-you-begin, core teaching sections with key terms and analogies (with mandatory limitations), diagrams, worked example with step-by-step reasoning, misconceptions, guided understanding checks, and independent practice with rubrics.
+  - No CMS or external abstractions introduced.
+- **Deep original lesson content authored** (`src/data/lessons/cm001L01.ts`):
+  - Why this topic matters, plain-language definitions (File, Directory, Root, Absolute Path, Relative Path, `.`, `..`).
+  - Beginner analogy ("The Mobile Office Box") with its explicit computer-vision limitation.
+  - Step-by-step path trace across subfolders (`index.html`, `styles/style.css`, `assets/avatar.png`).
+  - 3 common novice misconceptions compared against reality and impact.
+  - Formative guided check with staged hints and per-option reasoning feedback.
+  - Novel independent practice problem with multi-level directory traversal and observable rubric criteria.
+  - Deliberate practice prompt and next canonical curriculum outcome link (`CM-001-L02`).
+  - Editorial receipt with ACM CS2023 / MDN citations, CC-BY-4.0 license, and `READY_FOR_PILOT` status.
+- **Mandatory Unified Lesson Layout Refactor** (`src/components/lesson/LessonReader.tsx`):
+  - Corrected divergent lesson layouts between Obsidian Dark and Editorial Night per owner product decision.
+  - All four visual presets (Obsidian Dark, Technical Light, Editorial Parchment, Editorial Night) now present the **EXACT SAME** page structure, layout, section order, heading hierarchy, sidebar position (left on desktop, stacked on mobile), note placement, diagrams, and interactive controls.
+  - Single shared `LessonReader` component replaces divergent `StudioLessonView` and `EditorialLessonView` (obsolete files cleanly removed).
+  - Visual differentiation strictly preserved through CSS design tokens, typography, color palettes, borders, shadows, and subtle accents.
+- **Router Hash Preservation & Anchor Safety**:
+  - Replaced raw in-page anchor links with `handleSectionJump`: smooth-scrolls and shifts keyboard focus to the target section while preserving the SPA route `#/lesson/CM-001-L01` in the history state without blowing away the route hash.
+  - Updated `parseRouteFromHash` and `parseLessonIdFromHash` (`src/types/navigation.ts`) to safely recover to the lesson view if an anchor hash (such as `#/sec-recap` or `#sec-recap`) is loaded directly or refreshed.
+- **Honest evidence and persistence behavior maintained**:
+  - Interactive checks and independent analysis evaluated in memory via session-only state.
+  - Prominent banner explicitly informs learner that answers reset on refresh and that persistent evidence recording is scheduled for M3.
+  - Zero claims of false mastery, cloud synchronization, or inflated certification.
+  - Graceful recovery view for unauthored curriculum outline IDs with direct link back to canonical first lesson.
+- **Foundations view updated** (`src/views/FoundationsView.tsx`):
+  - Prominent featured lesson card launching `CM-001-L01` directly.
+  - Honest disclosure clarifying that 1 lesson is live and Module CM-001 is partially active, while remaining 126 modules / 426 leaf outlines remain planned coverage.
+- **85 automated tests across 12 test files passing cleanly** (+19 new tests across `lesson-data.test.ts`, `LessonReader.test.tsx`, `LessonPresetsAndNavigation.test.tsx`, and `navigation.test.ts`).
+- ESLint: 0 errors, 0 warnings. TypeScript production build: clean. Bundle: 330 kB JS / 56 kB CSS (160ms). `git diff --check`: clean (0 whitespace errors). All changes unstaged; no commits made.
+
+## M2 Task 03: Production Curriculum Catalog & Subject Browser - Implemented 2026-11-02
+- **Authoritative canonical curriculum data model & generator** (`src/data/curriculum/canonicalCatalog.ts`, `scripts/generate-catalog.cjs`):
+  - Invariants strictly derived and verified against the canonical CSV registers:
+    - 127 canonical modules (`CURRICULUM_127_MODULE_INDEX.csv`)
+    - 427 total planned leaf outcomes (`CURRICULUM_427_LEAF_OUTLINES.csv`)
+    - 392 primary module leaf outcomes mapped directly to CM-001 through CM-127
+    - 35 curriculum gap supplement leaf outcomes mapped to 30 gap supplement clusters (CG-01 through CG-30)
+    - 6 curriculum divisions (Foundations & Programming, Core Computer Science, Data Structures & Algorithms, Campus Placement Core, Role-Specific Tracks & Exploration, Curriculum Gap Supplements)
+- **Truthful publication status logic** (`src/utils/curriculumCatalog.ts`):
+  - Dynamically derived from the authoritative lesson registry (`src/data/lessons/index.ts`):
+    - 1 published lesson live: `CM-001-L01` (Files, Folders, and Project Organization)
+    - Module `CM-001` marked `partially_authored` (1/3 leaves published)
+    - 126 remaining modules marked `planned`
+    - 426 remaining leaf units marked `outline_only` or `gap_outline_only`
+    - Zero fabricated lessons, false claims of completion, or manufactured completion percentages
+- **Production Subject Browser UI** (`src/views/SubjectsView.tsx`, `src/components/catalog/`):
+  - Replaces placeholder view with a fully functional curriculum browser.
+  - Interactive search across module IDs, titles, proposed topics, candidate competencies, leaf IDs, learning objectives, and evidence evaluation methods.
+  - Progressive disclosure: modules expand to reveal leaf outcomes with accessible toggle controls (`aria-expanded`, `aria-controls`, `role="region"`). Search query matching child leaves automatically surfaces and expands parent modules.
+  - Dual filter controls: filter by authentic curriculum division and by publication availability.
+  - Search clear affordance, results counter (`Showing X modules • Y outcomes`), Expand All / Collapse All controls, and friendly empty state with one-click filter reset.
+  - Working reader navigation for published lesson `CM-001-L01` (`Read Published Lesson →`) while planned outlines clearly disclose that full teaching manuscripts are scheduled for future authoring.
+- **Mandatory four-theme visual & structural parity** (`src/components/catalog/catalog.css`):
+  - Single unified React component tree shared across Obsidian Dark, Technical Light, Editorial Parchment, and Editorial Night.
+  - Zero divergent component structures or separate catalog templates.
+  - Responsive down to 320px viewport with no horizontal overflow, readable cards, and visible keyboard focus states.
+- **99 automated tests across 14 test files passing cleanly** (+14 new tests across `src/test/curriculum-catalog.test.ts` and `src/test/SubjectsView.test.tsx` verifying exact counts, referential integrity, search/filter algorithms, accessibility, publication derivation, and theme parity).
+- ESLint: 0 errors, 0 warnings. TypeScript production build: clean. `git diff --check`: clean (0 whitespace errors). All changes unstaged; no commits made.
+
+## M2 Task 03A: Catalog Disclosure Fix & Learner-First Lesson UX - Verified 2026-11-02
+- **Module Expansion / Collapsing Architecture Fix** (`src/views/SubjectsView.tsx`):
+  - Solved root cause of non-collapsing modules: abolished conflicting multi-tier states (`isAllExpanded`, `autoExpandedModuleIds`, `manuallyExpandedIds`) in favor of a single authoritative `expandedModuleIds: Set<string>` state.
+  - All modules start completely collapsed by default on page load (including CM-001).
+  - Explicit toggle button opens only the selected module; second click collapses it.
+  - Independent multi-module inspection supported.
+  - Expand All / Collapse All controls operate deterministically across all currently visible modules.
+  - Search auto-expands parent modules for matching outcomes, but user's manual collapse action immediately takes precedence and stays collapsed.
+  - Pure event-driven state adjustment without cascading `useEffect` renders (0 React hook warnings).
+- **Accurate Catalog Entity Statistics & Partitioning** (`src/types/curriculum.ts`, `src/utils/curriculumCatalog.ts`, `src/components/catalog/CatalogSearchFilter.tsx`):
+  - Resolved previous conflation of 157 total groups into ordinary modules.
+  - Explicitly distinguishes 127 primary curriculum modules (CM-001 to CM-127) from 30 supplemental bridge clusters (CG-01 to CG-30).
+  - Explicitly distinguishes 392 primary leaf outcomes from 35 supplement leaf outcomes (427 total outcomes).
+  - Consistent entity counts reflected across summary cards, search results counter (`Showing 127 modules + 30 supplemental groups • 427 outcomes`), and division headings.
+- **Learner-First Presentation & De-Jargonization** (`src/components/catalog/ModuleCard.tsx`, `src/components/catalog/LeafOutcomeItem.tsx`, `src/views/SubjectsView.tsx`, `src/views/FoundationsView.tsx`):
+  - Removed internal research codes (`CM-001`, `CM-001-L01`, `DIG-01`), `READY_FOR_PILOT`, "Editorial Lifecycle Status", and editorial receipt jargon from primary learner-visible headings.
+  - Replaced internal codes with readable titles and honest human-facing statuses (e.g. `File and device literacy | ● 1 of 3 lessons available`).
+  - Canonical identifiers preserved internally for routing, search matching, attributes (`data-module-id`, `data-leaf-id`), and secondary audit inspection.
+  - Citations, licenses, and editorial QA details moved into a secondary collapsible disclosure (`<details className="lesson-source-details">`).
+- **The Odin Project–Inspired Lesson Reading Experience** (`src/components/lesson/LessonReader.tsx`, `src/App.css`):
+  - Clear human header with name-based breadcrumb (`Welcome > Foundations > File and device literacy > Files, Folders, and Project Organization`).
+  - Lesson Overview box with highlighted bulleted learning objectives (`#sec-overview`).
+  - Focused, distraction-free reading progression: Why It Matters, Before You Begin, Core Concepts with key terms & analogy limitations, Project Structure Diagram, Worked Example with step-by-step reasoning, Common Pitfalls with contrast tables.
+  - Distinct Knowledge Check block (`#sec-check`) wrapping guided checks with staged hints and constructive per-option feedback.
+  - Distinct Assignment card (`#sec-assignment`) wrapping independent practice with concrete observable rubric criteria.
+  - Summary & Deliberate Practice (`#sec-recap`) with hands-on exercise prompt and next canonical topic preview.
+  - Curated Additional Resources section (`#sec-resources`) linking ACM/IEEE CS2023, MDN path resolution docs, and POSIX path standards.
+  - Secondary collapsible "Sources & Lesson Details" containing complete provenance receipts.
+- **Explicit Free-Access Curriculum Policy**:
+  - Implemented and verified: any published lesson can be opened immediately without sequential lockouts, required diagnostic exams, or prerequisite gating.
+  - Highlighted across Foundations and Subject Browser notice banners.
+- **Universal Design Parity Across All 4 Themes**:
+  - Exact 100% component and DOM structure parity preserved across Obsidian Dark, Technical Light, Editorial Parchment, and Editorial Night.
+- **98 automated tests across 14 test files passing cleanly** with 0 regressions.
+- ESLint: 0 errors, 0 warnings. TypeScript production build: clean. `git diff --check`: clean (0 whitespace errors). All changes unstaged; no commits made.
+
+## M2 Task 04: Paths, Course Syllabus & Navigation Redesign (Stage 1) - Verified 2026-11-02
+- **Canonical UX Specification Created** (`docs/CANONICAL_UX_SPECIFICATION.md`):
+  - Five-screen core architecture documented: Home/Orientation (`#/`), All Paths (`#/paths`), Course Syllabus (`#/paths/:pathId`), Browse Topics (`#/subjects`), and Unified Lesson Reader (`#/lesson/:lessonId`).
+  - The Odin Project–inspired centered course syllabus roadmap and Boot.dev-inspired progress transparency patterns formally established.
+  - Invariants: Universal free-access policy, referential integrity across learning paths, zero compulsory diagnostics or locked progression, and four-theme presentation parity.
+- **Authoritative Learning Paths Data Architecture** (`src/data/curriculum/learningPaths.ts`):
+  - Strictly curates and references canonical modules from `CANONICAL_MODULES` (CM-001 through CM-127) without creating duplicate module records or inventing lesson IDs.
+  - Prominently featured **Computer Science Foundations** path with 10 structured sections covering 77 modules and 242 leaf topics.
+  - Five specialized role tracks: Frontend, Backend, Full-Stack, Data Analyst, and Applied Machine Learning.
+  - Dynamic resolution: counts of modules, topics, and published lessons derived authentically from `ALL_CANONICAL_LEAVES` and `LESSON_REGISTRY`.
+- **All Paths Discovery Experience** (`src/views/PathsView.tsx`, `src/components/paths/PathCard.tsx`, `src/components/paths/paths.css`):
+  - Clean, modern, accessible overview presenting all available directions without commitment.
+  - Recommended CS Foundations path prominently highlighted with distinct badge and expanded layout.
+  - Authentic module/topic counts and published lesson indicators (`● 1 lesson available` vs `Syllabus in review`).
+  - Zero compulsory path selection, zero paywalls, zero accounts.
+- **The Odin Project–Inspired Course Syllabus** (`src/components/paths/PathSyllabus.tsx`):
+  - Centered syllabus container (`max-width: 860px`, centered) displaying path roadmap.
+  - Path header with human title, detailed description, prior knowledge recommendations, and clear notice that prerequisites are educational advice, not access locks.
+  - Quick action bar: "← All Paths", "Browse All Topics", and Expand All / Collapse All controls.
+  - Collapsible section hierarchy: all 10 sections start completely collapsed by default.
+  - Independent manual expansion and collapse with accessible toggle controls (`aria-expanded`, `aria-controls`, `role="region"`).
+  - Clear publication demarcation: published lesson `CM-001-L01` renders with human title "Files, Folders, and Project Organization", active status tag, and a working "Start Lesson →" link opening the lesson reader.
+  - Planned topics display honest "Outline only • Planned" disclosure without interactive deception.
+- **Simplified Global Navigation** (`src/types/navigation.ts`, `src/components/layout/AppShell.tsx`, `src/components/layout/AppHeader.tsx`):
+  - Primary navigation streamlined to 4 destinations: **Home**, **Paths**, **Browse Topics**, **Progress**.
+  - Secondary navigation keeps **Settings** and Appearance Picker compact.
+  - Complete backwards compatibility preserved: `#/foundations` maps directly to Foundations view, `#/careers` preserves career view, `#/topics` and `#/learn` map to Browse Topics, and `#/paths/cs-foundations` delivers the full CS Foundations syllabus.
+- **113 automated tests across 16 test files passing cleanly** (+15 new tests in `src/test/paths-data.test.ts` and `src/test/PathsView.test.tsx` verifying path data referential integrity, section collapse/expand mechanics, published vs planned launch links, navigation routes, and universal 4-theme structural parity).
+- ESLint: 0 errors, 0 warnings. TypeScript production build: clean. `git diff --check`: clean (0 whitespace errors). All changes unstaged; no commits made.
+
+## M2 Task 04A: Minimal Syllabus UX & Compact Topic Catalog - Implemented 2026-11-02
+- **Permanent Disclosure Distinction:**
+  - *Paths / Course Syllabus (`#/paths/:pathId`):* Sections start **expanded by default** on page load (The Odin Project pattern), allowing immediate viewing of all lesson titles without opening every section. Manual collapse/expand is fully preserved.
+  - *Browse Topics (`#/subjects`):* Top-level divisions AND module detail panels start **collapsed by default**, presenting a fast, compact overview. Expanding a division reveals modules; expanding a module reveals its leaf outcomes.
+- **De-Jargonization & Elimination of Internal Administrative Identifiers:**
+  - Raw curriculum range tags (e.g. `CM-001 – CM-038`), module code tags (`CM-001`), leaf codes (`CM-001-L01`), and competency codes (`DIG-01`) removed from learner-facing headings, tags, and badges across Paths, Syllabus, Browse Topics, Foundations, and Careers.
+  - All identifiers preserved internally for references, routes, progress tracking, and accessibility via HTML `data-module-id` and `data-leaf-id`.
+  - Replaced with human-readable language (e.g. "Specialization 01", "10 Modules • Curriculum Outline").
+- **Quiet, Minimal The Odin Project–Inspired Lesson Rows:**
+  - Repetitive status labels ("Active Lesson Live", "Available", "Start Lesson", "Outline only", "Planned Module", "Planned Curriculum Outline") completely removed.
+  - Published lessons display clean clickable title links with a subtle book icon and right chevron (`#/lesson/CM-001-L01`).
+  - Planned topics use understated typography with `(Planned)` label and zero fake links.
+- **Mobile Browse Topics Spacing Defect Resolved:**
+  - Fixed root cause where CSS `display: flex` overrode the HTML `[hidden]` attribute on `.module-leaves-panel`, causing huge empty gaps on 360px mobile viewports.
+  - Replaced with React conditional rendering (`{isExpanded && <div ...>}`) plus strict CSS `[hidden] { display: none !important; }` and tightened card padding.
+- **Desktop Syllabus Text Width Fixed:**
+  - Fixed root cause where `.view-header` had `max-width: var(--max-reading-width)` (70ch / ~500px), causing premature text wrapping and ~300px of dead space on desktop. Set `max-width: 100%` inside `.syllabus-header-card` to use the full 860px box width naturally.
+- **Universal 4-Theme Parity & Quality Gates:**
+  - 115 automated tests across 16 test files passing cleanly.
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite production build: 0 errors, clean output.
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Task 04B: Unified Module Accordions - Implemented 2026-11-03
+- **Unified Hierarchy across Paths and Browse Topics:**
+  - *Paths / Course Syllabus (`#/paths/:pathId`):* Sections start expanded by default, revealing the main module headings. All individual modules start **collapsed by default**. Clicking a module heading expands its lesson list; clicking again collapses it. Multiple modules expand independently.
+    `Course` → `Section (expanded)` → `Module heading (collapsed)` → `Lessons (on module expand)`.
+  - *Browse Topics (`#/subjects`):* Subject divisions start collapsed by default. Opening a division displays compact module headings. All modules start **collapsed by default**. Clicking a module heading reveals its lessons.
+    `Browse Topics` → `Subject division (collapsed)` → `Module heading (collapsed)` → `Lessons (on module expand)`.
+- **Reusable `ModuleAccordion` Component (`src/components/curriculum/ModuleAccordion.tsx`):**
+  - Shared semantic module accordion used in both Paths and Browse Topics.
+  - Semantic `<button type="button" className="module-accordion-toggle" aria-expanded={isExpanded} aria-controls={panelId}>` with right-aligned rotating chevron.
+  - Keyboard accessible via `Enter` and `Space` with clear `:focus-visible` styling.
+  - No links nested inside buttons.
+  - Eliminated separate "View Topics (3)" / "Hide Topics (3)" buttons; the heading row itself is the primary click target.
+  - For collapsed modules: displays only the human-readable title and chevron (zero administrative IDs, zero badges, zero verbose descriptions).
+  - For expanded modules: clean lesson rows with clickable published lesson links (`#/lesson/CM-001-L01`) and quiet non-clickable `(Planned)` topic rows.
+- **Verification & Quality Gates:**
+  - 119 automated tests across 17 test files passing cleanly (+4 new tests in `src/test/ModuleAccordion.test.tsx` verifying keyboard accessibility, semantic ARIA attributes, search highlighting, and link isolation).
+  - ESLint: 0 errors, 0 warnings (resolved synchronous `setState` in effect by handling search auto-expansion in event handler).
+  - TypeScript production build: 0 errors, clean output.
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Task 05: TOP-Inspired Three-Column Lesson Reader - Implemented 2026-11-03
+- **Three-Column Desktop Architecture (`src/components/lesson/LessonReader.tsx`, `src/components/lesson/CourseNavSidebar.tsx`, `src/components/lesson/lesson-reader.css`):**
+  - **LEFT — Course Navigation (`CourseNavSidebar.tsx`):**
+    - Renders the relevant course syllabus (dynamically resolved via `getPathForLesson` with fallback to Computer Science Foundations).
+    - Top action: "← Back to Course" link navigating directly to `#/paths/:pathId`.
+    - Collapsible section toggles with module accordions reusing `ModuleAccordion`.
+    - Automatically reveals the current lesson's parent section and parent module on initial navigation (`expandedSectionIds` and `expandedModuleIds` initialized to active ancestors).
+    - Other modules remain collapsed until independently expanded.
+    - Active lesson is highlighted with `aria-current="page"` and a distinct `Current` badge.
+    - Published lessons link directly to readers (`#/lesson/CM-001-L01`); planned topics are visible with `(Planned)` and no fake links.
+    - Prominent internal administrative IDs (`CM-001`) omitted from learner-facing display.
+  - **CENTER — Lesson Content (`reader-article`):**
+    - Focused article with comfortable reading width (`max-width: 760px`).
+    - Breadcrumbs: `Home > Paths > Course Name > Module Name > Lesson Title`.
+    - Preserves the complete canonical instructional manuscript: Overview & Objectives, Why It Matters, Before You Begin, Key Terms & Analogy Limitations, Project Structure Schematic Diagram, Worked Path Trace with Step-by-Step Reasoning, Common Novice Misconceptions, Formative Knowledge Check, Independent Practice Challenge with Observable Rubric Criteria, Lesson Summary, Deliberate Practice Exercise, Additional Authoritative Resources, and Audit Details Colophon.
+    - End-of-lesson navigation actions ("Back to Course Syllabus", "Return to Foundations", "Browse All Curriculum Outlines").
+  - **RIGHT — On This Page (`reader-toc-sidebar`):**
+    - Lists ONLY internal lesson headings (11 sections), not course modules.
+    - Live scrollspy highlighting active heading using `IntersectionObserver`.
+    - Smooth scrolling with focus management preserving the valid SPA route (`#/lesson/CM-001-L01`) without hash collisions.
+    - Prerequisite chain status and system/historical notes.
+- **Responsive Adaptations (< 1180px down to 320px):**
+  - Single/two-column priority reading flow.
+  - Accessible mobile toolbar provides quick toggle buttons for "Course Syllabus" and "On This Page" without horizontal scrolling or nested scroll traps.
+  - Zero interference with the global mobile navigation drawer.
+- **Universal 4-Theme Parity & Quality Gates:**
+  - 125 automated tests across 18 test files passing cleanly (+6 new tests in `src/test/ThreeColumnLessonReader.test.tsx` verifying three-column semantic landmarks, auto-reveal of active lesson/module, independent module accordion expansion, right-sidebar TOC links, mobile toolbar, and 4-theme structural parity).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript production build: 0 errors, clean output.
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Task 05A: Save Conflict Resolution & Three-Column Lesson Layout Correction — Implemented 2026-11-03
+- **Save Conflict Safely Resolved (`src/components/lesson/LessonReader.tsx`):**
+  - Stopped write operations and extracted both on-disk version and editor buffer version to isolated scratch backups outside the Git repository (`scratch/LessonReader.ondisk.bak.tsx` and `scratch/LessonReader.editorbuffer.bak.tsx`).
+  - Analysis confirmed that the unsaved editor buffer contained an accidental splice of outdated 2-column code. The on-disk version was verified and cleanly reconciled with complete three-column architecture and canonical educational schema mappings.
+- **Root Cause 1: Missing Right Sidebar ("On This Page" appearing beneath Course Nav in left column):**
+  - In `src/App.css` (lines 1983-1988), legacy `.unified-lesson-reader` was declared with `grid-template-columns: 260px minmax(0, 1fr);` (only 2 columns).
+  - Additionally, parent `.main-container` was constrained to `--max-content-width: 1240px;`, which on wide desktop (~1650px) choked the grid width and triggered premature responsive column dropping.
+  - When the 2-column grid applied, direct Child 3 (`<aside className="reader-toc-sidebar">`) auto-flowed into Row 2, Column 1 — directly beneath Child 1 (`<CourseNavSidebar>`)!
+  - **Correction:** Removed conflicting 2-column CSS declarations from `App.css`. Added `.main-container-wide { max-width: 1600px; }` to `AppShell.tsx` on lesson routes. Explicitly assigned grid tracks in `src/components/lesson/lesson-reader.css`:
+    - `.three-column-reader { display: grid; grid-template-columns: 280px minmax(0, 1fr) 240px; gap: var(--space-6); max-width: 1600px; margin: 0 auto; }`
+    - `.reader-course-nav { grid-column: 1; }`
+    - `.reader-article { grid-column: 2; max-width: 52rem; }`
+    - `.reader-toc-sidebar { grid-column: 3; }`
+    This structural invariant ensures Child 3 can never be forced under Child 1.
+- **Root Cause 2: Squeezed Lesson Titles (Near-Character-by-Character Wrapping):**
+  - An oversized `.module-current-badge` ("CURRENT" badge) was forced inside `.module-lesson-link` with `margin-left: auto; flex-shrink: 0;`.
+  - In a 260px–280px sidebar with nested accordion padding, the available width for `.module-lesson-title` shrank below 95px, and `word-break: break-word` forced individual words into vertical stacks.
+  - **Correction:** Removed the bulky "CURRENT" badge completely. The active lesson is subtly and cleanly indicated via `.module-leaf-current` (3px accent border, subtle background tint, bold text, and `aria-current="page"`). Set `overflow-wrap: break-word; word-break: normal; line-height: 1.35;` so titles wrap naturally at word boundaries with ample horizontal room.
+- **Root Cause 3: Cluttered Right Sidebar & Heavy Orange Notice Banner:**
+  - Removed large orange session banner and replaced it with an accessible, low-emphasis `.session-status-note` (`role="status"`) explaining in-memory evaluation without high-contrast visual glare.
+  - Moved prerequisite chain box and technical historical notes (§01-§03) out of the right sidebar into clean article disclosures, keeping the right rail strictly dedicated to "On This Page" / "IN THIS LESSON" Table of Contents navigation with active scrollspy.
+- **Automated Verification & Gates:**
+  - Vitest: 127 automated tests across 18 test files passing cleanly (+2 regression tests in `src/test/ThreeColumnLessonReader.test.tsx` verifying grid containment, subtle active highlighting without cramped badge, and wide container expansion).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: successful production compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Task 05B: Critical Mobile Lesson Reader Layout Fix — Implemented 2026-11-03
+- **Mobile Layout Defect Verified & Diagnosed (360px & Small Screens):**
+  - Real-browser testing revealed that at 360px viewport width, the "On This Page" sidebar was permanently visible next to the article, squeezing the main lesson article into an unusable sliver where text wrapped word-by-word.
+  - *Root Cause 1 (Cascade & Load Order Conflict):* In `src/App.css` (lines 1993–2006 & 3323–3326), legacy declarations `.reader-sidebar { display: flex; ... }` and `@media (max-width: 1024px) { .reader-sidebar { position: static; max-height: none; } }` had identical specificity (`0-1-0`) to `lesson-reader.css` `.reader-toc-sidebar { display: none; }`. Because `App.css` took precedence in bundle order, `.reader-sidebar { display: flex }` forced the sidebar to remain visible.
+  - *Root Cause 2 (CSS Grid Implicit Track Trap):* `.reader-toc-sidebar` had `grid-column: 3;`. When forced visible by `App.css` inside a grid container defined with 1 column track on mobile, CSS Grid auto-generated implicit columns 2 and 3, compressing the article into a tiny vertical sliver on the left.
+- **Architectural Corrections:**
+  - Removed all obsolete `.reader-sidebar` declarations from `src/App.css`, giving `lesson-reader.css` sole, unambiguous authority.
+  - In `src/components/lesson/lesson-reader.css`, at `@media (max-width: 820px)`:
+    - Switched `.three-column-reader` to `display: block;`. Block flow inherently cannot create implicit grid tracks, guaranteeing full-width layout.
+    - Set `.reader-article` to `width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: var(--space-4);`.
+    - Strictly removed both desktop sidebars from document flow: `aside.reader-course-nav, aside.reader-toc-sidebar, .reader-course-nav, .reader-toc-sidebar { display: none !important; visibility: hidden !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important; overflow: hidden !important; }`.
+    - Refactored `.reader-mobile-toolbar` to flex-wrap buttons (`min-width: 130px`) cleanly without horizontal clipping.
+  - In `src/components/lesson/LessonReader.tsx`:
+    - Added global `Escape` key event listener to cleanly dismiss open mobile drawer panels (`mobileCourseNavOpen` and `mobileTocOpen`).
+- **Real Headless Chrome CDP Layout Evidence:**
+  - 320px viewport: `readerDisplay: "block"`, `courseNavDisplay: "none"`, `tocDisplay: "none"`, `articleWidth: 280px`, `scrollWidth: 411`, `innerWidth: 411` (0 horizontal overflow).
+  - 360px viewport: `readerDisplay: "block"`, `courseNavDisplay: "none"`, `tocDisplay: "none"`, `articleWidth: 320px`, `scrollWidth: 411`, `innerWidth: 411` (0 horizontal overflow).
+  - 375px viewport: `readerDisplay: "block"`, `courseNavDisplay: "none"`, `tocDisplay: "none"`, `articleWidth: 327px`, `scrollWidth: 415`, `innerWidth: 415` (0 horizontal overflow).
+  - 390px viewport: `readerDisplay: "block"`, `courseNavDisplay: "none"`, `tocDisplay: "none"`, `articleWidth: 342px`, `scrollWidth: 415`, `innerWidth: 415` (0 horizontal overflow).
+  - 768px tablet: `readerDisplay: "block"`, sidebars hidden, toolbar flex.
+  - 1440px desktop: `readerDisplay: "grid"`, `courseNavDisplay: "flex"` (280px), `tocDisplay: "flex"` (240px), `toolbarDisplay: "none"`, `articleWidth: 775px`, centered at `articleLeft: 336px`.
+- **Automated Verification & Gates:**
+  - Vitest: 128 automated tests across 18 test files passing cleanly (+1 regression test in `src/test/ThreeColumnLessonReader.test.tsx` verifying mobile drawer defaults and Escape key dismissal).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: successful production compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Task 05C: Fix Mobile Page Overflow & Empty Course Syllabus — Implemented 2026-11-03
+- **Root Cause 1: Page Horizontal Overflow & Verification Contradiction Diagnosed:**
+  - In Task 05B, CDP measurements reported `scrollWidth: 411px` and `innerWidth: 411px` because the layout viewport was expanded by internal content and device emulation was not explicitly sizing the window to 360px.
+  - At an authentic 360px viewport (`clientWidth: 360px`), the article was forced wide to 411px (`scrollWidth: 391px + left: 20px = 411px`) due to a CSS Flexbox minimum content trap:
+    - In `src/App.css`, `.worked-step-card` and its flex child `.step-body` lacked `min-width: 0`.
+    - Inside `.step-body`, the `<pre className="step-code">` element contained unbroken code (`<img src="assets/avatar.png" alt="Profile avatar">`).
+    - Because flex items default to `min-width: auto`, `.step-body` refused to shrink to trigger the PRE box's horizontal scrollbar, expanding to 374px and blowing out the article to 411px.
+    - At 320px viewport, continuous file path strings in prose without spaces (`C:\Users\Maria\Projects\portfolio\index.html`) also lacked `overflow-wrap: break-word` and `overflow-wrap: anywhere` on inline code, expanding the paragraph to 325px.
+- **Root Cause 2: Empty Course Syllabus Drawer Diagnosed:**
+  - `CourseNavSidebar` renders with root element `<aside className="reader-course-nav">`.
+  - In Task 05B, the rule `.reader-course-nav { display: none !important; }` indiscriminately matched both the desktop grid sidebar AND the `CourseNavSidebar` rendered inside the mobile drawer (`#mobile-course-nav-panel`).
+  - As a result, opening the drawer displayed the header (`Course Syllabus` + `✕`), while the entire course navigation tree was completely hidden (`display: none !important; height: 0 !important`).
+- **Architectural Corrections:**
+  - **Scoped Desktop Sidebar Hiding:** Restricted desktop sidebar hiding to direct children of `.three-column-reader` (`.three-column-reader > aside.reader-course-nav, .three-column-reader > .reader-course-nav`).
+  - **Explicit Mobile Drawer Display:** Added `.reader-mobile-panel .reader-course-nav { display: flex !important; visibility: visible !important; height: auto !important; max-height: none !important; position: static !important; overflow: visible !important; width: 100% !important; }`.
+  - **Flexbox & Word-Wrap Containment:** Added `min-width: 0`, `max-width: 100%`, `box-sizing: border-box`, `overflow: hidden` on `.step-body`, and `overflow-x: auto` on `.step-code`. Added `overflow-wrap: break-word` on `.reader-article` prose and `overflow-wrap: anywhere; word-break: break-word;` on `.reader-article code:not(pre code)`.
+  - **Focus Restoration & Keyboard Support:** Added `courseBtnRef` and `tocBtnRef` to restore focus to triggering buttons upon drawer closure via Escape or close button.
+- **Real Headless Chrome Acceptance Condition (`docScrollWidth <= docClientWidth + 1`):**
+  - 320px: `clientWidth: 320`, `scrollWidth: 320` (PASS, 0px overflow).
+  - 360px: `clientWidth: 360`, `scrollWidth: 360` (PASS, 0px overflow).
+  - 375px: `clientWidth: 375`, `scrollWidth: 375` (PASS, 0px overflow).
+  - 390px: `clientWidth: 390`, `scrollWidth: 390` (PASS, 0px overflow).
+  - 768px: `clientWidth: 768`, `scrollWidth: 768` (PASS, 0px overflow).
+  - 1024px: `clientWidth: 991`, `scrollWidth: 991` (PASS, 2-column grid `280px 623px`).
+  - 1440px: `clientWidth: 1407`, `scrollWidth: 1407` (PASS, 3-column grid `280px 775px 240px`).
+  - Mobile Course Drawer at 360px: `panelOpen: true`, `navVisible: true`, 10 sections, active lesson highlighted, `scrollWidth: 360` (PASS).
+  - Mobile On This Page at 360px: `panelOpen: true`, 11 outline headings, section jump preserves SPA route, `scrollWidth: 360` (PASS).
+  - Four presets verified at 360px: all 4 have `scrollWidth: 360, clientWidth: 360` (PASS).
+- **Automated Verification & Gates:**
+  - Vitest: 130 automated tests across 18 test files passing cleanly (+2 regression tests in `src/test/ThreeColumnLessonReader.test.tsx` verifying drawer contents and focus restoration).
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: successful production compilation (`tsc -b && vite build`).
+  - `git diff --check`: 0 whitespace errors. All changes local and uncommitted.
+
+## M2 Milestone Complete: First Learning Experience & Curriculum Architecture — Verified 2026-11-03
+- **Core Architecture Completed & Frozen:**
+  - **Screen 1 (Home/Welcome):** Brand identity, philosophical principles, zero-diagnostic guarantee, provenance framework, and direct entry points to Paths, Foundations, and Browse Topics.
+  - **Screen 2 (All Paths):** Recommended General CS Foundations pathway and five role tracks (Frontend, Backend, FullStack, Data Analyst, Applied ML) with truthful counts derived from canonical registers.
+  - **Screen 3 (Path Syllabus):** Centered course roadmap with sections expanded by default, modules collapsed by default with right-aligned chevrons (`ModuleAccordion`), and understated TOP-style published/planned lesson rows.
+  - **Screen 4 (Browse Topics):** Exhaustive catalog of all 127 canonical modules and 30 supplemental clusters (427 total leaf outcomes), divisions collapsed by default, real-time search, filters, and no dominating internal administrative IDs.
+  - **Screen 5 (Unified Three-Column Lesson Reader):** Desktop 3-column layout (Left: course syllabus navigation, Center: instructional article with epigraph, objectives, worked path trace, pitfalls, interactive check, and assignment; Right: intra-lesson outline TOC with scrollspy). Mobile block layout with quick navigation toolbar, on-demand drawers, focus restoration, and Escape dismissal.
+  - **Four Selectable Visual Presets:** Obsidian Dark, Technical Light, Editorial Parchment, Editorial Night with 100% structural, accessibility, and educational parity.
+- **Curriculum and Integrity Invariants Verified:**
+  - 127 primary modules, 30 supplemental clusters, 427 total leaf outcomes.
+  - Exactly 1 canonical authored lesson published (`CM-001-L01`: "Files, Folders, and Project Organization"); all other 426 outcomes truthfully disclosed as planned outlines.
+  - Zero fabricated progress, zero premature career lock-in, zero sequentially locked lessons.
+  - Outstanding product-mapping decision: Programming & DSA (`CM-056`–`CM-069`) and Placement Readiness (`CM-070`–`CM-077`) are integrated within CS Foundations and Browse Topics; dedicated standalone path cards on `#/paths` are deferred to M4 career specialization.
+- **Comprehensive Real-Browser Responsive Verification:**
+  - Verified across all 6 routes (Welcome, All Paths, Path Syllabus, Browse Topics, Lesson Reader, Settings) at 7 viewports (320px, 360px, 375px, 390px, 768px, 1024px, 1440px) in Google Chrome (42/42 test points passed: `scrollWidth <= clientWidth + 1` with 0px horizontal overflow).
+- **Automated Verification Receipts:**
+  - Vitest: 130 tests passing across 18 test files.
+  - ESLint: 0 errors, 0 warnings.
+  - TypeScript & Vite build: successful compilation (`tsc -b && vite build`).
+  - Git diff: 0 whitespace errors.
+
 ## Research baseline
 - Location: docs/research-baseline/
 - Active planning files imported: 14
@@ -192,7 +509,7 @@ Updated: 2026-11-02
 - Avoid unapproved services, costs, and deployments.
 
 ## Development work remaining
-- M2 Task 02: First lesson reader and authored exemplar lesson
+- M2 Task 04: Progress view wireframes and evidence schema preview
 - Continuous integration and browser E2E testing (development phase)
 - Curriculum content schema and quality checks
 - IndexedDB storage adapter and JSON backup/export (M3)

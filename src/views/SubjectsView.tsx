@@ -1,135 +1,303 @@
+import { useMemo, useState } from 'react'
+import '../components/catalog/catalog.css'
+import { CatalogSearchFilter } from '../components/catalog/CatalogSearchFilter'
+import { ModuleCard } from '../components/catalog/ModuleCard'
+import type { CatalogFilterState, CurriculumDivisionId } from '../types/curriculum'
+import {
+  filterCatalog,
+  getAllModules,
+  getCatalogStats,
+  getCurriculumDivisions,
+} from '../utils/curriculumCatalog'
+
 export function SubjectsView() {
+  const allModules = useMemo(() => getAllModules(true), [])
+  const stats = useMemo(() => getCatalogStats(), [])
+  const divisions = useMemo(() => getCurriculumDivisions(), [])
+
+  // Filter state
+  const [filterState, setFilterState] = useState<CatalogFilterState>({
+    searchQuery: '',
+    divisionFilter: 'all',
+    availabilityFilter: 'all',
+  })
+
+  // Browse Topics: All top-level groups (divisions) are collapsed by default
+  const [expandedDivisionIds, setExpandedDivisionIds] = useState<Set<string>>(new Set())
+
+  // Browse Topics: All module detail panels are collapsed by default
+  const [expandedModuleIds, setExpandedModuleIds] = useState<Set<string>>(new Set())
+
+  // Filter computation
+  const filterResult = useMemo(() => {
+    return filterCatalog(allModules, filterState)
+  }, [allModules, filterState])
+
+  const handleFilterChange = (updates: Partial<CatalogFilterState>) => {
+    setFilterState(prev => {
+      const nextFilter = { ...prev, ...updates }
+      if (updates.searchQuery !== undefined) {
+        const query = updates.searchQuery.trim()
+        if (query) {
+          const result = filterCatalog(allModules, nextFilter)
+          // Search auto-expands matching divisions and modules
+          if (result.modules.length > 0) {
+            setExpandedDivisionIds(current => {
+              const next = new Set(current)
+              result.modules.forEach(m => next.add(m.division))
+              return next
+            })
+          }
+          if (result.autoExpandedModuleIds.size > 0) {
+            setExpandedModuleIds(current => {
+              const next = new Set(current)
+              result.autoExpandedModuleIds.forEach(id => next.add(id))
+              return next
+            })
+          }
+        }
+      }
+      return nextFilter
+    })
+  }
+
+  const handleResetFilters = () => {
+    setFilterState({
+      searchQuery: '',
+      divisionFilter: 'all',
+      availabilityFilter: 'all',
+    })
+    setExpandedDivisionIds(new Set())
+    setExpandedModuleIds(new Set())
+  }
+
+  // Toggling an individual division group
+  const handleToggleDivision = (divisionId: string) => {
+    setExpandedDivisionIds(prev => {
+      const next = new Set(prev)
+      if (next.has(divisionId)) {
+        next.delete(divisionId)
+      } else {
+        next.add(divisionId)
+      }
+      return next
+    })
+  }
+
+  // Toggling an individual module explicitly opens or closes only that module
+  const handleToggleModule = (moduleId: string) => {
+    setExpandedModuleIds(prev => {
+      const next = new Set(prev)
+      if (next.has(moduleId)) {
+        next.delete(moduleId)
+      } else {
+        next.add(moduleId)
+      }
+      return next
+    })
+  }
+
+  // Visible modules in current filtered view
+  const visibleModuleIds = useMemo(
+    () => filterResult.modules.map(m => m.id),
+    [filterResult.modules],
+  )
+
+  const isAllExpanded =
+    visibleModuleIds.length > 0 &&
+    visibleModuleIds.every(id => expandedModuleIds.has(id)) &&
+    divisions.every(d => expandedDivisionIds.has(d.id))
+
+  const handleToggleAllExpanded = () => {
+    if (isAllExpanded) {
+      setExpandedDivisionIds(new Set())
+      setExpandedModuleIds(new Set())
+    } else {
+      setExpandedDivisionIds(new Set(divisions.map(d => d.id)))
+      setExpandedModuleIds(new Set(visibleModuleIds))
+    }
+  }
+
+  const isModuleExpanded = (moduleId: string): boolean => {
+    return expandedModuleIds.has(moduleId)
+  }
+
+  // Group filtered modules by division
+  const modulesByDivision = useMemo(() => {
+    const map = new Map<CurriculumDivisionId, typeof filterResult.modules>()
+    divisions.forEach(d => {
+      map.set(d.id, [])
+    })
+
+    filterResult.modules.forEach(module => {
+      const list = map.get(module.division)
+      if (list) {
+        list.push(module)
+      }
+    })
+
+    return map
+  }, [divisions, filterResult])
+
   return (
     <article className="view subjects-view">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <a href="#/">Welcome</a>
+        <a href="#/">Home</a>
         <span aria-hidden="true">&rsaquo;</span>
-        <span aria-current="page">Browse Subjects</span>
+        <span aria-current="page">Browse Topics</span>
       </nav>
 
       <div className="view-header">
-        <span className="view-pill">Curriculum Register (P03)</span>
+        <span className="view-pill">Structured Curriculum</span>
         <h1 className="view-title">
           Curriculum Catalog &amp; Knowledge Register
         </h1>
         <p className="view-lead">
-          PlacementOS 2.0 organizes computer science learning into 127 curriculum modules across five major divisions. Every module has defined outcomes, but lessons are published only after thorough editorial and domain review.
+          PlacementOS 2.0 organizes computer science learning into 127 canonical modules and 427 leaf outcomes across six divisions. Any published lesson is accessible directly without locks or required accounts.
         </p>
       </div>
 
-      {/* Editorial Transparency Notice */}
+      {/* Overview Stat Counters: accurately distinguishing core modules from bridge groups */}
+      <section className="catalog-stats-grid" aria-label="Curriculum summary statistics">
+        <div className="stat-card">
+          <span className="stat-number">{stats.totalPrimaryModules}</span>
+          <span className="stat-label">Core Modules</span>
+          <span className="stat-sublabel">Foundations through Specializations</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-number">{stats.totalSupplementClusters}</span>
+          <span className="stat-label">Supplemental Groups</span>
+          <span className="stat-sublabel">Bridge &amp; Transition Units</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-number">{stats.totalLeaves}</span>
+          <span className="stat-label">Learning Outcomes</span>
+          <span className="stat-sublabel">{stats.totalPrimaryLeaves} Core &bull; {stats.totalSupplementLeaves} Supplemental</span>
+        </div>
+        <div className="stat-card stat-card-active">
+          <span className="stat-number">{stats.publishedLessonsCount}</span>
+          <span className="stat-label">Published Lesson Live</span>
+          <span className="stat-sublabel">Files, Folders &amp; Organization</span>
+        </div>
+      </section>
+
+      {/* Transparent Learner Policy Notice */}
       <div className="notice-banner" role="status">
-        <div className="notice-badge" aria-hidden="true">Editorial Lifecycle Status</div>
+        <div className="notice-badge" aria-hidden="true">Free &amp; Open Access Policy</div>
         <div>
           <p className="notice-text">
-            <strong>Register vs. Lessons:</strong> All 127 modules listed below currently hold <code>OUTLINE ONLY</code> status. PlacementOS does not fabricate lesson text or mark unfinished content as available. The first production lesson reader will launch in upcoming release modules (Task 02).
+            <strong>Open Exploration:</strong> Any published lesson in PlacementOS 2.0 can be opened at any time. There are no compulsory lockouts, paid gates, or mandatory diagnostics. Registered outlines preview our sequential learning roadmap as new lessons are progressively authored.
           </p>
         </div>
       </div>
 
-      {/* Curriculum Categories */}
-      <section className="catalog-sections" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading" className="visually-hidden">Curriculum Categories</h2>
+      {/* Search and Filter Controls */}
+      <CatalogSearchFilter
+        filterState={filterState}
+        onFilterChange={handleFilterChange}
+        onReset={handleResetFilters}
+        divisions={divisions}
+        stats={stats}
+        primaryModulesCount={filterResult.primaryModulesCount}
+        supplementClustersCount={filterResult.supplementClustersCount}
+        totalMatchingModules={filterResult.totalMatchingModules}
+        totalMatchingLeaves={filterResult.totalMatchingLeaves}
+        isAllExpanded={isAllExpanded}
+        onToggleAllExpanded={handleToggleAllExpanded}
+      />
 
-        <div className="catalog-grid">
-          {/* Group 1: Foundations */}
-          <div className="catalog-group-card">
-            <div className="catalog-group-header">
-              <span className="group-code">CM-001 &ndash; CM-038</span>
-              <h3 className="group-title">Foundations &amp; Programming</h3>
-              <span className="status-pill status-outline">38 Modules &bull; Outline</span>
-            </div>
-            <p className="group-desc">
-              Digital fluency, computational thinking, mathematical foundations for CS, and first programming fundamentals (Python &amp; JavaScript).
+      {/* Catalog Divisions & Modules List */}
+      <div className="catalog-content-area">
+        {filterResult.totalMatchingModules === 0 ? (
+          <div className="catalog-empty-state" role="region" aria-label="No search results">
+            <div className="empty-icon" aria-hidden="true">🔍</div>
+            <h2 className="empty-title">No curriculum entries matched your criteria</h2>
+            <p className="empty-desc">
+              No subjects or learning outcomes matched &ldquo;{filterState.searchQuery}&rdquo; within the selected filters.
             </p>
-            <ul className="module-topics-list">
-              <li>CM-001 &ndash; 004: Digital Beginner, File Systems, Terminal, Editors</li>
-              <li>CM-005 &ndash; 008: Computational Logic, Flow Control, Tracing</li>
-              <li>CM-009 &ndash; 016: Quantitative Foundations, Discrete Math, Logic</li>
-              <li>CM-017 &ndash; 029: Core Programming Syntax, Functions, Testing</li>
-              <li>CM-034 &ndash; 038: Git Version Control, Bug Reproduction</li>
-            </ul>
+            <button
+              type="button"
+              className="button button-primary empty-reset-btn"
+              onClick={handleResetFilters}
+            >
+              Reset Search &amp; Filters
+            </button>
           </div>
+        ) : (
+          divisions.map(division => {
+            const divisionModules = modulesByDivision.get(division.id) || []
+            if (divisionModules.length === 0) return null
 
-          {/* Group 2: Computer Systems */}
-          <div className="catalog-group-card">
-            <div className="catalog-group-header">
-              <span className="group-code">CM-039 &ndash; CM-055</span>
-              <h3 className="group-title">Core Computer Science</h3>
-              <span className="status-pill status-outline">17 Modules &bull; Outline</span>
-            </div>
-            <p className="group-desc">
-              Essential systems fundamentals required for software engineering competence and technical placement interviews.
-            </p>
-            <ul className="module-topics-list">
-              <li>CM-039 &ndash; 043: Operating Systems (Processes, Threads, Memory, I/O)</li>
-              <li>CM-044 &ndash; 047: Computer Networks (TCP/IP, HTTP, DNS, Sockets)</li>
-              <li>CM-048 &ndash; 051: Database Systems (Relational Model, SQL, ACID)</li>
-              <li>CM-052 &ndash; 055: Object-Oriented Design &amp; Architecture</li>
-            </ul>
-          </div>
+            const divisionLeafCount = divisionModules.reduce((acc, m) => acc + m.totalLeafCount, 0)
+            const isSupplement = division.id === 'gap-supplements'
+            const isDivisionExpanded = expandedDivisionIds.has(division.id)
+            const divisionHeadingId = `division-heading-${division.id}`
+            const divisionPanelId = `division-panel-${division.id}`
 
-          {/* Group 3: DSA */}
-          <div className="catalog-group-card">
-            <div className="catalog-group-header">
-              <span className="group-code">CM-056 &ndash; CM-069</span>
-              <h3 className="group-title">Data Structures &amp; Algorithms</h3>
-              <span className="status-pill status-outline">14 Modules &bull; Outline</span>
-            </div>
-            <p className="group-desc">
-              Algorithmic problem-solving with time and space complexity proofs, practical data structures, and systematic pattern recognition.
-            </p>
-            <ul className="module-topics-list">
-              <li>CM-056 &ndash; 058: Big-O Complexity, Arrays, Strings</li>
-              <li>CM-059 &ndash; 062: Hash Tables, Stacks, Queues, Linked Lists</li>
-              <li>CM-063 &ndash; 066: Recursion, Trees, Binary Search Trees, Heaps</li>
-              <li>CM-067 &ndash; 069: Graphs, Dynamic Programming, Greedy Algorithms</li>
-            </ul>
-          </div>
+            return (
+              <section
+                key={division.id}
+                className="division-section"
+                data-expanded={isDivisionExpanded}
+                aria-labelledby={divisionHeadingId}
+              >
+                <button
+                  type="button"
+                  id={divisionHeadingId}
+                  className="division-header-toggle"
+                  aria-expanded={isDivisionExpanded}
+                  aria-controls={divisionPanelId}
+                  onClick={() => handleToggleDivision(division.id)}
+                >
+                  <div className="division-header-main">
+                    <div className="division-header-top">
+                      <h2 className="division-title">
+                        {division.label}
+                      </h2>
+                      <span className="division-counts-pill">
+                        {divisionModules.length} {isSupplement ? 'Bridge Groups' : 'Modules'} &bull; {divisionLeafCount} Outcomes
+                      </span>
+                    </div>
+                    <p className="division-desc">{division.description}</p>
+                  </div>
+                  <span className="division-chevron" aria-hidden="true">
+                    ▾
+                  </span>
+                </button>
 
-          {/* Group 4: Placement Overlay */}
-          <div className="catalog-group-card">
-            <div className="catalog-group-header">
-              <span className="group-code">CM-070 &ndash; CM-077</span>
-              <h3 className="group-title">Campus Placement Core</h3>
-              <span className="status-pill status-outline">8 Modules &bull; Outline</span>
-            </div>
-            <p className="group-desc">
-              Parallel placement preparation track running alongside technical study for college learners.
-            </p>
-            <ul className="module-topics-list">
-              <li>CM-070 &ndash; 072: Quantitative Aptitude &amp; Data Interpretation</li>
-              <li>CM-073 &ndash; 074: Logical Reasoning &amp; Verbal Ability</li>
-              <li>CM-075 &ndash; 077: Technical Interview Readiness &amp; Resume Authenticity</li>
-            </ul>
-          </div>
+                {isDivisionExpanded && (
+                  <div
+                    id={divisionPanelId}
+                    role="region"
+                    aria-labelledby={divisionHeadingId}
+                    className="division-modules-list"
+                  >
+                    {divisionModules.map(module => (
+                      <ModuleCard
+                        key={module.id}
+                        module={module}
+                        isExpanded={isModuleExpanded(module.id)}
+                        onToggle={() => handleToggleModule(module.id)}
+                        matchedLeafIds={filterResult.matchedLeafIds}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )
+          })
+        )}
+      </div>
 
-          {/* Group 5: Career Tracks */}
-          <div className="catalog-group-card">
-            <div className="catalog-group-header">
-              <span className="group-code">CM-083 &ndash; CM-127</span>
-              <h3 className="group-title">Role-Specific Tracks</h3>
-              <span className="status-pill status-outline">45 Modules &bull; Outline</span>
-            </div>
-            <p className="group-desc">
-              Specialized applied tracks leading to verified capstone projects in Frontend, Backend, Full-Stack, Data Analytics, and Applied ML.
-            </p>
-            <ul className="module-topics-list">
-              <li>CM-083 &ndash; 092: Frontend Web Engineering</li>
-              <li>CM-093 &ndash; 102: Backend Services &amp; APIs</li>
-              <li>CM-103 &ndash; 106: Full-Stack Integration</li>
-              <li>CM-107 &ndash; 116: Data Analytics &amp; SQL Storytelling</li>
-              <li>CM-117 &ndash; 127: Applied Machine Learning &amp; Pipelines</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+      {/* Bottom Navigation */}
       <div className="view-actions">
         <a href="#/" className="button button-secondary">
           &larr; Return to Welcome
         </a>
-        <a href="#/careers" className="button button-primary">
+        <a href="#/lesson/CM-001-L01" className="button button-primary">
+          Start Live Lesson: Files &amp; Folders &rarr;
+        </a>
+        <a href="#/careers" className="button button-secondary">
           Explore Career Paths &rarr;
         </a>
       </div>

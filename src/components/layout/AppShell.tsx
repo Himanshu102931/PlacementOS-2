@@ -2,13 +2,21 @@ import { useState, useEffect, useRef } from 'react'
 import { AppHeader } from './AppHeader'
 import { AppFooter } from './AppFooter'
 import { ThemeProvider } from '../../context/ThemeContext'
-import { type RouteId, parseRouteFromHash, ROUTES } from '../../types/navigation'
+import {
+  type RouteId,
+  parseRouteFromHash,
+  parsePathIdFromHash,
+  parseLessonIdFromHash,
+  ROUTES,
+} from '../../types/navigation'
 import { WelcomeView } from '../../views/WelcomeView'
+import { PathsView } from '../../views/PathsView'
 import { FoundationsView } from '../../views/FoundationsView'
 import { SubjectsView } from '../../views/SubjectsView'
 import { CareersView } from '../../views/CareersView'
 import { ProgressView } from '../../views/ProgressView'
 import { SettingsView } from '../../views/SettingsView'
+import { LessonView } from '../../views/LessonView'
 import { NotFoundView } from '../../views/NotFoundView'
 
 export function AppShell() {
@@ -17,6 +25,20 @@ export function AppShell() {
       return parseRouteFromHash(window.location.hash, 'welcome')
     }
     return 'welcome'
+  })
+
+  const [currentPathId, setCurrentPathId] = useState<string | undefined>(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      return parsePathIdFromHash(window.location.hash)
+    }
+    return undefined
+  })
+
+  const [currentLessonId, setCurrentLessonId] = useState<string>(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      return parseLessonIdFromHash(window.location.hash)
+    }
+    return 'CM-001-L01'
   })
 
   const [attemptedHash, setAttemptedHash] = useState<string>(() => {
@@ -82,7 +104,18 @@ export function AppShell() {
         return
       }
 
+      // If in-page anchor within a route, keep current route
+      if (
+        hash.startsWith('#sec-') ||
+        hash.startsWith('#fig-') ||
+        hash.startsWith('#ex-')
+      ) {
+        return
+      }
+
       setCurrentRoute((prevRoute) => parseRouteFromHash(hash, prevRoute))
+      setCurrentPathId(parsePathIdFromHash(hash))
+      setCurrentLessonId(parseLessonIdFromHash(hash))
     }
 
     window.addEventListener('hashchange', handleHashChange)
@@ -118,8 +151,12 @@ export function AppShell() {
     switch (currentRoute) {
       case 'welcome':
         return <WelcomeView />
+      case 'paths':
+        return <PathsView pathId={currentPathId} />
       case 'foundations':
         return <FoundationsView />
+      case 'lesson':
+        return <LessonView lessonId={currentLessonId} />
       case 'subjects':
         return <SubjectsView />
       case 'careers':
@@ -152,7 +189,9 @@ export function AppShell() {
 
         {/* Main Landmark Reading Surface */}
         <main id="main-content" className="app-main" tabIndex={-1} role="main">
-          <div className="main-container">{renderView()}</div>
+          <div className={`main-container ${currentRoute === 'lesson' ? 'main-container-wide' : ''}`}>
+            {renderView()}
+          </div>
         </main>
 
         {/* Contentinfo Landmark Footer */}

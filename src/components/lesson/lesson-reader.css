@@ -1,0 +1,453 @@
+/* PlacementOS 2.0 — TOP-Inspired Three-Column Lesson Reader Styles */
+
+.three-column-reader {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 240px;
+  gap: var(--space-6);
+  align-items: start;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Left Column: Course Syllabus Navigation
+   ========================================================================== */
+.reader-course-nav {
+  grid-column: 1;
+  position: sticky;
+  top: calc(var(--header-height, 64px) + var(--space-4));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  max-height: calc(100vh - var(--header-height, 64px) - var(--space-8));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.course-nav-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+}
+
+.course-nav-back-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  transition: color 0.15s ease;
+}
+
+.course-nav-back-link:hover,
+.course-nav-back-link:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.course-nav-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: var(--space-1) 0 0 0;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.course-nav-meta {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.course-nav-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.course-nav-section-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+}
+
+.course-nav-section-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-ink);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.course-nav-section-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.course-nav-section-btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+.course-nav-section-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.course-nav-section-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  flex: 1;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.course-nav-section-chevron {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.course-nav-section-panel {
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.course-nav-modules-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Center Column: Reading Article
+   ========================================================================== */
+.reader-article {
+  grid-column: 2;
+  max-width: 52rem;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Accessible, Low-Emphasis Study Session Note */
+.session-status-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-muted);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin-bottom: var(--space-6);
+}
+
+.session-status-note strong {
+  color: var(--color-ink);
+}
+
+.session-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.session-status-icon {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+/* Technical Notes Disclosure inside Article */
+.lesson-technical-notes {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  margin-top: var(--space-6);
+  overflow: hidden;
+}
+
+.lesson-notes-summary {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  background: var(--color-surface-subtle);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease;
+}
+
+.lesson-technical-notes[open] .lesson-notes-summary {
+  border-bottom-color: var(--color-border-subtle);
+  color: var(--color-ink);
+}
+
+.lesson-notes-drawer {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   Right Column: On This Page / Lesson TOC Sidebar
+   ========================================================================== */
+.reader-toc-sidebar {
+  grid-column: 3;
+  position: sticky;
+  top: calc(var(--header-height, 64px) + var(--space-4));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+  max-height: calc(100vh - var(--header-height, 64px) - var(--space-8));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.lesson-step-link.active,
+.lesson-step-link.target-current {
+  background-color: var(--color-primary-pale);
+  color: var(--color-primary);
+  font-weight: 600;
+  border-left: 2px solid var(--color-primary);
+}
+
+/* ==========================================================================
+   Mobile / Tablet Responsive Navigation Toolbar (Hidden on wide desktop)
+   ========================================================================== */
+.reader-mobile-toolbar {
+  display: none;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3) 0;
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.reader-mobile-panel {
+  margin-bottom: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reader-mobile-panel .reader-course-nav {
+  display: flex !important;
+  visibility: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  position: static !important;
+  overflow: visible !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.reader-mobile-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+}
+
+.reader-mobile-panel-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1120px) and (min-width: 821px) {
+  .three-column-reader {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .reader-course-nav {
+    grid-column: 1;
+  }
+
+  .reader-article {
+    grid-column: 2;
+  }
+
+  /* Right TOC sidebar strictly hidden on 2-column view */
+  aside.reader-toc-sidebar,
+  .reader-toc-sidebar {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  .reader-mobile-toolbar {
+    display: flex;
+  }
+
+  .reader-mobile-toolbar .btn-toc-only {
+    display: inline-flex;
+  }
+
+  .reader-mobile-toolbar .btn-course-only {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  /* Single-column block layout on mobile/tablet — eliminates grid track crowding */
+  .three-column-reader {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: var(--space-3) var(--space-2);
+    box-sizing: border-box;
+  }
+
+  .reader-article {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .reader-article p,
+  .reader-article li,
+  .reader-article span {
+    overflow-wrap: break-word;
+  }
+
+  .reader-article code:not(pre code) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Prevent flex items from expanding beyond mobile viewport */
+  .worked-step-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .step-body {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .step-code {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+  .step-title,
+  .step-action,
+  .step-explanation,
+  .step-outcome {
+    overflow-wrap: break-word;
+    word-break: normal;
+    min-width: 0;
+  }
+
+  /* Strictly hide permanent desktop sidebars from mobile document flow */
+  .three-column-reader > aside.reader-course-nav,
+  .three-column-reader > .reader-course-nav,
+  .three-column-reader > aside.reader-toc-sidebar,
+  .three-column-reader > .reader-toc-sidebar {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  /* Mobile toolbar with responsive button wrapping */
+  .reader-mobile-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-2) 0 var(--space-3) 0;
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .reader-mobile-toolbar .btn-course-only,
+  .reader-mobile-toolbar .btn-toc-only {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 130px;
+    font-size: 0.8125rem;
+    padding: var(--space-2) var(--space-3);
+    white-space: nowrap;
+  }
+}
