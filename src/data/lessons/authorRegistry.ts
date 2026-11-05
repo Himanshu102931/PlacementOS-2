@@ -1,0 +1,272 @@
+/**
+ * PlacementOS 2.0 - Author-Side Curriculum Definition Registry (QA & Verification)
+ *
+ * ARCHITECTURAL ISOLATION:
+ * This registry eagerly imports all authored lesson definitions for:
+ * 1. Offline automated editorial QA and structural validation
+ * 2. Vitest subject-specific practical assertion suites
+ * 3. Schema consistency checks
+ *
+ * DO NOT import this registry into runtime client views or client router bundles.
+ * Client views must exclusively use src/data/lessons/loader.ts for on-demand loading.
+ */
+
+import type { LessonDefinition } from '../../types/lesson'
+
+import { LESSON_CM001_L01 } from './cm001L01'
+import { LESSON_CM001_L02 } from './cm001L02'
+import { LESSON_CM001_L03 } from './cm001L03'
+import { LESSON_CM002_L01 } from './cm002L01'
+import { LESSON_CM002_L02 } from './cm002L02'
+import { LESSON_CM002_L03 } from './cm002L03'
+import { LESSON_CM002_L04 } from './cm002L04'
+import { LESSON_CM005_L01 } from './cm005L01'
+import { LESSON_CM009_L01 } from './cm009L01'
+import { LESSON_CM009_L02 } from './cm009L02'
+import { LESSON_CM009_L03 } from './cm009L03'
+import { LESSON_CM009_L04 } from './cm009L04'
+import { LESSON_CM010_L01 } from './cm010L01'
+import { LESSON_CM010_L02 } from './cm010L02'
+import { LESSON_CM010_L03 } from './cm010L03'
+import { LESSON_CM010_L04 } from './cm010L04'
+import { LESSON_CM011_L01 } from './cm011L01'
+import { LESSON_CM017_L01 } from './cm017L01'
+import { LESSON_CM017_L02 } from './cm017L02'
+import { LESSON_CM019_L01 } from './cm019L01'
+import { LESSON_CM019_L02 } from './cm019L02'
+import { LESSON_CM019_L03 } from './cm019L03'
+import { LESSON_CM020_L01 } from './cm020L01'
+import { LESSON_CM020_L02 } from './cm020L02'
+import { LESSON_CM020_L03 } from './cm020L03'
+import { LESSON_CM021_L01 } from './cm021L01'
+import { LESSON_CM021_L02 } from './cm021L02'
+import { LESSON_CM021_L03 } from './cm021L03'
+import { LESSON_CM021_L04 } from './cm021L04'
+import { LESSON_CM022_L01 } from './cm022L01'
+import { LESSON_CM030_L01 } from './cm030L01'
+import { LESSON_CM030_L02 } from './cm030L02'
+import { LESSON_CM030_L03 } from './cm030L03'
+import { LESSON_CM031_L01 } from './cm031L01'
+import { LESSON_CM034_L01 } from './cm034L01'
+import { LESSON_CM034_L02 } from './cm034L02'
+import { LESSON_CM034_L03 } from './cm034L03'
+import { LESSON_CM035_L01 } from './cm035L01'
+import { LESSON_CM035_L02 } from './cm035L02'
+import { LESSON_CM039_L01 } from './cm039L01'
+import { LESSON_CM039_L02 } from './cm039L02'
+import { LESSON_CM039_L03 } from './cm039L03'
+import { LESSON_CM040_L01 } from './cm040L01'
+import { LESSON_CM040_L02 } from './cm040L02'
+import { LESSON_CM040_L03 } from './cm040L03'
+import { LESSON_CM041_L01 } from './cm041L01'
+import { LESSON_CM041_L02 } from './cm041L02'
+import { LESSON_CM041_L03 } from './cm041L03'
+import { LESSON_CM042_L01 } from './cm042L01'
+import { LESSON_CM042_L02 } from './cm042L02'
+import { LESSON_CM042_L03 } from './cm042L03'
+import { LESSON_CM043_L01 } from './cm043L01'
+import { LESSON_CM043_L02 } from './cm043L02'
+import { LESSON_CM043_L03 } from './cm043L03'
+import { LESSON_CM044_L01 } from './cm044L01'
+import { LESSON_CM046_L01 } from './cm046L01'
+import { LESSON_CM056_L01 } from './cm056L01'
+import { LESSON_CM056_L02 } from './cm056L02'
+import { LESSON_CM056_L03 } from './cm056L03'
+import { LESSON_CM057_L01 } from './cm057L01'
+import { LESSON_CM057_L02 } from './cm057L02'
+import { LESSON_CM057_L03 } from './cm057L03'
+import { LESSON_CM058_L01 } from './cm058L01'
+import { LESSON_CM058_L02 } from './cm058L02'
+import { LESSON_CM058_L03 } from './cm058L03'
+import { LESSON_CM059_L01 } from './cm059L01'
+import { LESSON_CM059_L02 } from './cm059L02'
+import { LESSON_CM059_L03 } from './cm059L03'
+import { LESSON_CM060_L01 } from './cm060L01'
+import { LESSON_CM060_L02 } from './cm060L02'
+import { LESSON_CM070_L01 } from './cm070L01'
+import { LESSON_CM070_L02 } from './cm070L02'
+import { LESSON_CM070_L03 } from './cm070L03'
+import { LESSON_CM070_L04 } from './cm070L04'
+import { LESSON_CM071_L01 } from './cm071L01'
+import { LESSON_CM071_L02 } from './cm071L02'
+import { LESSON_CM071_L03 } from './cm071L03'
+import { LESSON_CM071_L04 } from './cm071L04'
+import { LESSON_CM072_L01 } from './cm072L01'
+import { LESSON_CM073_L02 } from './cm073L02'
+
+export const ALL_AUTHORED_LESSONS: LessonDefinition[] = [
+  LESSON_CM001_L01,
+  LESSON_CM001_L02,
+  LESSON_CM001_L03,
+  LESSON_CM002_L01,
+  LESSON_CM002_L02,
+  LESSON_CM002_L03,
+  LESSON_CM002_L04,
+  LESSON_CM005_L01,
+  LESSON_CM009_L01,
+  LESSON_CM009_L02,
+  LESSON_CM009_L03,
+  LESSON_CM009_L04,
+  LESSON_CM010_L01,
+  LESSON_CM010_L02,
+  LESSON_CM010_L03,
+  LESSON_CM010_L04,
+  LESSON_CM011_L01,
+  LESSON_CM017_L01,
+  LESSON_CM017_L02,
+  LESSON_CM019_L01,
+  LESSON_CM019_L02,
+  LESSON_CM019_L03,
+  LESSON_CM020_L01,
+  LESSON_CM020_L02,
+  LESSON_CM020_L03,
+  LESSON_CM021_L01,
+  LESSON_CM021_L02,
+  LESSON_CM021_L03,
+  LESSON_CM021_L04,
+  LESSON_CM022_L01,
+  LESSON_CM030_L01,
+  LESSON_CM030_L02,
+  LESSON_CM030_L03,
+  LESSON_CM031_L01,
+  LESSON_CM034_L01,
+  LESSON_CM034_L02,
+  LESSON_CM034_L03,
+  LESSON_CM035_L01,
+  LESSON_CM035_L02,
+  LESSON_CM039_L01,
+  LESSON_CM039_L02,
+  LESSON_CM039_L03,
+  LESSON_CM040_L01,
+  LESSON_CM040_L02,
+  LESSON_CM040_L03,
+  LESSON_CM041_L01,
+  LESSON_CM041_L02,
+  LESSON_CM041_L03,
+  LESSON_CM042_L01,
+  LESSON_CM042_L02,
+  LESSON_CM042_L03,
+  LESSON_CM043_L01,
+  LESSON_CM043_L02,
+  LESSON_CM043_L03,
+  LESSON_CM044_L01,
+  LESSON_CM046_L01,
+  LESSON_CM056_L01,
+  LESSON_CM056_L02,
+  LESSON_CM056_L03,
+  LESSON_CM057_L01,
+  LESSON_CM057_L02,
+  LESSON_CM057_L03,
+  LESSON_CM058_L01,
+  LESSON_CM058_L02,
+  LESSON_CM058_L03,
+  LESSON_CM059_L01,
+  LESSON_CM059_L02,
+  LESSON_CM059_L03,
+  LESSON_CM060_L01,
+  LESSON_CM060_L02,
+  LESSON_CM070_L01,
+  LESSON_CM070_L02,
+  LESSON_CM070_L03,
+  LESSON_CM070_L04,
+  LESSON_CM071_L01,
+  LESSON_CM071_L02,
+  LESSON_CM071_L03,
+  LESSON_CM071_L04,
+  LESSON_CM072_L01,
+  LESSON_CM073_L02,
+]
+
+export const AUTHOR_LESSON_REGISTRY: Record<string, LessonDefinition> = {
+  'CM-001-L01': LESSON_CM001_L01,
+  'CM-001-L02': LESSON_CM001_L02,
+  'CM-001-L03': LESSON_CM001_L03,
+  'CM-002-L01': LESSON_CM002_L01,
+  'CM-002-L02': LESSON_CM002_L02,
+  'CM-002-L03': LESSON_CM002_L03,
+  'CM-002-L04': LESSON_CM002_L04,
+  'CM-005-L01': LESSON_CM005_L01,
+  'CM-009-L01': LESSON_CM009_L01,
+  'CM-009-L02': LESSON_CM009_L02,
+  'CM-009-L03': LESSON_CM009_L03,
+  'CM-009-L04': LESSON_CM009_L04,
+  'CM-010-L01': LESSON_CM010_L01,
+  'CM-010-L02': LESSON_CM010_L02,
+  'CM-010-L03': LESSON_CM010_L03,
+  'CM-010-L04': LESSON_CM010_L04,
+  'CM-011-L01': LESSON_CM011_L01,
+  'CM-017-L01': LESSON_CM017_L01,
+  'CM-017-L02': LESSON_CM017_L02,
+  'CM-019-L01': LESSON_CM019_L01,
+  'CM-019-L02': LESSON_CM019_L02,
+  'CM-019-L03': LESSON_CM019_L03,
+  'CM-020-L01': LESSON_CM020_L01,
+  'CM-020-L02': LESSON_CM020_L02,
+  'CM-020-L03': LESSON_CM020_L03,
+  'CM-021-L01': LESSON_CM021_L01,
+  'CM-021-L02': LESSON_CM021_L02,
+  'CM-021-L03': LESSON_CM021_L03,
+  'CM-021-L04': LESSON_CM021_L04,
+  'CM-022-L01': LESSON_CM022_L01,
+  'CM-030-L01': LESSON_CM030_L01,
+  'CM-030-L02': LESSON_CM030_L02,
+  'CM-030-L03': LESSON_CM030_L03,
+  'CM-031-L01': LESSON_CM031_L01,
+  'CM-034-L01': LESSON_CM034_L01,
+  'CM-034-L02': LESSON_CM034_L02,
+  'CM-034-L03': LESSON_CM034_L03,
+  'CM-035-L01': LESSON_CM035_L01,
+  'CM-035-L02': LESSON_CM035_L02,
+  'CM-039-L01': LESSON_CM039_L01,
+  'CM-039-L02': LESSON_CM039_L02,
+  'CM-039-L03': LESSON_CM039_L03,
+  'CM-040-L01': LESSON_CM040_L01,
+  'CM-040-L02': LESSON_CM040_L02,
+  'CM-040-L03': LESSON_CM040_L03,
+  'CM-041-L01': LESSON_CM041_L01,
+  'CM-041-L02': LESSON_CM041_L02,
+  'CM-041-L03': LESSON_CM041_L03,
+  'CM-042-L01': LESSON_CM042_L01,
+  'CM-042-L02': LESSON_CM042_L02,
+  'CM-042-L03': LESSON_CM042_L03,
+  'CM-043-L01': LESSON_CM043_L01,
+  'CM-043-L02': LESSON_CM043_L02,
+  'CM-043-L03': LESSON_CM043_L03,
+  'CM-044-L01': LESSON_CM044_L01,
+  'CM-046-L01': LESSON_CM046_L01,
+  'CM-056-L01': LESSON_CM056_L01,
+  'CM-056-L02': LESSON_CM056_L02,
+  'CM-056-L03': LESSON_CM056_L03,
+  'CM-057-L01': LESSON_CM057_L01,
+  'CM-057-L02': LESSON_CM057_L02,
+  'CM-057-L03': LESSON_CM057_L03,
+  'CM-058-L01': LESSON_CM058_L01,
+  'CM-058-L02': LESSON_CM058_L02,
+  'CM-058-L03': LESSON_CM058_L03,
+  'CM-059-L01': LESSON_CM059_L01,
+  'CM-059-L02': LESSON_CM059_L02,
+  'CM-059-L03': LESSON_CM059_L03,
+  'CM-060-L01': LESSON_CM060_L01,
+  'CM-060-L02': LESSON_CM060_L02,
+  'CM-070-L01': LESSON_CM070_L01,
+  'CM-070-L02': LESSON_CM070_L02,
+  'CM-070-L03': LESSON_CM070_L03,
+  'CM-070-L04': LESSON_CM070_L04,
+  'CM-071-L01': LESSON_CM071_L01,
+  'CM-071-L02': LESSON_CM071_L02,
+  'CM-071-L03': LESSON_CM071_L03,
+  'CM-071-L04': LESSON_CM071_L04,
+  'CM-072-L01': LESSON_CM072_L01,
+  'CM-073-L02': LESSON_CM073_L02,
+}
+
+export function getAllAuthorLessons(): LessonDefinition[] {
+  return ALL_AUTHORED_LESSONS
+}
+
+export function getAuthorLessonById(id: string): LessonDefinition | undefined {
+  if (!id) return undefined
+  return AUTHOR_LESSON_REGISTRY[id] || AUTHOR_LESSON_REGISTRY[id.toLowerCase()] || AUTHOR_LESSON_REGISTRY[id.toUpperCase()]
+}
+
+export const getAuthoredLesson = getAuthorLessonById

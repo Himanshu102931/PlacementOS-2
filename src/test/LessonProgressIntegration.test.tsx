@@ -71,7 +71,7 @@ describe('M3 Task 02: Persistent Lesson Activity & Practice Evidence', () => {
     // Check completion button is in uncompleted state
     const completionBtn = screen.getByTestId('completion-toggle-btn')
     expect(completionBtn).toHaveAttribute('aria-pressed', 'false')
-    expect(completionBtn).toHaveTextContent(/Mark Lesson Completed/i)
+    expect(completionBtn).toHaveTextContent(/Mark Lesson Complete/i)
   })
 
   it('4. prevents development remounts, rerenders, or theme toggles from inflating visit counts', async () => {
@@ -198,7 +198,7 @@ describe('M3 Task 02: Persistent Lesson Activity & Practice Evidence', () => {
     fireEvent.click(completionBtn)
 
     expect(completionBtn).toHaveAttribute('aria-pressed', 'true')
-    expect(completionBtn).toHaveTextContent(/Completed \(Self-Reported\)/i)
+    expect(completionBtn).toHaveTextContent(/Completed.*\(Self-Reported\)/i)
 
     await waitFor(async () => {
       const activity = await repo.getLessonActivity('CM-001-L01')
@@ -206,11 +206,18 @@ describe('M3 Task 02: Persistent Lesson Activity & Practice Evidence', () => {
       expect(activity?.learnerReportedCompletedAt).toBeDefined()
     })
 
-    // Learner toggles off completion (reversible)
+    // Learner clicks unmark -> opens confirmation dialog
     fireEvent.click(completionBtn)
+    expect(screen.getByRole('dialog', { name: /Unmark this lesson as studied\?/i })).toBeInTheDocument()
 
-    expect(completionBtn).toHaveAttribute('aria-pressed', 'false')
-    expect(completionBtn).toHaveTextContent(/Mark Lesson Completed/i)
+    // Confirm unmark
+    const confirmBtn = screen.getByRole('button', { name: /Confirm Unmark/i })
+    fireEvent.click(confirmBtn)
+
+    await waitFor(() => {
+      expect(completionBtn).toHaveAttribute('aria-pressed', 'false')
+      expect(completionBtn).toHaveTextContent(/Mark Lesson Complete/i)
+    })
 
     await waitFor(async () => {
       const activity = await repo.getLessonActivity('CM-001-L01')

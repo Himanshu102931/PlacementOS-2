@@ -52,6 +52,7 @@ export function getLeafById(id: string): CurriculumLeafRecord | undefined {
  */
 export function getCatalogStats(): CatalogStats {
   const publishedLessons = ALL_CANONICAL_LEAVES.filter(l => l.isPublished)
+  const publishedModules = CANONICAL_MODULES.filter(m => m.publicationStatus === 'published')
   const partiallyAuthored = CANONICAL_MODULES.filter(m => m.publicationStatus === 'partially_authored')
   const planned = CANONICAL_MODULES.filter(m => m.publicationStatus === 'planned')
   const primaryLeaves = ALL_CANONICAL_LEAVES.filter(l => l.id.startsWith('CM-'))
@@ -65,6 +66,8 @@ export function getCatalogStats(): CatalogStats {
     totalPrimaryLeaves: primaryLeaves.length,
     totalSupplementLeaves: supplementLeaves.length,
     publishedLessonsCount: publishedLessons.length,
+    publishedModulesCount: publishedModules.length,
+    fullyAuthoredModulesCount: publishedModules.length,
     partiallyAuthoredModulesCount: partiallyAuthored.length,
     plannedModulesCount: planned.length,
   }

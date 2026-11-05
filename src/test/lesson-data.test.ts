@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import {
-  LESSON_REGISTRY,
   CANONICAL_FIRST_LESSON_ID,
-  getLessonById,
-  getAllPublishedLessons,
+  isLessonPublished,
+  getLessonMetadata,
+  getAllPublishedLessonMetadata,
+  getLessonDisplayTitle,
+  getExerciseDisplayTitle,
+  loadLessonById,
 } from '../data/lessons'
+import {
+  AUTHOR_LESSON_REGISTRY,
+  getAllAuthorLessons,
+  getAuthorLessonById,
+} from '../data/lessons/authorRegistry'
 import { LESSON_CM001_L01 } from '../data/lessons/cm001L01'
 
 describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
@@ -105,18 +113,151 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
     expect(LESSON_CM001_L01.recap.nextSuggestedOutcome.id).toBe('CM-001-L02')
   })
 
-  it('supports registry lookups by canonical and normalized IDs', () => {
-    expect(LESSON_REGISTRY['CM-001-L01']).toBe(LESSON_CM001_L01)
-    expect(getLessonById('CM-001-L01')).toBe(LESSON_CM001_L01)
-    expect(getLessonById('cm-001-l01')).toBe(LESSON_CM001_L01)
-    expect(getLessonById('CM-001-l01')).toBe(LESSON_CM001_L01)
-    expect(getLessonById('NON-EXISTENT-ID')).toBeUndefined()
+  it('supports author registry lookups by canonical and normalized IDs for all published lessons', () => {
+    expect(AUTHOR_LESSON_REGISTRY['CM-001-L01']).toBeDefined()
+    const expectedIds = [
+      'CM-001-L01', 'CM-001-L02', 'CM-001-L03',
+      'CM-005-L01', 'CM-009-L03', 'CM-019-L01', 'CM-046-L01', 'CM-057-L01',
+    ]
+
+    expectedIds.forEach(id => {
+      const upper = getAuthorLessonById(id)
+      const lower = getAuthorLessonById(id.toLowerCase())
+      expect(upper).toBeDefined()
+      expect(lower).toBeDefined()
+      expect(upper?.metadata.id).toBe(id)
+      expect(lower?.metadata.id).toBe(id)
+    })
+    expect(getAuthorLessonById('NON-EXISTENT-ID')).toBeUndefined()
   })
 
-  it('returns canonical published lessons via getAllPublishedLessons', () => {
-    const published = getAllPublishedLessons()
-    expect(published).toHaveLength(1)
-    expect(published[0].metadata.id).toBe('CM-001-L01')
-    expect(published[0].metadata.status).toBe('READY_FOR_PILOT')
+  it('supports lightweight synchronous manifest queries and title resolution', () => {
+    expect(isLessonPublished('CM-001-L01')).toBe(true)
+    expect(isLessonPublished('cm-001-l01')).toBe(true)
+    expect(isLessonPublished('NON-EXISTENT-ID')).toBe(false)
+
+    const meta = getLessonMetadata('CM-001-L01')
+    expect(meta).toBeDefined()
+    expect(meta?.title).toBe('Files, Folders, and Project Organization')
+    expect(meta?.moduleId).toBe('CM-001')
+    expect(meta?.estimatedMinutes).toBe(15)
+
+    expect(getLessonDisplayTitle('CM-001-L01')).toBe('Files, Folders, and Project Organization')
+    expect(getLessonDisplayTitle(meta)).toBe('Files, Folders, and Project Organization')
+
+    const exTitle = getExerciseDisplayTitle('CM-001-L01', 'chk-relative-path')
+    expect(exTitle).toMatch(/Guided/i)
+
+    const allMeta = getAllPublishedLessonMetadata()
+    expect(allMeta).toHaveLength(80)
+  })
+
+  it('loads full lesson manuscripts on demand via loadLessonById', async () => {
+    const lesson = await loadLessonById('CM-001-L01')
+    expect(lesson).toBeDefined()
+    expect(lesson?.metadata.id).toBe('CM-001-L01')
+    expect(lesson?.sections.length).toBeGreaterThan(0)
+    expect(lesson?.guidedCheck).toBeDefined()
+    expect(lesson?.independentPractice).toBeDefined()
+
+    const unpublished = await loadLessonById('NON-EXISTENT-ID')
+    expect(unpublished).toBeNull()
+  })
+
+  it('returns canonical published lessons via getAllAuthorLessons with catalog consistency', () => {
+    const published = getAllAuthorLessons()
+    expect(published).toHaveLength(80)
+    const publishedIds = published.map(l => l.metadata.id)
+    expect(publishedIds).toEqual([
+      "CM-001-L01",
+      "CM-001-L02",
+      "CM-001-L03",
+      "CM-002-L01",
+      "CM-002-L02",
+      "CM-002-L03",
+      "CM-002-L04",
+      "CM-005-L01",
+      "CM-009-L01",
+      "CM-009-L02",
+      "CM-009-L03",
+      "CM-009-L04",
+      "CM-010-L01",
+      "CM-010-L02",
+      "CM-010-L03",
+      "CM-010-L04",
+      "CM-011-L01",
+      "CM-017-L01",
+      "CM-017-L02",
+      "CM-019-L01",
+      "CM-019-L02",
+      "CM-019-L03",
+      "CM-020-L01",
+      "CM-020-L02",
+      "CM-020-L03",
+      "CM-021-L01",
+      "CM-021-L02",
+      "CM-021-L03",
+      "CM-021-L04",
+      "CM-022-L01",
+      "CM-030-L01",
+      "CM-030-L02",
+      "CM-030-L03",
+      "CM-031-L01",
+      "CM-034-L01",
+      "CM-034-L02",
+      "CM-034-L03",
+      "CM-035-L01",
+      "CM-035-L02",
+      "CM-039-L01",
+      "CM-039-L02",
+      "CM-039-L03",
+      "CM-040-L01",
+      "CM-040-L02",
+      "CM-040-L03",
+      "CM-041-L01",
+      "CM-041-L02",
+      "CM-041-L03",
+      "CM-042-L01",
+      "CM-042-L02",
+      "CM-042-L03",
+      "CM-043-L01",
+      "CM-043-L02",
+      "CM-043-L03",
+      "CM-044-L01",
+      "CM-046-L01",
+      "CM-056-L01",
+      "CM-056-L02",
+      "CM-056-L03",
+      "CM-057-L01",
+      "CM-057-L02",
+      "CM-057-L03",
+      "CM-058-L01",
+      "CM-058-L02",
+      "CM-058-L03",
+      "CM-059-L01",
+      "CM-059-L02",
+      "CM-059-L03",
+      "CM-060-L01",
+      "CM-060-L02",
+      "CM-070-L01",
+      "CM-070-L02",
+      "CM-070-L03",
+      "CM-070-L04",
+      "CM-071-L01",
+      "CM-071-L02",
+      "CM-071-L03",
+      "CM-071-L04",
+      "CM-072-L01",
+      "CM-073-L02"
+])
+    published.forEach(l => {
+      expect(['READY_FOR_PILOT', 'PUBLISHED']).toContain(l.metadata.status)
+      if (l.metadata.qaStatus) {
+        expect(l.metadata.qaStatus).toBe('published')
+      }
+      expect(l.sections.length).toBeGreaterThan(0)
+      expect(l.guidedCheck).toBeDefined()
+      expect(l.independentPractice).toBeDefined()
+    })
   })
 })

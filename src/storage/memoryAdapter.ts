@@ -66,6 +66,8 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
   ): Promise<LessonActivityRecord> {
     const now = new Date().toISOString()
     const existing = this.lessonActivities.get(lessonId)
+    const wasCompleted = existing?.learnerReportedCompleted ?? false
+    const existingStudyMarks = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
 
     const updated: LessonActivityRecord = {
       lessonId,
@@ -74,8 +76,9 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
       lastVisitedAt: now,
       visitCount: (existing?.visitCount ?? 0) + 1,
       completedSections: existing?.completedSections ? [...existing.completedSections] : [],
-      learnerReportedCompleted: existing?.learnerReportedCompleted ?? false,
+      learnerReportedCompleted: wasCompleted,
       learnerReportedCompletedAt: existing?.learnerReportedCompletedAt ?? null,
+      studyMarkCount: existingStudyMarks,
       updatedAt: now,
     }
 
@@ -94,11 +97,18 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
 
   async getLessonActivity(lessonId: string): Promise<LessonActivityRecord | null> {
     const record = this.lessonActivities.get(lessonId)
-    return record ? { ...record } : null
+    if (!record) return null
+    return {
+      ...record,
+      studyMarkCount: record.studyMarkCount ?? (record.learnerReportedCompleted ? 1 : 0),
+    }
   }
 
   async getAllLessonActivities(): Promise<LessonActivityRecord[]> {
-    return Array.from(this.lessonActivities.values()).map((r) => ({ ...r }))
+    return Array.from(this.lessonActivities.values()).map((r) => ({
+      ...r,
+      studyMarkCount: r.studyMarkCount ?? (r.learnerReportedCompleted ? 1 : 0),
+    }))
   }
 
   async setLearnerReportedCompletion(
@@ -107,6 +117,10 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
   ): Promise<LessonActivityRecord> {
     const now = new Date().toISOString()
     const existing = this.lessonActivities.get(lessonId)
+    const wasCompleted = existing?.learnerReportedCompleted ?? false
+    const prevStudyCount = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
+    const isTransitionToComplete = completed && !wasCompleted
+    const nextStudyCount = isTransitionToComplete ? prevStudyCount + 1 : prevStudyCount
 
     const updated: LessonActivityRecord = {
       lessonId,
@@ -116,7 +130,8 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
       visitCount: existing?.visitCount ?? 1,
       completedSections: existing?.completedSections ? [...existing.completedSections] : [],
       learnerReportedCompleted: completed,
-      learnerReportedCompletedAt: completed ? now : null,
+      learnerReportedCompletedAt: completed ? (existing?.learnerReportedCompletedAt ?? now) : null,
+      studyMarkCount: nextStudyCount,
       updatedAt: now,
     }
 
@@ -130,6 +145,8 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
   ): Promise<LessonActivityRecord> {
     const now = new Date().toISOString()
     const existing = this.lessonActivities.get(lessonId)
+    const wasCompleted = existing?.learnerReportedCompleted ?? false
+    const existingStudyMarks = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
 
     const sections = new Set(existing?.completedSections ?? [])
     sections.add(sectionId)
@@ -141,8 +158,9 @@ export class MemoryProgressAdapter implements LearnerProgressRepository {
       lastVisitedAt: now,
       visitCount: existing?.visitCount ?? 1,
       completedSections: Array.from(sections),
-      learnerReportedCompleted: existing?.learnerReportedCompleted ?? false,
+      learnerReportedCompleted: wasCompleted,
       learnerReportedCompletedAt: existing?.learnerReportedCompletedAt ?? null,
+      studyMarkCount: existingStudyMarks,
       updatedAt: now,
     }
 

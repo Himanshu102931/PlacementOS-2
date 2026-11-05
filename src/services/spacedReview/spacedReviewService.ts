@@ -27,7 +27,7 @@ import type {
   ReviewStatus,
   SpacedReviewRecord,
 } from '../../storage/types'
-import { getLessonById } from '../../data/lessons'
+import { isLessonPublished } from '../../data/lessons'
 
 export const CONSERVATIVE_INTERVALS_DAYS = [1, 3, 7, 14, 30] as const
 export const SCHEDULING_POLICY_VERSION = 'placementos-conservative-v1'
@@ -122,7 +122,7 @@ export async function syncSpacedReviewsForLearner(
   const attempts = await repo.getAllAttempts()
 
   // Only consider attempts for published lessons
-  const publishedAttempts = attempts.filter((a) => Boolean(getLessonById(a.lessonId)))
+  const publishedAttempts = attempts.filter((a) => isLessonPublished(a.lessonId))
   if (publishedAttempts.length === 0) {
     return []
   }
@@ -144,10 +144,12 @@ export async function syncSpacedReviewsForLearner(
     // Replay deterministically from full attempt history to guarantee idempotency
     let currentReview: SpacedReviewRecord | null = null
     for (const att of lessonAttempts) {
+      const attTime = new Date(att.attemptedAt)
+      const refTime = (now && attTime.getTime() > now.getTime()) ? now : attTime
       currentReview = calculateNextSpacedReview({
         attempt: att,
         existingRecord: currentReview,
-        now: new Date(att.attemptedAt),
+        now: refTime,
       })
     }
 

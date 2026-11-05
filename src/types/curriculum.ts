@@ -105,6 +105,8 @@ export interface CatalogStats {
   totalPrimaryLeaves: number
   totalSupplementLeaves: number
   publishedLessonsCount: number
+  publishedModulesCount: number
+  fullyAuthoredModulesCount?: number
   partiallyAuthoredModulesCount: number
   plannedModulesCount: number
 }

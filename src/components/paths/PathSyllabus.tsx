@@ -203,6 +203,11 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
             <p className="syllabus-prereq-text">
               <strong>Access Policy:</strong> {path.prerequisitePolicy} Published lessons are clickable and open directly. Topics marked (Planned) represent approved curriculum outcomes currently scheduled for authoring.
             </p>
+            {path.id !== 'cs-foundations' && (
+              <p className="syllabus-prereq-text" style={{ marginTop: 'var(--space-2)', borderTop: '1px solid var(--border-subtle)', paddingTop: 'var(--space-2)' }}>
+                <strong>Specialization Track Notice (Milestone 5 Planning):</strong> All {publishedLeavesCount} currently published lesson{publishedLeavesCount === 1 ? '' : 's'} in this track belong to the shared Computer Science Foundations core. Specialized career-track modules are scheduled for authoring in Milestone 5 (M5).
+              </p>
+            )}
           </div>
 
           {/* Controls & Quick Navigation Bar */}

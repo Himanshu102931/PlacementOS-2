@@ -84,9 +84,37 @@ function getDivisionForFamily(family) {
   }
 }
 
-// Known published lessons
-const PUBLISHED_LESSON_IDS = new Set(['CM-001-L01'])
+// 1. Authoritative Source of Published Lesson IDs:
+// Read directly from src/data/lessons/manifest.ts
+const manifestPath = path.resolve('src/data/lessons/manifest.ts')
+if (!fs.existsSync(manifestPath)) {
+  throw new Error(`Manifest file not found: ${manifestPath}`)
+}
+const manifestContent = fs.readFileSync(manifestPath, 'utf8')
+const publishedIdsMatch = manifestContent.match(/export const PUBLISHED_LESSON_IDS = \[([\s\S]*?)\] as const/)
+if (!publishedIdsMatch) {
+  throw new Error('Could not parse PUBLISHED_LESSON_IDS from src/data/lessons/manifest.ts')
+}
+const publishedIdList = publishedIdsMatch[1]
+  .split('\n')
+  .map(l => l.replace(/['",\s]/g, '').trim())
+  .filter(Boolean)
 
+const PUBLISHED_LESSON_IDS = new Set(publishedIdList)
+
+console.log(`Loaded ${PUBLISHED_LESSON_IDS.size} published lesson IDs from manifest:`, Array.from(PUBLISHED_LESSON_IDS).join(', '))
+
+// Validate that every published ID has a physical authored TS file on disk
+publishedIdList.forEach(id => {
+  const parts = id.split('-')
+  const fileName = `cm${parts[1]}${parts[2]}.ts`
+  const lessonFilePath = path.resolve(`src/data/lessons/${fileName}`)
+  if (!fs.existsSync(lessonFilePath)) {
+    throw new Error(`[INTEGRITY ERROR] Published lesson ${id} declared in manifest but file ${lessonFilePath} does not exist!`)
+  }
+})
+
+// 2. Authoritative CSV Inputs
 const modPath = path.resolve('docs/research-baseline/02_SPECIFICATIONS/data/CURRICULUM_127_MODULE_INDEX.csv')
 const leafPath = path.resolve('docs/research-baseline/02_SPECIFICATIONS/data/CURRICULUM_427_LEAF_OUTLINES.csv')
 
@@ -99,6 +127,32 @@ if (modRows.length !== 127) {
 if (leafRows.length !== 427) {
   throw new Error(`Expected 427 leaves, found ${leafRows.length}`)
 }
+
+// Check for duplicate IDs in CSVs
+const seenModIds = new Set()
+modRows.forEach(row => {
+  const id = cleanId(row.proposed_module_id)
+  if (seenModIds.has(id)) {
+    throw new Error(`[INTEGRITY ERROR] Duplicate module ID found in CSV: ${id}`)
+  }
+  seenModIds.add(id)
+})
+
+const seenLeafIds = new Set()
+leafRows.forEach(row => {
+  const id = cleanId(row.proposed_unit_id)
+  if (seenLeafIds.has(id)) {
+    throw new Error(`[INTEGRITY ERROR] Duplicate leaf ID found in CSV: ${id}`)
+  }
+  seenLeafIds.add(id)
+})
+
+// Check that every published ID resolves to an authoritative leaf outline
+publishedIdList.forEach(id => {
+  if (!seenLeafIds.has(id)) {
+    throw new Error(`[INTEGRITY ERROR] Published lesson ID ${id} is not present in CURRICULUM_427_LEAF_OUTLINES.csv!`)
+  }
+})
 
 // Map leaves
 const leavesByParent = new Map()
@@ -184,8 +238,6 @@ const canonicalGapSupplements = gapModuleIds.map(id => {
   const publishedLeafCount = leaves.filter(l => l.isPublished).length
   const totalLeafCount = leaves.length
 
-  // Derive title from first leaf
-  const firstLeafObj = leaves[0]?.learningObjective || ''
   const title = `Gap Supplement: ${id}`
 
   return {
@@ -255,8 +307,20 @@ const divisions = [
   },
 ]
 
-// Generate TypeScript file
-const outContent = `/**
+// Invariant counts
+const totalPublishedLeaves = allLeaves.filter(l => l.isPublished).length
+const totalPublishedModules = canonicalModules.filter(m => m.publicationStatus === 'published').length
+const totalPartiallyAuthoredModules = canonicalModules.filter(m => m.publicationStatus === 'partially_authored').length
+const totalPlannedModules = canonicalModules.filter(m => m.publicationStatus === 'planned').length
+
+console.log('--- CURRICULUM VERIFICATION AUDIT ---')
+console.log(`Total Published Lessons: ${totalPublishedLeaves}`)
+console.log(`Fully Published Modules: ${totalPublishedModules}`)
+console.log(`Partially Authored Modules: ${totalPartiallyAuthoredModules}`)
+console.log(`Completely Planned Modules: ${totalPlannedModules}`)
+
+// Generate TypeScript code
+const tsOutput = `/**
  * PlacementOS 2.0 - Authoritative Canonical Curriculum Catalog
  *
  * PROVENANCE AND VERIFICATION NOTICE:
@@ -268,7 +332,7 @@ const outContent = `/**
  * - 127 canonical modules (CM-001 through CM-127)
  * - 427 total leaf outlines (392 module leaves + 35 gap supplement leaves)
  * - 30 gap supplement clusters (CG-01 through CG-30)
- * - 1 authored & published lesson: CM-001-L01 (module CM-001 is partially authored)
+ * - ${totalPublishedLeaves} authored & published lessons across ${totalPublishedModules + totalPartiallyAuthoredModules} modules (${totalPublishedModules} fully published, ${totalPartiallyAuthoredModules} partially authored)
  * - Zero fabricated lessons or false claims of mastery
  */
 
@@ -278,11 +342,11 @@ import type {
   CurriculumModuleRecord,
 } from '../../types/curriculum'
 
-export const CANONICAL_MODULE_COUNT = 127
-export const CANONICAL_LEAF_COUNT = 427
-export const CANONICAL_PRIMARY_LEAF_COUNT = 392
-export const CANONICAL_GAP_LEAF_COUNT = 35
-export const CANONICAL_GAP_CLUSTER_COUNT = 30
+export const CANONICAL_MODULE_COUNT = ${canonicalModules.length}
+export const CANONICAL_LEAF_COUNT = ${allLeaves.length}
+export const CANONICAL_PRIMARY_LEAF_COUNT = ${canonicalModules.reduce((acc, m) => acc + m.totalLeafCount, 0)}
+export const CANONICAL_GAP_LEAF_COUNT = ${canonicalGapSupplements.reduce((acc, m) => acc + m.totalLeafCount, 0)}
+export const CANONICAL_GAP_CLUSTER_COUNT = ${canonicalGapSupplements.length}
 
 export const CURRICULUM_DIVISIONS: CurriculumDivisionMeta[] = ${JSON.stringify(divisions, null, 2)}
 
@@ -293,15 +357,14 @@ export const CANONICAL_GAP_SUPPLEMENTS: CurriculumModuleRecord[] = ${JSON.string
 export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = ${JSON.stringify(allLeaves, null, 2)}
 `
 
-const targetPath = path.resolve('src/data/curriculum/canonicalCatalog.ts')
-fs.mkdirSync(path.dirname(targetPath), { recursive: true })
-fs.writeFileSync(targetPath, outContent, 'utf8')
+const outPath = path.resolve('src/data/curriculum/canonicalCatalog.ts')
+fs.writeFileSync(outPath, tsOutput, 'utf8')
 
 console.log('Successfully generated canonicalCatalog.ts:')
-console.log('- Canonical modules:', canonicalModules.length)
-console.log('- Primary module leaves:', canonicalModules.reduce((a, m) => a + m.totalLeafCount, 0))
-console.log('- Gap supplement clusters:', canonicalGapSupplements.length)
-console.log('- Gap supplement leaves:', canonicalGapSupplements.reduce((a, m) => a + m.totalLeafCount, 0))
-console.log('- Total leaves:', allLeaves.length)
-console.log('- Divisions:', divisions.length)
-console.log('Target:', targetPath)
+console.log(`- Canonical modules: ${canonicalModules.length}`)
+console.log(`- Primary module leaves: ${canonicalModules.reduce((acc, m) => acc + m.totalLeafCount, 0)}`)
+console.log(`- Gap supplement clusters: ${canonicalGapSupplements.length}`)
+console.log(`- Gap supplement leaves: ${canonicalGapSupplements.reduce((acc, m) => acc + m.totalLeafCount, 0)}`)
+console.log(`- Total leaves: ${allLeaves.length}`)
+console.log(`- Divisions: ${divisions.length}`)
+console.log(`Target: ${outPath}`)

@@ -203,6 +203,8 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
   ): Promise<LessonActivityRecord> {
     const now = new Date().toISOString()
     const existing = await this.getLessonActivity(lessonId)
+    const wasCompleted = existing?.learnerReportedCompleted ?? false
+    const existingStudyMarks = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
 
     const updated: LessonActivityRecord = {
       lessonId,
@@ -211,8 +213,9 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
       lastVisitedAt: now,
       visitCount: (existing?.visitCount ?? 0) + 1,
       completedSections: existing?.completedSections ? [...existing.completedSections] : [],
-      learnerReportedCompleted: existing?.learnerReportedCompleted ?? false,
+      learnerReportedCompleted: wasCompleted,
       learnerReportedCompletedAt: existing?.learnerReportedCompletedAt ?? null,
+      studyMarkCount: existingStudyMarks,
       updatedAt: now,
     }
 
@@ -241,7 +244,11 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
       (store) => store.get(lessonId),
     )) as LessonActivityRecord | undefined
 
-    return record ? { ...record } : null
+    if (!record) return null
+    return {
+      ...record,
+      studyMarkCount: record.studyMarkCount ?? (record.learnerReportedCompleted ? 1 : 0),
+    }
   }
 
   async getAllLessonActivities(): Promise<LessonActivityRecord[]> {
@@ -251,33 +258,71 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
       (store) => store.getAll(),
     )) as LessonActivityRecord[] | undefined
 
-    return records ? records.map((r) => ({ ...r })) : []
+    return records
+      ? records.map((r) => ({
+          ...r,
+          studyMarkCount: r.studyMarkCount ?? (r.learnerReportedCompleted ? 1 : 0),
+        }))
+      : []
   }
 
   async setLearnerReportedCompletion(
     lessonId: string,
     completed: boolean,
   ): Promise<LessonActivityRecord> {
-    const existing = await this.getLessonActivity(lessonId)
+    const db = await this.getDB()
     const now = new Date().toISOString()
 
-    const updated: LessonActivityRecord = {
-      lessonId,
-      moduleId: existing?.moduleId ?? '',
-      firstVisitedAt: existing?.firstVisitedAt ?? now,
-      lastVisitedAt: existing?.lastVisitedAt ?? now,
-      visitCount: existing?.visitCount ?? 1,
-      completedSections: existing?.completedSections ? [...existing.completedSections] : [],
-      learnerReportedCompleted: completed,
-      learnerReportedCompletedAt: completed ? now : null,
-      updatedAt: now,
-    }
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction(STORES.LESSON_ACTIVITY, 'readwrite')
+        const store = tx.objectStore(STORES.LESSON_ACTIVITY)
+        const getReq = store.get(lessonId)
 
-    await this.executeTx(STORES.LESSON_ACTIVITY, 'readwrite', (store) => {
-      store.put(updated)
+        let updatedRecord: LessonActivityRecord | null = null
+
+        getReq.onsuccess = () => {
+          const existing = getReq.result as LessonActivityRecord | undefined
+          const wasCompleted = existing?.learnerReportedCompleted ?? false
+          const prevStudyCount = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
+          const isTransitionToComplete = completed && !wasCompleted
+          const nextStudyCount = isTransitionToComplete ? prevStudyCount + 1 : prevStudyCount
+
+          updatedRecord = {
+            lessonId,
+            moduleId: existing?.moduleId ?? '',
+            firstVisitedAt: existing?.firstVisitedAt ?? now,
+            lastVisitedAt: existing?.lastVisitedAt ?? now,
+            visitCount: existing?.visitCount ?? 1,
+            completedSections: existing?.completedSections ? [...existing.completedSections] : [],
+            learnerReportedCompleted: completed,
+            learnerReportedCompletedAt: completed ? (existing?.learnerReportedCompletedAt ?? now) : null,
+            studyMarkCount: nextStudyCount,
+            updatedAt: now,
+          }
+
+          store.put(updatedRecord)
+        }
+
+        tx.oncomplete = () => {
+          if (updatedRecord) {
+            resolve(updatedRecord)
+          } else {
+            reject(new Error(`Failed to update completion state for ${lessonId}`))
+          }
+        }
+
+        tx.onerror = () => {
+          reject(tx.error || new Error(`IndexedDB transaction error in ${STORES.LESSON_ACTIVITY}`))
+        }
+
+        tx.onabort = () => {
+          reject(new Error(`IndexedDB transaction aborted in ${STORES.LESSON_ACTIVITY}`))
+        }
+      } catch (err) {
+        reject(err)
+      }
     })
-
-    return updated
   }
 
   async recordSectionRead(
@@ -286,6 +331,8 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
   ): Promise<LessonActivityRecord> {
     const existing = await this.getLessonActivity(lessonId)
     const now = new Date().toISOString()
+    const wasCompleted = existing?.learnerReportedCompleted ?? false
+    const existingStudyMarks = existing?.studyMarkCount ?? (wasCompleted ? 1 : 0)
 
     const sections = new Set(existing?.completedSections ?? [])
     sections.add(sectionId)
@@ -297,8 +344,9 @@ export class IndexedDbProgressAdapter implements LearnerProgressRepository {
       lastVisitedAt: now,
       visitCount: existing?.visitCount ?? 1,
       completedSections: Array.from(sections),
-      learnerReportedCompleted: existing?.learnerReportedCompleted ?? false,
+      learnerReportedCompleted: wasCompleted,
       learnerReportedCompletedAt: existing?.learnerReportedCompletedAt ?? null,
+      studyMarkCount: existingStudyMarks,
       updatedAt: now,
     }
 

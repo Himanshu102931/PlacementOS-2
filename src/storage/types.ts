@@ -82,6 +82,7 @@ export interface LessonActivityRecord {
   completedSections: string[]
   learnerReportedCompleted: boolean
   learnerReportedCompletedAt: string | null
+  studyMarkCount: number
   updatedAt: string
 }
 
@@ -104,6 +105,9 @@ export interface AttemptEventRecord {
   verifier: AttemptVerifier
   evidenceThresholdSatisfied: boolean
   rubricCriteriaMet?: string[]
+  contentVersion?: string
+  exerciseVersion?: string
+  answerKeyRevision?: string
 }
 
 /**
@@ -123,6 +127,9 @@ export interface CreateAttemptEventInput {
   verifier?: AttemptVerifier
   evidenceThresholdSatisfied?: boolean
   rubricCriteriaMet?: string[]
+  contentVersion?: string
+  exerciseVersion?: string
+  answerKeyRevision?: string
 }
 
 /**

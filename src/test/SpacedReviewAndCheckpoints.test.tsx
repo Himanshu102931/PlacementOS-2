@@ -227,27 +227,42 @@ describe('M3 Task 04: Spaced Revision & Assessment Checkpoint Foundation', () =>
       expect(passedGate.status).toBe('passed')
     })
 
-    it('module checkpoint CM-001 strictly returns unavailable_pending_content with honest explanation', () => {
-      const gate = evaluateModuleCheckpoint('CM-001', [])
-      expect(gate.status).toBe('unavailable_pending_content')
-      expect(gate.tier).toBe('module_checkpoint')
-      expect(gate.targetEntityId).toBe('CM-001')
-      expect(gate.requiredCount).toBe(3)
-      expect(gate.satisfiedCount).toBe(1)
-      expect(gate.summary).toContain('Requires all 3 module topics to be authored and published')
-      expect(gate.summary).toContain('currently 1 published; 2 in planning')
+    it('module checkpoint CM-001 strictly enforces formative topic prerequisites and never auto-passes', () => {
+      // 0 of 3 formative checks completed
+      const gateEmpty = evaluateModuleCheckpoint('CM-001', [])
+      expect(gateEmpty.status).toBe('blocked_prerequisites')
+      expect(gateEmpty.tier).toBe('module_checkpoint')
+      expect(gateEmpty.targetEntityId).toBe('CM-001')
+      expect(gateEmpty.requiredCount).toBe(3)
+      expect(gateEmpty.satisfiedCount).toBe(0)
+      expect(gateEmpty.summary).toContain('Complete all 3 formative topic checks before attempting the module synthesis assessment')
+
+      // All 3 formative checks completed: still does NOT auto-pass; requires dedicated authored assessment
+      const allPassedAttempts = [
+        createTestAttempt({ eventId: 'att_1', lessonId: 'CM-001-L01', isCorrect: true }),
+        createTestAttempt({ eventId: 'att_2', lessonId: 'CM-001-L02', isCorrect: true }),
+        createTestAttempt({ eventId: 'att_3', lessonId: 'CM-001-L03', isCorrect: true }),
+      ]
+      const gateAllDone = evaluateModuleCheckpoint('CM-001', allPassedAttempts)
+      expect(gateAllDone.status).toBe('unavailable_pending_content')
+      expect(gateAllDone.summary).toContain('Comprehensive module synthesis examination requires a dedicated authored assessment')
+      expect(gateAllDone.summary).toContain('does not automatically award module mastery')
     })
 
     it('returns structured active checkpoints hierarchy without fabricated tests', () => {
       const activeGates = getActiveCurriculumCheckpoints([])
-      expect(activeGates).toHaveLength(4)
+      expect(activeGates).toHaveLength(6)
 
-      const [topicGate, moduleGate, cumulGate, capstoneGate] = activeGates
-      expect(topicGate.tier).toBe('topic_check')
-      expect(topicGate.status).toBe('available')
+      const [l01Gate, l02Gate, l03Gate, moduleGate, cumulGate, capstoneGate] = activeGates
+      expect(l01Gate.tier).toBe('topic_check')
+      expect(l01Gate.status).toBe('available')
+      expect(l02Gate.tier).toBe('topic_check')
+      expect(l02Gate.status).toBe('available')
+      expect(l03Gate.tier).toBe('topic_check')
+      expect(l03Gate.status).toBe('available')
 
       expect(moduleGate.tier).toBe('module_checkpoint')
-      expect(moduleGate.status).toBe('unavailable_pending_content')
+      expect(moduleGate.status).toBe('blocked_prerequisites')
 
       expect(cumulGate.tier).toBe('cumulative_review')
       expect(cumulGate.status).toBe('unavailable_pending_content')

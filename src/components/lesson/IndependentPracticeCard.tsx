@@ -7,6 +7,7 @@ interface IndependentPracticeCardProps {
   practice: IndependentPractice
   lessonId?: string
   moduleId?: string
+  contentVersion?: string
   savedAttempts?: AttemptEventRecord[]
   onAttemptSaved?: (attempt: AttemptEventRecord) => void
 }
@@ -15,6 +16,7 @@ export function IndependentPracticeCard({
   practice,
   lessonId,
   moduleId,
+  contentVersion,
   savedAttempts,
   onAttemptSaved,
 }: IndependentPracticeCardProps) {
@@ -76,6 +78,9 @@ export function IndependentPracticeCard({
           assistanceLevel: 'none',
           verifier: 'client_deterministic_rule',
           rubricCriteriaMet: option.isCorrect ? practice.rubric.observableCriteria : [],
+          contentVersion,
+          exerciseVersion: practice.version,
+          answerKeyRevision: practice.rubricRevision,
         })
         .then((attempt) => {
           onAttemptSaved?.(attempt)

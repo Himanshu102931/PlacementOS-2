@@ -7,6 +7,7 @@ export const LESSON_CM001_L01: LessonDefinition = {
     moduleTitle: 'File and device literacy',
     competencyId: 'DIG-01',
     competencyTitle: 'Navigate files folders extensions downloads and safe backups',
+    title: 'Files, Folders, and Project Organization',
     family: 'Foundations',
     level: 'Absolute Beginner',
     estimatedMinutes: 15,
@@ -27,6 +28,15 @@ export const LESSON_CM001_L01: LessonDefinition = {
     ],
     status: 'READY_FOR_PILOT',
     version: '1.0.0',
+    contentRevision: 'm4-a1-cm001l01-v1',
+    qaStatus: 'published',
+    provenanceDetails: {
+      canonicalId: 'CM-001-L01',
+      sourceDocumentRef: 'docs/research-baseline/02_SPECIFICATIONS/data/CURRICULUM_427_LEAF_OUTLINES.csv',
+      authoringMethod: 'structured_manual',
+      license: 'CC-BY-4.0 (Original Educational Material)',
+      rightsAttribution: 'PlacementOS Curriculum Working Group',
+    },
     lastReviewed: '2026-11-02',
     author: 'PlacementOS Curriculum Working Group',
     license: 'CC-BY-4.0 (Original Educational Material)',
@@ -42,6 +52,11 @@ export const LESSON_CM001_L01: LessonDefinition = {
         note: 'Authoritative guide on relative file path resolution for web projects.',
       },
     ],
+  },
+
+  epigraph: {
+    quote: 'A place for everything, and everything in its place.',
+    citation: 'Traditional Engineering Maxim',
   },
 
   why: {
@@ -170,6 +185,7 @@ export const LESSON_CM001_L01: LessonDefinition = {
   diagram: {
     id: 'dia-project-structure',
     title: 'Figure 1.1: Project Root Directory and Relative Path Resolution',
+    type: 'project-structure',
     caption:
       'The project root folder `portfolio-site/` contains `index.html` at its top level, with subdirectories for `styles/` and `assets/`. Files resolve relative paths by either looking downward into subfolders (`assets/profile.svg`) or stepping upward to parent directories (`../assets/profile.svg`).',
     ariaLabel:
@@ -250,6 +266,8 @@ export const LESSON_CM001_L01: LessonDefinition = {
   guidedCheck: {
     id: 'chk-relative-path',
     type: 'multiple-choice',
+    version: '1.0.0',
+    answerKeyRevision: '2026-11-02',
     title: 'Guided Understanding Check: Navigating Between Folders',
     prompt:
       'Consider the following project directory tree on a developer’s computer:\n\nlearning-app/\n├── index.html\n├── scripts/\n│   └── main.js\n└── data/\n    └── config.json\n\nYou are writing code inside `scripts/main.js` and need to read data from `config.json`. Which relative path correctly points to the configuration file?',
@@ -291,6 +309,8 @@ export const LESSON_CM001_L01: LessonDefinition = {
 
   independentPractice: {
     id: 'prac-multi-level-transfer',
+    version: '1.0.0',
+    rubricRevision: '2026-11-02',
     title: 'Independent Practice: Multi-Level Directory Traversal',
     scenario:
       'You are inspecting a documentation project that has nested guide chapters:\n\ndocs-workspace/\n├── index.html\n├── content/\n│   └── guides/\n│       └── installation.html   <-- Current document\n└── static/\n    └── images/\n        └── system-diagram.svg   <-- Target image\n\nInside `installation.html`, the developer wrote:\n<img src="../static/images/system-diagram.svg" alt="Diagram">\n\nThe image fails to appear in the browser and reports a 404 Not Found error.',
@@ -353,7 +373,7 @@ export const LESSON_CM001_L01: LessonDefinition = {
     nextSuggestedOutcome: {
       id: 'CM-001-L02',
       title: 'Recognize filenames, extensions and misleading file types',
-      status: 'Planned Curriculum Outline',
+      status: 'Published Lesson',
     },
   },
 }

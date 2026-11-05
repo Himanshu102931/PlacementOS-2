@@ -24,7 +24,7 @@ export function PathsView({ pathId }: PathsViewProps) {
       if (!isCancelled) {
         setProfile(p)
       }
-    }).catch(() => {})
+    }).catch(() => { })
 
     return () => {
       isCancelled = true
@@ -68,7 +68,7 @@ export function PathsView({ pathId }: PathsViewProps) {
         <div className="notice-badge" aria-hidden="true">Zero Lock-in &bull; Free Access</div>
         <div>
           <p className="notice-text">
-            <strong>No Mandatory Diagnostic or Forced Commitment:</strong> PlacementOS never forces an upfront career choice or diagnostic test. All paths share the same underlying canonical modules, and any published lesson can be explored freely at any time.
+            <strong>No Mandatory Diagnostic or Forced Commitment:</strong> PlacementOS never forces an upfront career choice or diagnostic test. All paths share the same underlying canonical modules, and any published lesson can be explored freely at any time. Specialized career track modules are scheduled for Milestone 5 (M5); all currently published lessons represent shared core foundations.
           </p>
         </div>
       </div>

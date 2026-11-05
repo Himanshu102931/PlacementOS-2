@@ -62,7 +62,7 @@ describe('M3 Task 03: Continue Learning & Real Progress Dashboard', () => {
 
     expect(await screen.findByRole('region', { name: /Continue Learning/i })).toBeInTheDocument()
     expect(screen.getByText('Files, Folders, and Project Organization')).toBeInTheDocument()
-    expect(screen.getByText(/Studied 1 time/i)).toBeInTheDocument()
+    expect(screen.getByText(/Not yet marked as studied/i)).toBeInTheDocument()
     expect(screen.getByText(/1 check attempted/i)).toBeInTheDocument()
 
     const continueBtn = screen.getByRole('link', { name: /Continue Lesson/i })

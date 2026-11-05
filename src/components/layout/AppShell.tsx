@@ -49,39 +49,55 @@ export function AppShell() {
   })
 
   const prevRouteRef = useRef<RouteId | null>(null)
+  const prevLessonIdRef = useRef<string | null>(null)
 
-  // Manage viewport scroll and accessible focus on route changes
+  // Manage viewport scroll and accessible focus on route and lesson changes (Task 11.2)
   useEffect(() => {
     // On fresh initial mount (including React StrictMode double-effect cycles in dev):
     // ensure window is at top without hijacking keyboard focus to main content
     if (prevRouteRef.current === null) {
       prevRouteRef.current = currentRoute
+      prevLessonIdRef.current = currentLessonId
       if (typeof window !== 'undefined') {
         window.scrollTo(0, 0)
       }
       return
     }
 
-    // If the route has not changed (e.g. StrictMode remount or component re-render), do not refocus
-    if (prevRouteRef.current === currentRoute) {
+    const routeChanged = prevRouteRef.current !== currentRoute
+    const lessonChanged =
+      currentRoute === 'lesson' && prevLessonIdRef.current !== currentLessonId
+
+    // If neither route nor lesson ID has changed (e.g. StrictMode remount or component re-render), do not refocus/scroll
+    if (!routeChanged && !lessonChanged) {
       return
     }
 
-    // On genuine user-initiated route transitions:
+    // On genuine user-initiated route or lesson transitions:
     prevRouteRef.current = currentRoute
+    prevLessonIdRef.current = currentLessonId
 
-    // 1. Scroll window to top so the new view opens at its top content
-    if (typeof window !== 'undefined') {
+    // 1. Scroll window and document elements to top instantly so new view opens at its start
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0)
+    }
+    if (typeof document.documentElement?.scrollTo === 'function') {
+      document.documentElement.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+    }
+    if (typeof document.body?.scrollTo === 'function') {
+      document.body.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
     }
 
     // 2. Focus the main landmark so screen readers and keyboard users
     // begin reading from the top of the new view without premature scrolling
     const mainEl = document.getElementById('main-content')
     if (mainEl) {
+      if (typeof mainEl.scrollTo === 'function') {
+        mainEl.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+      }
       mainEl.focus({ preventScroll: true })
     }
-  }, [currentRoute])
+  }, [currentRoute, currentLessonId])
 
   useEffect(() => {
     function handleHashChange() {

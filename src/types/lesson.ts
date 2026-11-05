@@ -9,6 +9,24 @@ export type LessonStatus =
   | 'REVISION_DUE'
   | 'RETIRED'
 
+export type LessonQAStatus =
+  | 'authored'
+  | 'technically_checked'
+  | 'ai_editorial_checked'
+  | 'published'
+  | 'externally_human_reviewed'
+  | 'novice_piloted'
+
+export interface LessonSourceProvenance {
+  canonicalId: string
+  sourceDocumentRef?: string
+  authoringMethod: 'structured_manual' | 'ai_assisted_curated' | 'human_expert'
+  license: string
+  rightsAttribution?: string
+  externalReviewer?: string
+  pilotReceipt?: string
+}
+
 export interface LessonPrerequisite {
   id: string
   title: string
@@ -28,6 +46,7 @@ export interface LessonMetadata {
   moduleTitle: string // e.g. 'File and device literacy'
   competencyId: string // e.g. 'DIG-01'
   competencyTitle: string
+  title?: string // Human-readable lesson title (e.g. 'Files, Folders, and Project Organization')
   family: string // e.g. 'Foundations'
   level: 'Absolute Beginner' | 'Beginner' | 'Intermediate' | 'Advanced'
   estimatedMinutes: number
@@ -36,6 +55,9 @@ export interface LessonMetadata {
   learningObjectives: string[]
   status: LessonStatus
   version: string
+  contentRevision?: string // Stable content revision identifier or commit hash
+  qaStatus?: LessonQAStatus // Verifiable quality gate stage
+  provenanceDetails?: LessonSourceProvenance
   lastReviewed: string
   author: string
   license: string
@@ -54,6 +76,55 @@ export interface CalloutBox {
   limitation?: string // Explicit limitation when using analogies
 }
 
+export interface TraceTableRow {
+  step: number
+  line?: number
+  variables: Record<string, string>
+  explanation: string
+}
+
+export interface LessonCodeBlock {
+  language: string
+  code: string
+  caption?: string
+  expectedOutput?: string
+  traceTable?: TraceTableRow[]
+}
+
+export interface LessonTable {
+  id: string
+  caption: string
+  headers: string[]
+  rows: (string | number)[][]
+  alignment?: ('left' | 'center' | 'right')[]
+}
+
+export interface SqlTableFixture {
+  tableName: string
+  columns: string[]
+  rows: (string | number)[][]
+}
+
+export interface SqlExampleBlock {
+  id: string
+  title: string
+  seedTable?: SqlTableFixture
+  query: string
+  expectedResult?: {
+    columns: string[]
+    rows: (string | number)[][]
+  }
+  explanation: string
+}
+
+export interface MathExpressionBlock {
+  id: string
+  title?: string
+  expression: string
+  ariaLabel: string
+  explanation?: string
+}
+
 export interface TeachingSection {
   id: string
   title: string
@@ -61,6 +132,10 @@ export interface TeachingSection {
   paragraphs: string[]
   keyTerms?: KeyTerm[]
   callout?: CalloutBox
+  codeBlocks?: LessonCodeBlock[]
+  tables?: LessonTable[]
+  sqlExamples?: SqlExampleBlock[]
+  mathExpressions?: MathExpressionBlock[]
 }
 
 export interface WorkedExampleStep {
@@ -105,6 +180,8 @@ export interface InteractiveCheck {
   options: QuestionOption[]
   hint?: string
   evidenceNote: string
+  version?: string
+  answerKeyRevision?: string
 }
 
 export interface PracticeRubric {
@@ -122,13 +199,18 @@ export interface IndependentPractice {
   options: QuestionOption[]
   rubric: PracticeRubric
   evidenceNote: string
+  version?: string
+  rubricRevision?: string
 }
 
 export interface LessonDiagram {
   id: string
   title: string
   caption: string
-  ariaLabel: string
+  ariaLabel?: string
+  type?: 'project-structure' | 'ascii-flow' | 'svg-plate' | 'custom'
+  asciiArt?: string
+  content?: string
   plateLabelEditorial?: string
 }
 
@@ -149,8 +231,14 @@ export interface TechnicalNote {
   content: string
 }
 
+export interface LessonEpigraph {
+  quote: string
+  citation: string
+}
+
 export interface LessonDefinition {
   metadata: LessonMetadata
+  epigraph?: LessonEpigraph
   why: {
     context: string
     importance: string
@@ -161,9 +249,9 @@ export interface LessonDefinition {
     reassurance: string
   }
   sections: TeachingSection[]
-  technicalNotes: TechnicalNote[]
-  diagram: LessonDiagram
-  workedExample: WorkedExample
+  technicalNotes?: TechnicalNote[]
+  diagram?: LessonDiagram
+  workedExample?: WorkedExample
   misconceptions: Misconception[]
   guidedCheck: InteractiveCheck
   independentPractice: IndependentPractice

@@ -4,8 +4,11 @@ import { LessonView } from '../views/LessonView'
 import { AppShell } from '../components/layout/AppShell'
 import { ThemeProvider } from '../context/ThemeContext'
 import type { ThemePresetId } from '../types/theme'
+import { seedLessonCache } from '../data/lessons'
+import { LESSON_CM001_L01 } from '../data/lessons/cm001L01'
 
 function renderThreeColumnReader(preset?: ThemePresetId) {
+  seedLessonCache(LESSON_CM001_L01)
   if (preset) {
     document.documentElement.setAttribute('data-preset', preset)
     if (preset === 'obsidian-dark') {

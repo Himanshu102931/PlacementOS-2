@@ -7,7 +7,7 @@ import type {
   SpacedReviewRecord,
 } from '../storage/types'
 import {
-  getLessonById,
+  getLessonMetadata,
   getLessonDisplayTitle,
   getExerciseDisplayTitle,
   CANONICAL_FIRST_LESSON_ID,
@@ -92,6 +92,17 @@ export function ProgressView() {
     return activities.filter((a) => a.visitCount > 0).length
   }, [activities])
 
+  const totalRecordedVisitsCount = useMemo(() => {
+    return activities.reduce((sum, a) => sum + (a.visitCount || 0), 0)
+  }, [activities])
+
+  const totalStudyMarksCount = useMemo(() => {
+    return activities.reduce(
+      (sum, a) => sum + (a.studyMarkCount ?? (a.learnerReportedCompleted ? 1 : 0)),
+      0,
+    )
+  }, [activities])
+
   const completedLessonsCount = useMemo(() => {
     return activities.filter((a) => a.learnerReportedCompleted).length
   }, [activities])
@@ -100,7 +111,7 @@ export function ProgressView() {
 
   // Last visited lesson resolution
   const lastLessonId = profile?.lastVisitedLessonId
-  const lastLesson = lastLessonId ? getLessonById(lastLessonId) : undefined
+  const lastLessonMeta = lastLessonId ? getLessonMetadata(lastLessonId) : undefined
   const lastActivity = lastLessonId
     ? activities.find((a) => a.lessonId.toUpperCase() === lastLessonId.toUpperCase())
     : undefined
@@ -168,16 +179,16 @@ export function ProgressView() {
           </div>
 
           <div className="progress-card-body">
-            {lastLesson ? (
+            {lastLessonMeta ? (
               <>
-                <h2 className="progress-card-title">{getLessonDisplayTitle(lastLesson)}</h2>
+                <h2 className="progress-card-title">{getLessonDisplayTitle(lastLessonMeta)}</h2>
                 <p className="progress-card-desc">
-                  Module: <code>{lastLesson.metadata.moduleId}</code> &bull; Visited {lastActivity?.visitCount ?? 1} {lastActivity?.visitCount === 1 ? 'time' : 'times'}
+                  Module: <code>{lastLessonMeta.moduleId}</code> &bull; Visited {lastActivity?.visitCount ?? 1} {lastActivity?.visitCount === 1 ? 'time' : 'times'} &bull; Studied {lastActivity?.studyMarkCount ?? (lastActivity?.learnerReportedCompleted ? 1 : 0)} {(lastActivity?.studyMarkCount ?? (lastActivity?.learnerReportedCompleted ? 1 : 0)) === 1 ? 'time' : 'times'} (self-reported)
                   {lastActivity?.learnerReportedCompleted && ' &bull; Completed (Self-Reported)'}
                 </p>
                 <div className="progress-card-actions">
                   <a
-                    href={`#/lesson/${lastLesson.metadata.id}`}
+                    href={`#/lesson/${lastLessonMeta.id}`}
                     className="button button-primary"
                   >
                     Continue Lesson <span aria-hidden="true">&rarr;</span>
@@ -258,19 +269,31 @@ export function ProgressView() {
         <div className="progress-stat-card">
           <div className="progress-stat-number">{visitedLessonsCount}</div>
           <div className="progress-stat-label">Published Lessons Visited</div>
-          <div className="progress-stat-subtext">Orientation in reader (not mastery)</div>
+          <div className="progress-stat-subtext">Unique published lessons (not mastery)</div>
+        </div>
+
+        <div className="progress-stat-card">
+          <div className="progress-stat-number">{totalRecordedVisitsCount}</div>
+          <div className="progress-stat-label">Total Recorded Visits</div>
+          <div className="progress-stat-subtext">Cumulative lesson reader sessions</div>
+        </div>
+
+        <div className="progress-stat-card">
+          <div className="progress-stat-number">{totalStudyMarksCount}</div>
+          <div className="progress-stat-label">Total Self-Reported Study Marks</div>
+          <div className="progress-stat-subtext">Cumulative completion marks</div>
+        </div>
+
+        <div className="progress-stat-card">
+          <div className="progress-stat-number">{completedLessonsCount}</div>
+          <div className="progress-stat-label">Completions (Self-Reported)</div>
+          <div className="progress-stat-subtext">Current active completed checkmarks</div>
         </div>
 
         <div className="progress-stat-card">
           <div className="progress-stat-number">{totalAttemptsCount}</div>
           <div className="progress-stat-label">Practice Checks Attempted</div>
           <div className="progress-stat-subtext">Formative question submissions</div>
-        </div>
-
-        <div className="progress-stat-card">
-          <div className="progress-stat-number">{completedLessonsCount}</div>
-          <div className="progress-stat-label">Completions (Self-Reported)</div>
-          <div className="progress-stat-subtext">Voluntary learner milestones</div>
         </div>
       </section>
 
@@ -291,8 +314,7 @@ export function ProgressView() {
             <div className="due-reviews-badge">● Spaced Reviews Due Now ({dueReviews.length})</div>
             <ul className="due-reviews-list">
               {dueReviews.map((rev) => {
-                const lesson = getLessonById(rev.topicOrLessonId)
-                const title = lesson ? getLessonDisplayTitle(lesson) : rev.topicOrLessonId
+                const title = getLessonDisplayTitle(rev.topicOrLessonId) || rev.topicOrLessonId
                 return (
                   <li key={rev.topicOrLessonId} className="due-review-item">
                     <div>
@@ -322,8 +344,7 @@ export function ProgressView() {
             </div>
             <ul className="upcoming-reviews-list">
               {upcomingReviews.map((rev) => {
-                const lesson = getLessonById(rev.topicOrLessonId)
-                const title = lesson ? getLessonDisplayTitle(lesson) : rev.topicOrLessonId
+                const title = getLessonDisplayTitle(rev.topicOrLessonId) || rev.topicOrLessonId
                 return (
                   <li key={rev.topicOrLessonId} className="upcoming-review-item">
                     <div className="upcoming-review-title">{title}</div>
@@ -421,8 +442,7 @@ export function ProgressView() {
         ) : (
           <ul className="activity-ledger-list">
             {sortedRecentAttempts.slice(0, 10).map((attempt) => {
-              const lesson = getLessonById(attempt.lessonId)
-              const displayLessonTitle = lesson ? getLessonDisplayTitle(lesson) : attempt.lessonId
+              const displayLessonTitle = getLessonDisplayTitle(attempt.lessonId) || attempt.lessonId
               const isAssisted =
                 attempt.hintsUsed > 0 ||
                 attempt.assistanceLevel === 'hints_viewed' ||

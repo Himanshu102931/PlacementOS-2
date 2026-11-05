@@ -19,6 +19,7 @@ import {
   getLeafById,
   getModuleById,
 } from '../utils/curriculumCatalog'
+import { PUBLISHED_LESSON_IDS } from '../data/lessons/manifest'
 
 describe('Curriculum Catalog Canonical Data & Invariants', () => {
   it('1 & 2 & 3: matches exact row counts of canonical source CSV registers', () => {
@@ -135,12 +136,13 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
 
   it('10 & 12: accurately distinguishes published lessons from planned outlines and separates core from supplement counts', () => {
     const stats = getCatalogStats()
-    // Exactly 1 published lesson in the entire system: CM-001-L01
-    expect(stats.publishedLessonsCount).toBe(1)
-    // Module CM-001 is partially authored (1 of 3 leaves live)
-    expect(stats.partiallyAuthoredModulesCount).toBe(1)
-    // 126 modules remain planned outlines
-    expect(stats.plannedModulesCount).toBe(126)
+    // Exactly 80 published lessons in the entire system across 31 modules
+    expect(stats.publishedLessonsCount).toBe(80)
+    // 20 modules are fully authored, 11 modules are partially authored
+    expect(stats.partiallyAuthoredModulesCount).toBe(11)
+    expect(stats.fullyAuthoredModulesCount).toBe(20)
+    // 96 primary modules remain planned outlines (127 - 20 - 11 = 96)
+    expect(stats.plannedModulesCount).toBe(96)
 
     // Accurate entity counts separating 127 primary modules from 30 supplement clusters
     expect(stats.totalPrimaryModules).toBe(127)
@@ -151,9 +153,15 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
 
     const cm001 = getModuleById('CM-001')
     expect(cm001).toBeDefined()
-    expect(cm001?.publicationStatus).toBe('partially_authored')
-    expect(cm001?.publishedLeafCount).toBe(1)
+    expect(cm001?.publicationStatus).toBe('published')
+    expect(cm001?.publishedLeafCount).toBe(3)
     expect(cm001?.totalLeafCount).toBe(3)
+
+    const cm002 = getModuleById('CM-002')
+    expect(cm002).toBeDefined()
+    expect(cm002?.publicationStatus).toBe('published')
+    expect(cm002?.publishedLeafCount).toBe(4)
+    expect(cm002?.totalLeafCount).toBe(4)
 
     const l01 = getLeafById('CM-001-L01')
     expect(l01).toBeDefined()
@@ -162,18 +170,61 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
 
     const l02 = getLeafById('CM-001-L02')
     expect(l02).toBeDefined()
-    expect(l02?.isPublished).toBe(false)
-    expect(l02?.lessonRoute).toBeUndefined()
+    expect(l02?.isPublished).toBe(true)
+    expect(l02?.lessonRoute).toBe('#/lesson/CM-001-L02')
 
-    // No false publication of any other module
-    for (let i = 2; i <= 127; i++) {
+    const l03 = getLeafById('CM-001-L03')
+    expect(l03).toBeDefined()
+    expect(l03?.isPublished).toBe(true)
+    expect(l03?.lessonRoute).toBe('#/lesson/CM-001-L03')
+
+    // Canonical publication verification across all 127 modules
+    const fullModules = new Set([
+      'CM-001', 'CM-002', 'CM-009', 'CM-010', 'CM-019', 'CM-020', 'CM-021',
+      'CM-030', 'CM-034', 'CM-039', 'CM-040', 'CM-041', 'CM-042', 'CM-043',
+      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-070', 'CM-071',
+    ])
+    const partialModules = new Map<string, number>([
+      ['CM-005', 1],
+      ['CM-011', 1],
+      ['CM-017', 2],
+      ['CM-022', 1],
+      ['CM-031', 1],
+      ['CM-035', 2],
+      ['CM-044', 1],
+      ['CM-046', 1],
+      ['CM-060', 2],
+      ['CM-072', 1],
+      ['CM-073', 1],
+    ])
+    const expectedPublishedLeaves = new Set<string>(PUBLISHED_LESSON_IDS)
+
+    for (let i = 1; i <= 127; i++) {
       const id = `CM-${String(i).padStart(3, '0')}`
       const m = getModuleById(id)
-      expect(m?.publicationStatus).toBe('planned')
-      expect(m?.publishedLeafCount).toBe(0)
-      m?.leaves.forEach(l => {
-        expect(l.isPublished).toBe(false)
-      })
+      if (fullModules.has(id)) {
+        expect(m?.publicationStatus).toBe('published')
+        expect(m?.publishedLeafCount).toBe(m?.totalLeafCount)
+        m?.leaves.forEach(l => {
+          expect(l.isPublished).toBe(true)
+          expect(expectedPublishedLeaves.has(l.id)).toBe(true)
+        })
+      } else if (partialModules.has(id)) {
+        const expectedCount = partialModules.get(id)!
+        expect(m?.publicationStatus).toBe('partially_authored')
+        expect(m?.publishedLeafCount).toBe(expectedCount)
+        const published = m?.leaves.filter(l => l.isPublished)
+        expect(published?.length).toBe(expectedCount)
+        published?.forEach(l => {
+          expect(expectedPublishedLeaves.has(l.id)).toBe(true)
+        })
+      } else {
+        expect(m?.publicationStatus).toBe('planned')
+        expect(m?.publishedLeafCount).toBe(0)
+        m?.leaves.forEach(l => {
+          expect(l.isPublished).toBe(false)
+        })
+      }
     }
   })
 
@@ -206,14 +257,29 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
     })
     expect(r3.modules.length).toBeGreaterThan(0)
 
-    // 4. Availability filter: published only
+    // 4. Availability filter: published (modules with publishedLeafCount > 0)
     const r4 = filterCatalog(all, {
       searchQuery: '',
       divisionFilter: 'all',
       availabilityFilter: 'published',
     })
-    expect(r4.modules).toHaveLength(1)
-    expect(r4.modules[0].id).toBe('CM-001')
+    expect(r4.modules).toHaveLength(31)
+    expect(r4.modules.map(m => m.id)).toEqual([
+      'CM-001', 'CM-002', 'CM-005', 'CM-009', 'CM-010', 'CM-011', 'CM-017', 'CM-019', 'CM-020', 'CM-021', 'CM-022',
+      'CM-030', 'CM-031', 'CM-034', 'CM-035', 'CM-039', 'CM-040', 'CM-041', 'CM-042', 'CM-043', 'CM-044', 'CM-046',
+      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-060', 'CM-070', 'CM-071', 'CM-072', 'CM-073',
+    ])
+
+    // 4b. Availability filter: partially_authored
+    const rPart = filterCatalog(all, {
+      searchQuery: '',
+      divisionFilter: 'all',
+      availabilityFilter: 'partially_authored',
+    })
+    expect(rPart.modules).toHaveLength(11)
+    expect(rPart.modules.map(m => m.id)).toEqual([
+      'CM-005', 'CM-011', 'CM-017', 'CM-022', 'CM-031', 'CM-035', 'CM-044', 'CM-046', 'CM-060', 'CM-072', 'CM-073',
+    ])
 
     // 5. Division filter: DSA
     const r5 = filterCatalog(all, {

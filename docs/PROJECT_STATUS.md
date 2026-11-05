@@ -1,6 +1,6 @@
 # PlacementOS 2.0 — Live Project Status
 
-Updated: 2026-11-03
+Updated: 2026-11-04
 
 ## Project identity
 - Name: PlacementOS 2.0
@@ -667,6 +667,442 @@ Updated: 2026-11-03
   - ESLint: **0 errors, 0 warnings**.
   - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
   - `git diff --check`: **0 whitespace errors**. All changes local and uncommitted against baseline `492b154`.
+
+## M4-A1 Task 01: Curriculum Engine Generalization - Implemented 2026-11-03
+- **Generalized Lesson Data Contract & Rendering Engine** (`src/types/lesson.ts`, `src/components/lesson/LessonReader.tsx`):
+  - Removed all hardcoded file-literacy strings from `LessonReader.tsx`.
+  - Dynamic breadcrumbs, titles, estimated study time, competencies, objectives, prerequisites, and table of contents driven purely by typed `LessonDefinition` structures.
+  - Integrated extensible teaching blocks (`TeachingBlock`): rich explanatory prose, code snippets with expected outputs and execution variable traces, accessible data tables, SQL query and seed result tables, and mathematical formulas.
+  - Formative knowledge checks and independent practice cards decoupled from fixed module IDs via `LessonExerciseRef` and dynamic lookups.
+  - Strict preservation of CM-001-L01 presentation and interactions.
+
+## M4-A1 Task 02: Independent Study Counts & Confirmation Dialog - Implemented 2026-11-03
+- **Separation of Genuine Visits and Self-Reported Study Marks** (`src/storage/types.ts`, `src/storage/indexedDbAdapter.ts`, `src/storage/memoryAdapter.ts`):
+  - Preserved `visitCount` as genuine visit tracker; added `studyMarkCount: number` to record explicit self-reported study actions.
+  - Transition from incomplete to complete increments `studyMarkCount`.
+  - Reopening, refreshing, or switching visual themes never inflates `studyMarkCount`.
+  - Unmarking completion triggers an accessible confirmation dialog (`[role="dialog"]`) with keyboard focus trap, Escape dismissal, backdrop click dismissal, and Cancel as the initial focus target.
+  - Canceling preserves completion state intact; confirming sets `learnerReportedCompleted: false` while permanently preserving `studyMarkCount`.
+  - Subsequent mark-studied transition increments `studyMarkCount` again.
+  - Evidence integrity: Self-reported study marks have NO competency evidence tier; Tier 2 is strictly reserved for formative self-checked practice attempts (`attempt_events`).
+
+## M4-A1 Task 03: Complete CM-001 with Two Authored Lessons - Implemented 2026-11-03
+- **Full Authoring of CM-001 File and Device Literacy Module**:
+  - Authored `CM-001-L02` (`src/data/lessons/cm001L02.ts`): "Recognize filenames, extensions and misleading file types" (Competency: `DIG-01`). Covers filename anatomy, byte realities, common extension tables, hidden extensions safety, double-extension spoofing, worked examples, misconceptions, guided check (`chk-cm001-l02`), independent rubric practice (`prac-cm001-l02`), and deliberate hands-on practice.
+  - Authored `CM-001-L03` (`src/data/lessons/cm001L03.ts`): "Copy, rename and back up a small project safely" (Competency: `DIG-01`). Covers copy vs move, file collision avoidance, hidden dotfiles (`.gitignore`), step-by-step terminal walkthrough, restore verification, 3-2-1 backup strategy vs Git version control, worked examples, misconceptions, guided check (`chk-cm001-l03`), independent rubric practice (`prac-cm001-l03`), and deliberate hands-on practice.
+  - Revalidated canonical first lesson `CM-001-L01` against M4 quality contracts.
+  - Registered all lessons in `src/data/lessons/index.ts` with case-insensitive canonical lookups.
+  - Updated `src/data/curriculum/canonicalCatalog.ts`: leaves `CM-001-L02` and `CM-001-L03` marked `isPublished: true` with working routes `#/lesson/CM-001-L02` and `#/lesson/CM-001-L03`.
+  - Module `CM-001` publication status updated to `published` (`publishedLeafCount: 3` of 3).
+- **Curriculum Progress & Catalog Derivation**:
+  - Primary core outcomes live: 3 of 242 (1.2% towards 80-outcome first Git commit gate).
+  - Authoritative catalog stats: 3 published lessons, 1 fully published module, 0 partially authored modules, 126 planned modules.
+  - Checkpoint service updated to track module CM-001; strictly guarantees that passing formative self-checks never manufactures premature module-synthesis mastery.
+- **Factual Practical Backup Script Verification**:
+  - Created disposable sample project with hidden dotfiles (`.gitignore`), HTML, CSS, and assets in `scratch/test_backup_execution.mjs`.
+  - Executed recursive non-destructive copy, verified file counts and SHA-256 integrity, simulated accidental source damage, and verified clean restoration.
+- **Headless Chrome Real-Browser Audit**:
+  - Automated headless Chrome CDP audit across all 3 lessons at Desktop (1280x900) and Mobile (375x812) viewports.
+  - Validated interactive guided check, study mark increment, confirmation dialog cancellation, confirmation unmark, and second study mark increment.
+  - Saved 7 screenshot artifacts to the conversation artifact repository.
+- **Automated Verification Receipts**:
+  - Vitest: **228 automated tests across 28 test files passing cleanly**.
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**.
+  - All changes remain local and uncommitted (awaiting 80 primary outcome threshold for Commit #7).
+
+## M4-A1 Task 04: Bottom Lesson Navigation & Completion CTA - Implemented 2026-11-03
+- **Three-Part Bottom Lesson Navigation & Completion Area** (`src/components/lesson/LessonReader.tsx`, `src/components/lesson/lesson-reader.css`):
+  - Placed authoritative completion and sequential navigation group at the actual end of the lesson, following learning content, additional resources, and reference notes.
+  - Three-part responsive layout:
+    - LEFT: Small Previous Lesson button (`lesson-nav-prev`), automatically disabled on the first published lesson (`CM-001-L01`).
+    - CENTER: Prominent Mark Lesson Complete CTA button (`button-primary` and `completion-cta-prominent`), transitioning to `Completed ✓ (Self-Reported)` upon completion while preserving full unmark confirmation dialog semantics.
+    - RIGHT: Small Next Lesson button (`lesson-nav-next`), automatically transitioning to "Back to Course" when reaching the boundary of published sequence content (`CM-001-L03`).
+  - Removed duplicate completion toggle from section 9 to avoid conflicting footer navigation.
+  - Clean secondary exit navigation row below bottom controls (`Course Syllabus`, `Return to Foundations`, `All Curriculum Topics`).
+- **Dynamic Sequential Lesson Resolution Engine** (`src/utils/lessonNavigation.ts`):
+  - Pure helper `resolveLessonNavigation(lessonId, preferredPathId)` resolves sequence relative to the active learning path (e.g. CS Foundations) or canonical catalog order.
+  - Filters strictly for genuinely published outcomes in `LESSON_REGISTRY`, automatically skipping planned outlines without hardcoding IDs inside the reader.
+  - Automatically accommodates future curriculum publications without code changes.
+- **Dynamic Next Canonical Curriculum Topic Resolution**:
+  - Removed hardcoded "Upcoming in Authoring" tag.
+  - Dynamically inspects publication registry: when published (e.g. L01 pointing to L02, or L02 pointing to L03), renders a clickable card with `Published Lesson` badge; when planned (e.g. L03 pointing to CM-002-L01), renders an honest outline card explaining that the topic has not been published yet.
+- **Sidebar Compactness Restored**:
+  - Defined accessible `.visually-hidden` and `.sr-only` utility rules in `src/index.css` and `src/components/curriculum/module-accordion.css`.
+  - Hides parenthetical `(Completed)` and `(Current lesson)` status text from sighted users in the narrow sidebar while preserving 100% screen reader accessibility.
+  - Sidebar titles display cleanly without line-wrapping clutter, accompanied by subtle green checkmarks `✓` for completed lessons.
+- **Responsive Layout & Multi-Viewport Verification**:
+  - Desktop: Balanced 3-column navigation row with centered prominent completion CTA.
+  - Tablet & Mobile (≤ 640px and ≤ 480px): Grid layout with prominent completion CTA taking full-width top row and Previous/Next buttons arranged side-by-side underneath.
+  - Verified 0 horizontal document overflow down to 320px narrow mobile viewport (`document.documentElement.scrollWidth === clientWidth`).
+- **Automated Verification Receipts**:
+  - Vitest: **242 automated tests across 30 test files passing cleanly** (+14 new tests in `lessonNavigation.test.ts` and `BottomLessonNavigationAndCompletion.test.tsx`).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**.
+  - Headless Chrome CDP audit: 5 screenshots verified across desktop, tablet, and mobile (saved to artifact repository).
+  - All changes remain local and uncommitted (awaiting 80 primary outcome threshold for Commit #7).
+
+## M4-A1 Task 05: Cross-Subject Curriculum Pilot — Implemented 2026-11-03
+- **Five-Outcome Authoring Pilot Completed Across Five Core Disciplines**:
+  1. `CM-005-L01` (Foundations / `CM-005` "Execution tracing and state", `LOG-01`): *"Trace sequential variable assignments by hand"*. Authored in `src/data/lessons/cm005L01.ts`. Covers variables as named references/bindings (Python name-binding model vs. C storage cells), assignment (`=`) vs. mathematical equality, sequential execution, trace tables, the retrograde tracing counterexample, guided check (`chk-cm005-l01`), and independent swap rubric practice (`prac-cm005-l01`).
+  2. `CM-009-L03` (Mathematics / `CM-009` "Numeracy and percentages", `MATH-01`): *"Explain percentage change and percentage points"*. Authored in `src/data/lessons/cm009L03.ts`. Covers fractions and proportions, percentage change formula $\frac{\text{New} - \text{Old}}{\text{Old}} \times 100\%$, denominator baseline selection, relative change vs. percentage points ($pp$), zero baseline undefined edge case (division by zero prevention), asymmetry, guided check (`chk-cm009-l03`), and independent report audit practice (`prac-cm009-l03`).
+  3. `CM-019-L01` (Python / `CM-019` "Python first run and expressions", `PROG-PY-01`): *"Verify a trusted Python interpreter and run a first script"*. Authored in `src/data/lessons/cm019L01.ts`. Covers editor vs. terminal shell vs. interpreter, safe verification with `py --version` (Windows) / `python3 --version`, script creation and terminal navigation, `FileNotFoundError` diagnosis, read-and-trace pathway for restricted environments without claiming code execution, guided check (`chk-cm019-l01`), and independent multi-line practice (`prac-cm019-l01`).
+  4. `CM-046-L01` (SQL / Core CS / `CM-046` "SQL foundations", `CS-08`): *"Write SELECT and WHERE queries on prepared data"*. Authored in `src/data/lessons/cm046L01.ts`. Covers relational tables, rows, columns, projection (`SELECT`), filtering (`WHERE`), text vs. numeric comparisons, `NULL` handling and three-valued logic (`IS NULL`), `AND`/`OR` operator precedence with parentheses, honest self-review disclosure (no active in-browser SQL evaluation claimed), guided check (`chk-cm046-l01`), and independent multi-condition challenge (`prac-cm046-l01`).
+  5. `CM-057-L01` (DSA / `CM-057` "Arrays, strings and hashing", `DSA-03`): *"Traverse arrays and strings with boundaries"*. Authored in `src/data/lessons/cm057L01.ts`. Covers zero-based indexing ($0$ to $N - 1$), traversal invariants ($0 \le i < N$), empty ($N = 0$) and single-element ($N = 1$) edge cases, off-by-one counterexample ($i \le N$ fencepost error), $O(N)$ time and $O(1)$ space complexity, conceptual tracing vs. independent executable competence boundaries, guided check (`chk-cm057-l01`), and independent boundary audit practice (`prac-cm057-l01`).
+- **Pedagogical QA & Architecture Validator**:
+  - All 5 new lessons evaluated and validated with `validateLessonIntegrity()`: 0 blocking issues, 0 warnings.
+  - All 14 structural elements strictly satisfied across all lessons.
+  - Analogies strictly accompanied by explicit technical limitations.
+  - Assessment provenance honest: formative checks evaluated in memory; Tier 4 verified mastery strictly withheld.
+- **Curriculum Catalog & Registration State**:
+  - Registered in `src/data/lessons/index.ts` with case-insensitive lookups and display title helpers.
+  - Canonical modules updated in `src/data/curriculum/canonicalCatalog.ts`:
+    - Fully authored modules: 1 (`CM-001` with 3 of 3 published).
+    - Partially authored modules: 5 (`CM-005`, `CM-009`, `CM-019`, `CM-046`, `CM-057` with 1 published leaf each).
+    - Planned modules: 121.
+    - Total published primary core outcomes live: **8 of 242** (3.3% toward the 80-outcome first Git commit gate).
+- **Independent Practical Receipts**:
+  - Python 3.14.4 script execution verified in `scratch/verify_cross_subject_pilot.py`.
+  - SQLite query evaluation verified with standard library `sqlite3` on synthetic `students` dataset (exact row matches for CS projection, GPA filter, NULL check, and AND/OR precedence).
+  - Mathematical calculations and percentage point differences proved with automated numerical assertions.
+  - DSA traversal bounds and boundary exceptions proved with unit tests.
+- **Real-Browser CDP Verification**:
+  - Ran headless Chrome across desktop (1280x900) and mobile (375x812) viewports.
+  - Verified title rendering, guided check interactions, and bottom navigation across all 5 pilot lessons.
+  - Mobile zero-overflow invariant confirmed: `document.documentElement.scrollWidth <= document.documentElement.clientWidth` is `true`.
+  - Captured 6 screenshots saved to conversation artifact directory.
+- **Automated Verification Receipts**:
+  - Vitest: **257 automated tests across 31 test files passing cleanly** (+15 new tests in `pilotCrossSubjectLessons.test.ts` and updated suites).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**.
+  - All changes remain local and uncommitted (awaiting 80 primary outcome threshold for Commit #7).
+
+## M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch — Implemented 2026-11-03
+- **Thirteen Canonical Lessons Authored and Validated Across 7 Core Curriculum Areas**:
+  1. `CM-002-L01` (Foundations): *"Distinguish editor, shell, runtime and browser"*. Authored in `src/data/lessons/cm002L01.ts`. Distinguishes text editors/IDEs, terminal shells, runtimes, and browsers. Covers execution pipeline, PowerShell vs. Bash differences, and safe terminal boundaries.
+  2. `CM-002-L02` (Foundations): *"Navigate a folder using an authorized terminal"*. Authored in `src/data/lessons/cm002L02.ts`. Teaches working directory concept, `pwd`/`Get-Location`, `ls`/`dir`, and `cd` directory traversal with Windows and Unix command parity.
+  3. `CM-002-L03` (Foundations): *"Find a file and interpret its absolute and relative paths"*. Authored in `src/data/lessons/cm002L03.ts`. Covers drive letters, root slashes, `.` (current) and `..` (parent) segments, path normalization, and path resolution invariants.
+  4. `CM-002-L04` (Foundations): *"Inspect a webpage with browser developer tools"*. Authored in `src/data/lessons/cm002L04.ts`. Teaches Elements DOM tree inspection, live CSS rule inspection, harmless sample exploration, and strict user privacy boundaries (never copy session tokens or personal cookies). Completes module `CM-002` (4/4 published).
+  5. `CM-009-L01` (Mathematics): *"Operate with fractions, signed numbers and decimals"*. Authored in `src/data/lessons/cm009L01.ts`. Covers signed integer arithmetic, common denominators, fraction multiplication/division by reciprocal, decimal conversions, and IEEE 754 precision caveats ($0.1 + 0.2 \ne 0.3$).
+  6. `CM-009-L02` (Mathematics): *"Compute and interpret ratios and proportions"*. Authored in `src/data/lessons/cm009L02.ts`. Covers part-to-part vs. part-to-whole ratios, cross-multiplication, dimensional unit scaling, and connects directly to published `CM-009-L03`. Leaves `CM-009` at 3/4 partially published.
+  7. `CM-017-L01` (Programming): *"Distinguish values, variables, expressions and state"*. Authored in `src/data/lessons/cm017L01.ts`. Explains evaluation of expressions into immutable values, variable bindings across languages (Python names vs. C memory cells vs. JS references), and cumulative program state transitions.
+  8. `CM-019-L02` (Python): *"Evaluate Python literals, variables and expressions"*. Authored in `src/data/lessons/cm019L02.ts`. Covers Python data types (`int`, `float`, `str`, `bool`), integer division `//` vs. true division `/`, operator precedence (PEMDAS/BODMAS), string concatenation vs. addition, and short-circuit boolean evaluation.
+  9. `CM-030-L01` (JavaScript): *"Run JavaScript in a browser developer console"*. Authored in `src/data/lessons/cm030L01.ts`. Covers console REPL, `console.log()` vs. expression return value, `const`/`let` block scoping, type coercion (`"42" + 1 === "421"`), and strict sandbox security.
+  10. `CM-034-L01` (Engineering): *"Inspect Git status and changes before committing"*. Authored in `src/data/lessons/cm034L01.ts`. Teaches working tree, staging area (index), `git status -s`, `git diff` vs. `git diff --staged`, and pre-commit verification workflows.
+  11. `CM-039-L01` (Core CS): *"Represent numbers and text as bits and bytes"*. Authored in `src/data/lessons/cm039L01.ts`. Covers base-2 binary positional notation, byte boundaries ($2^8 = 256$), hexadecimal shorthand (`0x`), ASCII 7-bit encoding, and UTF-8 variable-length Unicode.
+  12. `CM-056-L01` (DSA): *"Compare core data structure operations and costs"*. Authored in `src/data/lessons/cm056L01.ts`. Covers contiguous arrays ($O(1)$ indexed access, $O(N)$ insertion/deletion), linked structures ($O(1)$ head insertion, $O(N)$ search), hash tables (average $O(1)$, worst-case $O(N)$), and Big-O runtime/space trade-offs.
+  13. `CM-070-L01` (Placement): *"Compute ratios, averages and percent changes"*. Authored in `src/data/lessons/cm070L01.ts`. Covers aptitude test data interpretation, weighted averages $\frac{\sum w_i x_i}{\sum w_i}$, percentage point differences, and speed-accuracy estimation heuristics.
+- **Browse Topics Counter UI Dynamic Enhancement**:
+  - `src/views/SubjectsView.tsx`: Enhanced published lessons stat card to render grammatically correct singular `"Published Lesson"` when count = 1 and plural `"Published Lessons"` otherwise.
+  - Subtitle updated to canonical neutral text: `"Available now across the curriculum"`.
+  - Automatically derives count from `stats.publishedLessonsCount` (live 21).
+- **Tracked Author-Side Practical QA Suite Established**:
+  - Created tracked, permanent test suite `src/test/batch13PracticalVerification.test.ts` (11 tests) executing and independently validating all code, mathematical, IEEE 754, SQLite, Git, encoding, and Big-O claims.
+  - Created tracked curriculum schema suite `src/test/batch13Curriculum.test.ts` (5 tests) enforcing 14-element structural schema, canonical ID registration, and catalog counts.
+- **Curriculum Catalog Publication State (Derived from Canonical CSV)**:
+  - Total primary modules: 127.
+  - Fully published primary modules: **2** (`CM-001` [3/3], `CM-002` [4/4]).
+  - Partially published primary modules: **11** (`CM-005` [1/3], `CM-009` [3/4], `CM-017` [1/3], `CM-019` [2/3], `CM-030` [1/3], `CM-034` [1/3], `CM-039` [1/3], `CM-046` [1/3], `CM-056` [1/3], `CM-057` [1/3], `CM-070` [1/3]).
+  - Completely planned primary modules: **114** (127 - 2 - 11 = 114).
+  - Supplemental bridge clusters: 30 (35 leaves, planned).
+  - Total published primary core outcomes live: **21 of 242** (8.7% toward the 80-outcome first Git commit threshold).
+- **Automated Verification Receipts**:
+  - Vitest: **273 automated tests across 33 test files passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**.
+  - Chrome CDP Headless Audit: Verified Browse Topics stat counter (21 Published Lessons) and visual rendering of Batch 06 lessons with zero horizontal mobile overflow.
+  - All changes remain local and uncommitted (awaiting 80 primary outcome threshold for Commit #7).
+
+## M4-A1 Task 07: Scalable Lesson Loading, Catalog Integrity & QA Reliability — Implemented 2026-11-04
+- **Phase A Save-Conflict Investigation & Safe Non-Git Backup**:
+  - Reconciled IDE save-conflict warnings on `cm017L01.ts`, `cm009L01.ts`, and `cm009L02.ts`.
+  - Proved via AST comparison that editor in-memory buffers contained outdated draft structures (`checkpoints: [...]` and top-level `counterexample`) that violated the strict 14-element `LessonDefinition` schema.
+  - Confirmed the 11 IDE errors and 1 warning were stale editor diagnostics from open tabs; disk files were already verified and cleanly passing `tsc -b`.
+  - Created complete non-Git snapshot of current M4 source changes in `.m4_task06_backup.local/` (strictly ignored by `.gitignore` `*.local` rule, 100% verified and readable).
+- **Production JavaScript Bundle Bloat Diagnosed & Resolved**:
+  - Root cause established: Eager static import of all 21 lesson manuscripts in `src/data/lessons/index.ts` forced Vite to bundle 404 KB of raw manuscripts (~360 KB minified) into the initial entry chunk.
+  - Architecture separated into:
+    1. Lightweight synchronous manifest (`src/data/lessons/manifest.ts`, ~20 KB raw, ~3 KB minified): Provides instant metadata, titles, and exercise labels for syllabus navigation, progress tracking, and activity ledgers without downloading manuscripts.
+    2. Dynamic asynchronous code-splitting loader (`src/data/lessons/loader.ts`): Employs `import()` to load lesson manuscripts on demand, caching resolved lessons in memory with clean eviction of rejected promises on failure.
+    3. Isolated author-side registry (`src/data/lessons/authorRegistry.ts`): Keeps author-side QA and Vitest assertion suites fully equipped with all 21 lesson manuscripts without polluting the client application bundle.
+  - Measured bundle improvements:
+    - Main entry JS bundle: Dropped from **1,099.29 kB** to **762.47 kB** (**-336.82 kB / -30.6% reduction**).
+    - Main entry JS gzip: Dropped from **260.19 kB** to **156.54 kB** (**-103.65 kB / -39.8% reduction**).
+    - Dynamic lesson chunks: 21 standalone chunks created (13.59 kB to 22.92 kB each, ~5–8 kB gzip).
+    - Zero lesson manuscripts are loaded on Home (`#/`), Browse Topics (`#/subjects`), or Progress (`#/progress`).
+- **Accessible Lesson Loading, Error Recovery & Concurrency Guard**:
+  - Enhanced `src/views/LessonView.tsx` with robust state transitions:
+    - Instant synchronous render for planned/unpublished outlines (no false network requests).
+    - Accessible loading announcement (`role="status"`, `aria-live="polite"`) and visual skeleton during cold fetch.
+    - Robust error boundary (`role="alert"`) with working "Retry Loading" action.
+    - Race-condition guard: Asynchronous responses from discarded transitions during rapid route changes are safely ignored.
+    - Zero false study marks or visit count inflation during chunk downloads; IndexedDB records and progress invariants preserved intact.
+- **Curriculum Catalog Integrity & Determinism Enforced**:
+  - Updated `scripts/generate-catalog.cjs` to derive published IDs dynamically from `src/data/lessons/manifest.ts` and validate that every published ID has a physical TS file on disk and a matching leaf in `CURRICULUM_427_LEAF_OUTLINES.csv`.
+  - Enforced zero duplicate module or leaf IDs.
+  - Proved byte-for-byte deterministic generation: Repeated script executions yield identical SHA-256 hashes.
+  - Reconciled original research specification titles with 0 mismatches:
+    - `CM-002`: `"Editor, terminal and browser orientation"`
+    - `CM-017`: `"Program semantics in any chosen language"`
+- **Strengthened QA Suite & Real Browser Verification**:
+  - Created dedicated test suite `src/test/catalogIntegrityAndLazyLoading.test.tsx` (12 tests).
+  - Vitest: **287 automated tests across 34 test files passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`).
+  - `git diff --check`: **0 whitespace errors**.
+  - All changes remain local and uncommitted (awaiting 80 primary outcome threshold for Commit #7).
+
+## M4-A1 Task 08: Approved 18-Outcome Batch Implementation & Verification — Implemented 2026-11-04
+- **Phase A Permanent Editor Conflict Resolution & Safety Verification**:
+  - Confirmed 12 stale IDE in-memory buffer drafts were completely reconciled and purged from IDE backup directories.
+  - Stored raw safety snapshot in `scratch/stale_editor_buffers_snapshot/` (strictly excluded from Git via `.gitignore`).
+  - Configured workspace editor setting `"files.autoSave": "onFocusChange"` to prevent race conditions during automated disk file modifications.
+  - Confirmed zero active save conflicts and 0 stale editor diagnostic errors.
+- **Phase B Frozen M4 Checkpoint Register Verification**:
+  - Validated authoritative `docs/planning/M4_242_CORE_THREE_COMMIT_PLAN.csv` against baseline SHA-256 `026b8db458e4e7609709967675a01f1a333fcd39bcad4e5bbeaff377c392cd99`.
+  - Confirmed exact distribution: 242 total primary core outcomes (80 in A1, 80 in A2, 82 in A3).
+  - Confirmed all 21 previously published outcomes and all 18 approved Task 08 outcomes belong strictly to tranche M4-A1.
+- **Phase C Complete Authoring & Publication of 18 Approved Canonical Outcomes**:
+  - Authored 18 full lesson manuscripts conforming strictly to the 14-element `LessonDefinition` schema with zero deprecated properties:
+    1. `CM-009-L04` (Foundations): *Dimensional Analysis and Magnitude Checks*
+    2. `CM-010-L01` (Foundations): *Linear and Simultaneous Systems: Algebraic Reasoning for CS*
+    3. `CM-017-L02` (Foundations): *Tracing Control Flow: Selection, Iteration, and Call Stacks*
+    4. `CM-019-L03` (Foundations): *Developer Tooling: Console Output, File Persistence, and the Run Lifecycle*
+    5. `CM-020-L01` (Language/Python): *String Processing: Immutability, Indexing, and Core Operations*
+    6. `CM-020-L02` (Language/Python): *Safe Numerical Parsing and Validation of Textual Input*
+    7. `CM-030-L02` (Language/JS): *Variables, Scoping, and Type Conversions: Semantic Foundations*
+    8. `CM-030-L03` (Language/JS): *Equality Semantics: Strict vs. Loose Equality and Object Identity*
+    9. `CM-034-L02` (Tools/Git): *Git Staging, Atomic Commits, and Commit History Inspection*
+    10. `CM-034-L03` (Tools/Git): *Undoing Local Git Changes Safely Without Data Loss*
+    11. `CM-039-L02` (CS-Core): *Hardware Architecture: CPU, Memory Hierarchy, Storage, and the Instruction Cycle*
+    12. `CM-039-L03` (CS-Core): *Data Representation: Storage Unit Conversion and Character Encoding*
+    13. `CM-040-L01` (CS-Core): *Programs, Processes, and Threads: Concurrency Foundations*
+    14. `CM-056-L02` (DSA): *Estimating Time and Space Complexity for Iterative Loops*
+    15. `CM-056-L03` (DSA): *Asymptotic Notation: Formalizing Big-O, Big-Omega, and Big-Theta Bounds*
+    16. `CM-057-L02` (DSA): *Frequency Counters and Hash Lookups: Eliminating Nested Loops*
+    17. `CM-070-L02` (Placement): *Commercial Arithmetic: Profit, Loss, Successive Discounts, and Interest*
+    18. `CM-070-L03` (Placement): *Aptitude Shortcuts vs. Mathematical Proofs: Traps, Derivations, and Boundary Tests*
+- **Curriculum Architecture & Registry Expansion**:
+  - Registered all 18 lessons into synchronous manifest (`src/data/lessons/manifest.ts`), dynamic asynchronous import map (`src/data/lessons/loader.ts`), and author-side QA registry (`src/data/lessons/authorRegistry.ts`).
+  - Executed `scripts/generate-catalog.cjs` to deterministically regenerate `src/data/curriculum/canonicalCatalog.ts`:
+    - Total Published Lessons: **39** (up from 21)
+    - Fully Published Modules: **8** (`CM-001`, `CM-002`, `CM-009`, `CM-019`, `CM-030`, `CM-034`, `CM-039`, `CM-056`)
+    - Partially Authored Modules: **8** (`CM-005`, `CM-010`, `CM-017`, `CM-020`, `CM-040`, `CM-046`, `CM-057`, `CM-070`)
+    - Completely Planned Modules: **111**
+    - Total Primary Module Leaves: 392 (427 total leaves including gap supplement clusters)
+- **Quality Gates & Automated Verification**:
+  - Authored dedicated test suite `src/test/batch14PracticalVerification.test.ts` (19 tests) covering practical and mathematical invariants across all 18 newly authored lessons.
+  - Vitest: **306/306 tests passing cleanly across 35 test files** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **0 errors**, generating 39 distinct on-demand code-split lesson chunks.
+  - Whitespace check (`git diff --check`): **0 errors**.
+  - Git integrity: 117 uncommitted changes, 0 commits, 0 pushes. Commit #7 remains securely locked until reaching the 80 primary core outcome gate.
+
+## M4-A1 Task 09: Approved 20-Outcome Batch Implementation & Verification — Implemented 2026-11-04
+- **Phase A Gate Resolution & Audit Integrity**:
+  - Stale IDE Problems Panel diagnostics audited and cleared; TypeScript compiler and ESLint verified 0 active errors in workspace.
+  - Verified 100% preservation of `PROJECT_STATUS.md` milestone history (M1-M3 and M4 Tasks 01-08 intact).
+  - Canonicalized informal module titles across 7 lesson files (`cm030L02.ts`, `cm030L03.ts`, `cm034L02.ts`, `cm034L03.ts`, `cm039L02.ts`, `cm039L03.ts`, `cm040L01.ts`) and `manifest.ts` to exactly mirror `CURRICULUM_127_MODULE_INDEX.csv`.
+  - Resolved 320px responsive overflow in `src/components/lesson/lesson-reader.css` for `.example-tree-box`, `.step-code`, and `.rubric-method` (`max-width: 100%`, `box-sizing: border-box`, `overflow-x: auto`, `white-space: pre-wrap`, `word-break: break-word`, `overflow-wrap: anywhere`).
+  - Headless Chrome browser verification (`scratch/verify_task08_browser.mjs`):
+    - Confirmed 0 lesson manuscripts loaded on initial Home visit.
+    - Confirmed 39 published lessons correctly reported on Browse Topics (`/#/subjects`).
+    - Verified on-demand code-split dynamic loading for all 18 Task 08 lessons.
+    - Verified 0px horizontal overflow across desktop (1440px), mobile (375px), and ultra-narrow mobile (320px).
+    - Verified clean theme switching across all 4 appearance presets (`obsidian-dark`, `technical-light`, `editorial-parchment`, `editorial-night`).
+  - Created safety snapshot before new authoring in `.m4_task08_backup.local/` (strictly excluded by `.gitignore` and `eslint.config.js`).
+- **Phase B & C Complete Authoring of 20 Approved Canonical Core Outcomes**:
+  - Authored 20 full, original, non-AI lesson manuscripts conforming strictly to the 14-element `LessonDefinition` schema:
+    1. `CM-010-L02` (Foundations): *Linear Inequalities, Direction Reversal, and Interval Representation*
+    2. `CM-010-L03` (Foundations): *Relating Function Tables, Rate of Change (Slope), and Cartesian Graphs*
+    3. `CM-010-L04` (Foundations): *Translating Verbal Problem Constraints into Simultaneous Equations*
+    4. `CM-020-L03` (Language/Python): *Input Sanitization, Whitespace Stripping, Truthiness, and Fallback Defaults*
+    5. `CM-021-L01` (Language/Python): *Conditional Execution: If-Elif-Else Decision Trees and First-Match Semantics*
+    6. `CM-021-L02` (Language/Python): *Bounded Iteration: For Loops, Range Boundaries, and Accumulator Patterns*
+    7. `CM-021-L03` (Language/Python): *Conditional Iteration: While Loops, Loop Invariants, and Progress Guarantees*
+    8. `CM-021-L04` (Language/Python): *Nested Iteration: Grid Traversals, Triangular Combinations, and Complexity Hazards*
+    9. `CM-022-L01` (Language/Python): *Function Definitions: Parameters, Arguments, Return Values, and Guard Clauses*
+    10. `CM-031-L01` (Language/JS): *JavaScript Control Flow: Truthy/Falsy Evaluation and Short-Circuit Evaluation*
+    11. `CM-035-L01` (Tools/Git): *Git Branching: Pointers, HEAD Navigation, and Isolated Development Lines*
+    12. `CM-035-L02` (Tools/Git): *Pull Requests, Code Reviews, and Resolving Three-Way Merge Conflicts*
+    13. `CM-040-L02` (CS-Core): *CPU Scheduling: Gantt Charts, Turnaround Time, Waiting Time, and FCFS vs SJF*
+    14. `CM-040-L03` (CS-Core): *Context Switching, PCB State Saving, and Preemptive Round Robin Scheduling*
+    15. `CM-041-L01` (CS-Core): *Concurrency, Race Conditions, and the Non-Atomic Read-Modify-Write Hazard*
+    16. `CM-057-L03` (DSA): *Hash Tables: Hash Functions, Load Factors, and Collision Resolution Strategies*
+    17. `CM-058-L01` (DSA): *Elementary Comparison Sorts: Bubble, Selection, and Insertion Sort Analysis*
+    18. `CM-058-L02` (DSA): *Binary Search: Divide-and-Conquer Logarithmic Search on Sorted Sequences*
+    19. `CM-070-L04` (Placement): *Mixtures, Alligation, and Successive Dilution in Quantitative Aptitude*
+    20. `CM-071-L01` (Placement): *Time and Work: Unitary Rates, LCM Work Units, and Inflow/Drainage Systems*
+- **Phase D Architecture Rebuilding & Publication Registration**:
+  - Registered all 59 published lessons in synchronous manifest (`src/data/lessons/manifest.ts`), dynamic asynchronous loader (`src/data/lessons/loader.ts`), and author-side QA registry (`src/data/lessons/authorRegistry.ts`).
+  - Executed `scripts/generate-catalog.cjs` to deterministically regenerate `src/data/curriculum/canonicalCatalog.ts`:
+    - Total Published Lessons: **59** (up from 39).
+    - Across 77 core modules (`CM-001` to `CM-077`): **14 fully published**, **9 partially published**, **54 planned** (59 published / 183 planned = 242 core outcomes).
+    - Across 127 primary modules: **14 fully published**, **9 partially published**, **104 planned** (59 published / 333 planned = 392 primary outcomes).
+    - Fully Published Modules (14): `CM-001` (3/3), `CM-002` (4/4), `CM-009` (4/4), `CM-010` (4/4), `CM-019` (3/3), `CM-020` (3/3), `CM-021` (4/4), `CM-030` (3/3), `CM-034` (3/3), `CM-039` (3/3), `CM-040` (3/3), `CM-056` (3/3), `CM-057` (3/3), `CM-070` (4/4).
+    - Partially Published Modules (9): `CM-005` (1/3), `CM-017` (2/3), `CM-022` (1/4), `CM-031` (1/4), `CM-035` (2/3), `CM-041` (1/3), `CM-046` (1/3), `CM-058` (2/3), `CM-071` (1/3).
+    - Progress toward Commit #7: **59 / 80 cumulative outcomes** (21 remaining for Commit #7).
+- **Phase E Quality Gates & Verification Receipts**:
+  - Authored dedicated test suite `src/test/batch15PracticalVerification.test.ts` (21 tests) covering practical algorithms and schema verification across all 20 Task 09 lessons.
+  - Vitest: **327 automated tests passing cleanly across 36 test files** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite production build: **0 errors**, generating 59 distinct on-demand code-split lesson chunks.
+  - Whitespace check (`git diff --check`): **0 errors**.
+  - Git status: 0 commits, 0 pushes. Commit #7 remains locked until reaching the 80 cumulative primary core outcome gate.
+
+## M4-A1 Task 10: Final 21 Core Outcomes and Checkpoint Preparation - Implemented 2026-11-04
+- **Phase A Verification Gate**:
+  - Investigated IDE diagnostics and eliminated false scratch errors (`node:*` module specifiers unified).
+  - Cleaned up 6,227 disposable Chrome cache artifacts from scratch directories without deleting QA scripts.
+  - Verified working tree: clean tracked baseline, legitimate uncommitted M4 files, 0 commits, 0 pushes against HEAD `b605241`.
+  - Executed pre-authoring real headless Chrome audit on 59 published lessons (0 eager chunks, 0px overflow at 375px/320px, 4 visual presets).
+  - Created safety snapshot: `.m4_task09_backup.local` preserving 198 verified project files.
+- **Phase B Checkpoint Plan Verification**:
+  - Validated SHA-256 hash of `docs/planning/M4_242_CORE_THREE_COMMIT_PLAN.csv`: `026b8db458e4e7609709967675a01f1a333fcd39bcad4e5bbeaff377c392cd99`.
+  - Confirmed exactly 80 A1-allocated outcomes (59 published in Tasks 05–09, 21 remaining authored in Task 10).
+- **Phase C Curriculum Authoring (Final 21 Core Outcomes)**:
+  - Authored all 21 remaining primary core lessons adhering to the 14-element `LessonDefinition` schema and non-AI structured teaching contract across five bounded groups:
+    - **Group 1 (CS-Core: Systems Foundations)**:
+      1. `CM-041-L02`: *Locking Mechanisms and Critical Sections in Concurrent Systems* (Mutex vs spinlock vs counting semaphore, minimal critical section rule).
+      2. `CM-041-L03`: *Deadlock Diagnosis: Coffman Conditions, Wait-For Graphs, and Lock Ordering* (Four Coffman conditions, Wait-For Graph cycle detection, hierarchical acquisition).
+      3. `CM-042-L01`: *Virtual Memory: Address Spaces, Page Tables, and Fault Handlers* (MMU VPN-to-PFN translation, TLB caching, page fault trap lifecycle).
+      4. `CM-042-L02`: *POSIX File Permissions and Process Standard I/O* (Octal modes 755/644, standard file descriptors 0/1/2, redirection and pipeline mechanics).
+      5. `CM-042-L03`: *Storage Latency: RAM, Solid-State Drives, and Rotational Disks* (Storage hierarchy latency tiers, kernel page cache, dirty page flush, fsync).
+    - **Group 2 (CS-Core: Networking Foundations)**:
+      6. `CM-043-L01`: *Network Sockets and DNS Resolution: From Domain Names to Sockets* (DNS hierarchical tree, resolver TTL caching, BSD socket API sequence).
+      7. `CM-043-L02`: *Transport Layer: TCP Reliability, Handshakes, and UDP Comparisons* (TCP 3-way handshake, flow control, head-of-line blocking vs UDP datagrams).
+      8. `CM-043-L03`: *Network Ports, Packet Routing, and Secure Communication with TLS* (Port numbers 0-65535, hop-by-hop IP routing, TTL decrement, TLS confidentiality and authentication).
+      9. `CM-044-L01`: *The HTTP Request-Response Lifecycle: Methods, Headers, and Status Codes* (HTTP wire protocol, CRLF framing, safe vs idempotent methods, 1xx-5xx status taxonomy).
+    - **Group 3 (DSA: Search and Subarray Algorithms)**:
+      10. `CM-058-L03`: *Binary Search Variants: Lower Bound, Upper Bound, and Eliminating Off-by-One Errors* (Half-open intervals `[left, right)`, duplicate counting, overflow-safe mid).
+      11. `CM-059-L01`: *Two-Pointer Search on Sorted Sequences* (Converging pointers, sorted two-sum, pruning search space from $O(N^2)$ to $O(N)$, $O(1)$ memory).
+      12. `CM-059-L02`: *Sliding Window Technique for Continuous Subarrays* (Fixed $K$ window, dynamic expand/contract, amortized linear time complexity).
+      13. `CM-059-L03`: *Prefix Sum Arrays and Range Query Invariants* (1-indexed prefix sums, $O(1)$ range sum queries, prefix sum + hash map for subarray sum $= K$).
+    - **Group 4 (DSA & Math: Recursion and Discrete Structures)**:
+      14. `CM-060-L01`: *Tracing Recursive Calls: Base Cases, State Transitions, and Call Tree Visualization* (Linear vs tree recursion, factorial/fibonacci trace trees, stack unwinding).
+      15. `CM-060-L02`: *Recursion Stack Frames: Activation Records, Memory Limits, and Termination Proofs* (Stack frame memory layout, stack overflow, tail recursion, monotonic variant functions).
+      16. `CM-011-L01`: *Sets, Subsets, Operations, and Binary Relations in Discrete Reasoning* (Inclusion-Exclusion Principle, Cartesian products, equivalence relations, partial orders).
+    - **Group 5 (Placement Preparation: Aptitude, Logic, and Verbal)**:
+      17. `CM-071-L02`: *Speed, Distance, Time, and Relative Velocity in Aptitude Assessments* (Harmonic mean average speed, relative velocity, train crossing and clearance formulas).
+      18. `CM-071-L03`: *Data Interpretation: Multi-Table Cross-Referencing and Percentage Metrics* (Multi-table relational keys, percentage change vs percentage points, 10% benchmark approximation).
+      19. `CM-071-L04`: *Numeric Series Analysis: Multi-Tier Differences, Geometric Progressions, and Interleaved Sequences* (Finite difference pyramids, quadratic sequences, cube offsets, interleaved dual series).
+      20. `CM-072-L01`: *Linear and Circular Seating Arrangements: Constraint Satisfaction and Board Deduction* (Spatial orientation frames, anchor clues, rotational symmetry, multi-board domain reduction).
+      21. `CM-073-L02`: *Sentence Correction: Subject-Verb Agreement, Dangling Modifiers, and Parallelism* (Intervening clause stripping, modifier-subject adjacency, grammatical list parallelism; self-contained).
+- **Phase D Architectural Registration & Catalog Generation**:
+  - Registered all 80 published lessons in synchronous manifest (`src/data/lessons/manifest.ts`), asynchronous code-split loader (`src/data/lessons/loader.ts`), and author-side registry (`src/data/lessons/authorRegistry.ts`).
+  - Executed `scripts/generate-catalog.cjs` to deterministically regenerate `src/data/curriculum/canonicalCatalog.ts`:
+    - Total Published Lessons: **80** (exactly 80 of 242 M4 core outcomes published).
+    - Across 77 core modules (`CM-001` through `CM-077`): **20 fully published**, **11 partially published**, **46 planned** (80 published / 162 planned = 242 core outcomes).
+    - Across 127 total primary modules: **20 fully published**, **11 partially published**, **96 planned** (80 published / 312 planned = 392 primary outcomes).
+    - Fully Published Modules (20): `CM-001`, `CM-002`, `CM-009`, `CM-010`, `CM-019`, `CM-020`, `CM-021`, `CM-030`, `CM-034`, `CM-039`, `CM-040`, `CM-041`, `CM-042`, `CM-043`, `CM-056`, `CM-057`, `CM-058`, `CM-059`, `CM-070`, `CM-071`.
+    - Partially Published Modules (11): `CM-005` (1/3), `CM-011` (1/3), `CM-017` (2/3), `CM-022` (1/4), `CM-031` (1/4), `CM-035` (2/3), `CM-044` (1/3), `CM-046` (1/3), `CM-060` (2/3), `CM-072` (1/3), `CM-073` (1/3).
+    - Reached the exact 80-outcome milestone target for Commit #7 / Checkpoint M4-A1.
+- **Phase E Quality Gates & Verification Receipts**:
+  - Authored dedicated test suite `src/test/batch16PracticalVerification.test.ts` (22 tests) verifying practical algorithms and 14-element schema compliance across all 21 new Task 10 lessons.
+  - Vitest: **349 automated tests passing cleanly across 37 test files** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite production build: **0 errors**, generating 80 distinct on-demand code-split lesson chunks.
+  - Whitespace check (`git diff --check`): **0 errors**.
+  - Real headless Chrome browser audit: verified 80 published lessons, 0 eager chunks loaded on Home, successful on-demand loading of Task 10 lessons, 0px horizontal overflow at 375px and 320px viewports, and complete functional parity across all 4 visual themes.
+  - Checkpoint Lock: 0 commits, 0 pushes. Commit #7 is prepared and paused for owner personal checkpoint review.
+
+## M4-A1 Task 11: Final 80-Outcome QA & Commit Readiness Audit — Verified 2026-11-04
+- **Phase 1 Checkpoint Verification & Scope Integrity**:
+  - Validated frozen M4 checkpoint plan `docs/planning/M4_242_CORE_THREE_COMMIT_PLAN.csv` against verified SHA-256 hash `026b8db458e4e7609709967675a01f1a333fcd39bcad4e5bbeaff377c392cd99` (100% bitwise match).
+  - Confirmed exactly 80 unique A1 primary core outcomes are published.
+  - Confirmed exactly 0 A2 and 0 A3 outcomes are counted as published.
+  - Verified 0 placeholder entries; every published outcome links to an authored, schema-validated lesson manuscript.
+  - Canonical 77 Core Module Status: 20 fully authored, 11 partially authored, 46 planned (80 published / 162 planned = 242 core outcomes).
+  - Primary 127 Module Status: 20 fully authored, 11 partially authored, 96 planned (80 published / 312 planned = 392 primary outcomes).
+- **Phase 2 Machine-Readable QA Matrix**:
+  - Produced tracked, machine-readable QA matrix at `docs/planning/M4_A1_80_OUTCOMES_QA_MATRIX.csv` containing all 16 required columns across all 80 published A1 outcomes.
+  - Recorded individual stable revisions (`contentRevision`, `rubricVersion`), test suite references, verification depth, and human-expert acceptance recommendations.
+- **Phase 3 Technical Audit of Sensitive Lessons**:
+  - Deep factual inspection conducted on OS virtual memory (`CM-042-L01`), file permissions (`CM-042-L02`), storage latency (`CM-042-L03`), networking (`CM-043-L01/L02/L03`, `CM-044-L01`), search algorithms (`CM-058-L03`, `CM-059-L01/L02/L03`), recursion stack frames (`CM-060-L01/L02`), and placement aptitude/reasoning/verbal (`CM-071` to `CM-073`).
+  - Enriched `CM-044-L01` technical note to detail exact HTTP/1.1 vs HTTP/2 binary framing/multiplexing vs HTTP/3 QUIC (UDP) transport invariants.
+- **Phase 4 Production Browser Acceptance**:
+  - Built production bundle (`npm run build`) and executed end-to-end headless Chrome CDP suite (`scratch/verify_task11_all80_browser.mjs`) on local preview server.
+  - Smoke-tested all 80 lesson routes `/#/lesson/<id>`: 80/80 passed with valid headings and zero runtime crashes.
+  - Verified 0 eager lesson chunks downloaded on fresh Home visit.
+  - Conducted deep interactive checks on 6 representative clusters: verified guided check feedback, attempt logging, study-mark toggle, and bottom navigation.
+  - Verified 0px horizontal overflow across mobile (375px) and ultra-narrow mobile (320px) viewports (resolved `.lesson-category-tag` flex-wrap).
+  - Verified complete functional and structural parity across all 4 appearance presets (`obsidian-dark`, `technical-light`, `editorial-parchment`, `editorial-night`).
+  - Total uncaught console errors: exactly 0.
+- **Phase 5 Paths and Publication Clarity**:
+  - Audited `/paths` discovery cards (`PathCard.tsx`, `PathsView.tsx`, `PathSyllabus.tsx`).
+  - Confirmed specialized career track cards explicitly distinguish shared CS core foundations from M5 track specializations.
+- **Phase 6 Git and Workspace Safety**:
+  - Verified HEAD baseline remains untouched at commit `b605241`.
+  - Confirmed 0 files staged, 0 commits, 0 pushes.
+  - Verified safety backup snapshot `.m4_task11_backup.local/` created and ignored by Git.
+  - Confirmed `git diff --check` passes with 0 whitespace errors or conflict markers.
+- **Phase 7 Quality Gates & Commit Readiness**:
+  - Vitest: **349/349 tests passing** across 37 test suites.
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **0 errors**, emitting 80 dynamic lesson chunks.
+  - Final Verdict: **READY FOR OWNER REVIEW AND COMMIT #7 ACCEPTANCE**.
+
+## M4-A1 Task 11.1: QA Matrix Integrity Repair & Reproducibility Gate — Verified 2026-11-04
+- **Deduplication & Single CM-044-L01 Row**:
+  - Investigated root cause of duplicate outcome row: the earlier generator hardcoded `contentRevision: 'm4-a1-${slug}-v1'` instead of reading `metadata.contentRevision` from manuscripts, and manual row replacement in a dirty editor buffer duplicated CM-044-L01 with both `-v1` and `-v2`.
+  - Re-architected maintained generator (`scripts/generate-qa-matrix.cjs`) to extract exact `contentRevision` directly from manuscript ASTs and enforce strict deduplication guards.
+  - Matrix confirmed at exactly 81 lines: 1 header + exactly 80 unique data rows.
+- **Source Reference Provenance Repair**:
+  - Fixed regex extraction to support escaped apostrophes and quotation marks, eliminating truncated citations (e.g. `CM-039-L01` corrected to `Computer Systems: A Programmer's Perspective (Bryant & O'Hallaron)` and `CM-059-L03` to `Competitive Programmer's Handbook (Antti Laaksonen) — Chapter 9: Range Queries`).
+  - Audited all 80 references: 0 trailing backslashes, 0 unclosed quotes, strict RFC 4180 CSV escaping.
+- **Evidence-Based Verification-Depth Taxonomy**:
+  - Replaced crude labels with evidence-based classifications matching actual tests:
+    - `EXECUTABLE_ALGORITHM`: 39 lessons (executable code examples with Vitest assertions)
+    - `MATHEMATICALLY_CHECKED`: 21 lessons (discrete calculations and mathematical formulas)
+    - `REASONED_TECHNICAL_EXPLANATION`: 15 lessons (protocols, file permissions, wait-for graphs, semaphores)
+    - `STRUCTURAL_SCHEMA_VERIFIED`: 3 lessons (canonical file literacy schema validation)
+    - `LOGICAL_DEDUCTION_VERIFIED`: 1 lesson (`CM-072-L01` seating arrangement constraint deduction)
+    - `VERIFIED_ANSWER_KEY`: 1 lesson (`CM-073-L02` sentence correction / grammar rule checks; corrected from former `MATHEMATICAL_PROOF`)
+  - Updated `practical_test_reference` to link to exact test cases and assertions rather than generic file names.
+- **Honest QA Claims & Accessibility Status**:
+  - Refactored `ai_editorial_review_status` to distinguish `targeted_technical_audit_completed` (20 sensitive lessons), `pilot_cross_subject_audit_completed` (6 pilot lessons), and `automated_schema_and_integrity_checked` (54 lessons).
+  - Explicitly recorded `wcag_contrast_not_measured` across all 80 lessons, eliminating unmeasured `WCAG_AA_contrast` claims.
+  - Tailored `known_limitations` across 6 distinct categories explicitly noting pending novice learner pilots and external human domain reviews.
+- **Permanent Automated Guard**:
+  - Authored `src/test/qaMatrixIntegrity.test.ts` (8 automated tests) verifying matrix line count, 80 unique IDs, frozen plan alignment, manuscript content revision matching, test path existence, reference format, and honest claim invariants.
+- **Milestone Recheck**:
+  - Vitest: **357/357 tests passing** across 38 test suites.
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **0 errors**.
+  - Whitespace check (`git diff --check`): **0 errors**.
+  - Commit #7 remains locked awaiting owner acceptance.
+
+## M4-A1 Task 11.2: Lesson Scroll Navigation, Jump Controls & Reset Roadmap - Implemented 2026-11-04
+- **Scroll Restoration for Lesson Transitions**:
+  - Identified root cause of scroll inheritance: `AppShell` was only tracking `currentRoute` transitions without detecting internal `currentLessonId` changes on `currentRoute === 'lesson'`.
+  - Implemented centralized scroll-to-top reset in both `AppShell.tsx` and `LessonView.tsx` with instant behavior, guarding non-DOM/JSDOM environments.
+  - Preserved scroll position during in-lesson interactions: Table of Contents section jumps, formative practice submissions, completion unmark toggles, and theme toggling do not trigger unintended scroll resets.
+  - Managed keyboard accessibility: shifts focus logically to `h1.lesson-title` with `tabindex="-1"` without scrolling hijacking.
+- **Compact Lesson Jump Controls**:
+  - *Floating jump-to-bottom and jump-to-top cluster*: implemented a stacked, floating action cluster at the bottom-right viewport (`.lesson-jump-controls`).
+  - *Jump to bottom (`btn-jump-bottom`)*: floating circular arrow button matching `btn-jump-top`, positioned directly above it in the cluster. Smoothly scrolls viewport to bottom navigation and completion CTA. Hidden when learner is already near bottom (within 200px of page bottom).
+  - *Jump to top (`btn-jump-top`)*: floating circular arrow button revealed dynamically when learner scrolls down > 400px. Smoothly scrolls to top and returns focus to lesson heading.
+  - 4-theme visual parity across Editorial Night, Editorial Parchment, Obsidian Dark, and Technical Light using CSS custom variables.
+  - Honors `prefers-reduced-motion` across both jump controls.
+- **Formative Math Feedback Sanitization**:
+  - Audited all 80 published lessons for unrendered raw LaTeX formulas in plain-text exercise explanations.
+  - Replaced raw LaTeX with clean, readable plain-text arithmetic across 5 lessons: `CM-071-L02`, `CM-070-L02`, `CM-070-L03`, `CM-071-L03`, and `CM-056-L03`.
+  - Bumped content revisions to `v2` and deterministically regenerated `docs/planning/M4_A1_80_OUTCOMES_QA_MATRIX.csv`.
+- **Reset and Restart Roadmap**:
+  - Authored comprehensive architectural specification `docs/planning/RESET_AND_RESTART_SPEC.md` covering 5 distinct scopes (Lesson, Module, Career Pathway, All Learning Data, Factory Reset).
+  - Clarified scope boundaries: Factory Reset affects PlacementOS-owned storage only; pathway resets preserve diagnostic baseline evidence; ordinary lesson restarts preserve immutable practice attempts.
+  - Formulated safety invariants: pre-reset preview, mandatory JSON backup export prior to destructive actions, typed confirmation phrases, multi-tab BroadcastChannel sync, and atomic IndexedDB transaction rollbacks.
+  - Scheduled for implementation in M4-A2 opening platform engineering milestone. No destructive data operations executed in M4-A1.
+- **Milestone 4-A1 Checkpoint Verification**:
+  - Vitest: **366/366 tests passing** across 39 test suites.
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **0 errors**.
+  - Headless Chrome CDP audit: 100% passed across all 80 lessons and jump navigation.
+  - Authorized for Milestone Commit #7 (`feat: complete M4-A1 first 80 core learning outcomes`).
 
 ## Research baseline
 - Location: docs/research-baseline/

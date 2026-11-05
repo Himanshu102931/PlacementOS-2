@@ -33,6 +33,14 @@ dist-ssr
 coverage/
 playwright-report/
 test-results/
+scratch/*
+!scratch/verify_task11_all80_browser.mjs
+!scratch/verify_task11_2_browser.mjs
+scratch/chrome_temp*/
+scratch/stale_editor_buffers_snapshot/
+
+# Temporary planning archives
+docs/planning/*.zip
 
 # Temporary UI prototypes and screenshots
 docs/design/

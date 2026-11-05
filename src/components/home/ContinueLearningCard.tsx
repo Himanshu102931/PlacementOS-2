@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getProgressRepository } from '../../storage/progressRepository'
 import type { AttemptEventRecord, LearnerProfile, LessonActivityRecord } from '../../storage/types'
-import { getLessonById, getLessonDisplayTitle, CANONICAL_FIRST_LESSON_ID } from '../../data/lessons'
+import { getLessonMetadata, getLessonDisplayTitle, CANONICAL_FIRST_LESSON_ID } from '../../data/lessons'
 import { getResolvedLearningPathById } from '../../data/curriculum/learningPaths'
 import './continue-learning.css'
 
@@ -59,24 +59,30 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
   }
 
   const lastLessonId = profile?.lastVisitedLessonId
-  const lastLesson = lastLessonId ? getLessonById(lastLessonId) : undefined
+  const lastLessonMeta = lastLessonId ? getLessonMetadata(lastLessonId) : undefined
   const hasVisitedLessons = activities.some((a) => a.visitCount > 0)
   const selectedPath = profile?.selectedPathId
     ? getResolvedLearningPathById(profile.selectedPathId)
     : undefined
 
   // Scenario 1: Returning learner with a valid published lesson
-  if (lastLesson && hasVisitedLessons) {
+  if (lastLessonMeta && hasVisitedLessons) {
     const activity = activities.find(
       (a) =>
-        a.lessonId.toUpperCase() === lastLesson.metadata.id.toUpperCase(),
+        a.lessonId.toUpperCase() === lastLessonMeta.id.toUpperCase(),
     )
     const lessonAttempts = attempts.filter(
       (a) =>
-        a.lessonId.toUpperCase() === lastLesson.metadata.id.toUpperCase(),
+        a.lessonId.toUpperCase() === lastLessonMeta.id.toUpperCase(),
     )
-    const visitCount = activity?.visitCount ?? 1
     const isCompleted = activity?.learnerReportedCompleted ?? false
+    const studyCount = activity?.studyMarkCount ?? (isCompleted ? 1 : 0)
+    let studyCountLabel = 'Not yet marked as studied'
+    if (studyCount === 1) {
+      studyCountLabel = 'Studied 1 time (self-reported)'
+    } else if (studyCount > 1) {
+      studyCountLabel = `Studied ${studyCount} times (self-reported)`
+    }
 
     return (
       <section
@@ -98,12 +104,12 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
 
         <div className="continue-card-body">
           <h2 className="continue-lesson-title">
-            {getLessonDisplayTitle(lastLesson)}
+            {getLessonDisplayTitle(lastLessonMeta)}
           </h2>
 
           <div className="continue-meta-row" aria-label="Recent activity metrics">
             <span className="continue-meta-item">
-              Studied {visitCount} {visitCount === 1 ? 'time' : 'times'}
+              {studyCountLabel}
             </span>
             {isCompleted && (
               <>
@@ -126,7 +132,7 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
 
         <div className="continue-actions-row">
           <a
-            href={`#/lesson/${lastLesson.metadata.id}`}
+            href={`#/lesson/${lastLessonMeta.id}`}
             className="button button-primary continue-primary-btn"
           >
             Continue Lesson <span aria-hidden="true">&rarr;</span>
@@ -143,7 +149,7 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
   }
 
   // Scenario 2: Stored lesson ID was invalid or removed from published catalog
-  if (lastLessonId && !lastLesson) {
+  if (lastLessonId && !lastLessonMeta) {
     return (
       <section
         className={`continue-card continue-card-fallback ${
@@ -185,7 +191,7 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
   }
 
   // Scenario 3: First-time learner with no recorded study visits
-  const firstLesson = getLessonById(CANONICAL_FIRST_LESSON_ID)
+  const firstLessonTitle = getLessonDisplayTitle(CANONICAL_FIRST_LESSON_ID)
 
   return (
     <section
@@ -203,7 +209,7 @@ export function ContinueLearningCard({ family = 'editorial' }: ContinueLearningC
 
       <div className="continue-card-body">
         <h2 className="continue-lesson-title">
-          {firstLesson ? getLessonDisplayTitle(firstLesson) : 'Files, Folders, and Project Organization'}
+          {firstLessonTitle || 'Files, Folders, and Project Organization'}
         </h2>
         <p className="continue-card-desc">
           Begin computing from first principles with our published interactive lesson exploring real file systems, directory structures, and terminal paths.

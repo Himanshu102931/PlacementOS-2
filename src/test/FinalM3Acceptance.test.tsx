@@ -33,6 +33,7 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
       completedSections: [],
       learnerReportedCompleted: false,
       learnerReportedCompletedAt: null,
+      studyMarkCount: 0,
       updatedAt: fixedT0.toISOString(),
       ...overrides,
     }
@@ -61,7 +62,7 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
           module={canonicalMod001}
           leaves={canonicalMod001.leaves}
           isExpanded={true}
-          onToggle={() => {}}
+          onToggle={() => { }}
           currentLessonId="CM-001-L01"
           lessonActivities={{}}
         />,
@@ -91,7 +92,7 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
           module={canonicalMod001}
           leaves={canonicalMod001.leaves}
           isExpanded={true}
-          onToggle={() => {}}
+          onToggle={() => { }}
           currentLessonId="CM-002-L01" // Different lesson is current
           lessonActivities={activities}
         />,
@@ -121,7 +122,7 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
           module={canonicalMod001}
           leaves={canonicalMod001.leaves}
           isExpanded={true}
-          onToggle={() => {}}
+          onToggle={() => { }}
           currentLessonId="CM-001-L01" // Active AND completed
           lessonActivities={activities}
         />,
@@ -154,7 +155,7 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
           module={canonicalMod001}
           leaves={canonicalMod001.leaves}
           isExpanded={true}
-          onToggle={() => {}}
+          onToggle={() => { }}
           currentLessonId="OTHER-LESSON"
           lessonActivities={activities}
         />,
@@ -171,18 +172,20 @@ describe('M3 Task 05: Final QA, Sidebar Status Refinement & Lifecycle Audit', ()
     })
 
     it('planned lessons remain neutral, muted, and non-clickable', () => {
+      const plannedMod = CANONICAL_MODULES.find(m => m.leaves.some(l => !l.isPublished))!
+      const plannedLeaf = plannedMod.leaves.find(l => !l.isPublished)!
       render(
         <ModuleAccordion
-          module={canonicalMod001}
-          leaves={canonicalMod001.leaves}
+          module={plannedMod}
+          leaves={plannedMod.leaves}
           isExpanded={true}
-          onToggle={() => {}}
+          onToggle={() => { }}
           currentLessonId=""
           lessonActivities={{}}
         />,
       )
 
-      const plannedRow = document.querySelector('[data-leaf-id="CM-001-L02"]')
+      const plannedRow = document.querySelector(`[data-leaf-id="${plannedLeaf.id}"]`)
       expect(plannedRow).toHaveClass('module-leaf-planned')
       expect(plannedRow).toHaveClass('leaf-neutral')
       expect(plannedRow?.querySelector('a')).toBeNull()

@@ -153,6 +153,9 @@ export function normalizeAttemptInput(input: CreateAttemptEventInput): AttemptEv
     verifier,
     evidenceThresholdSatisfied,
     rubricCriteriaMet: input.rubricCriteriaMet ? [...input.rubricCriteriaMet] : undefined,
+    contentVersion: input.contentVersion,
+    exerciseVersion: input.exerciseVersion,
+    answerKeyRevision: input.answerKeyRevision,
   }
 }
 
@@ -228,6 +231,13 @@ export function validateAndSanitizeBackupEnvelope(data: unknown): BackupValidati
     }
     if (typeof act.visitCount !== 'number' || act.visitCount < 0) {
       return { valid: false, error: `Invalid visitCount for lesson ${act.lessonId}` }
+    }
+    if (act.studyMarkCount !== undefined && (typeof act.studyMarkCount !== 'number' || act.studyMarkCount < 0)) {
+      return { valid: false, error: `Invalid studyMarkCount for lesson ${act.lessonId}` }
+    }
+    // Backward compatibility: normalize legacy records without studyMarkCount
+    if (act.studyMarkCount === undefined) {
+      act.studyMarkCount = act.learnerReportedCompleted ? 1 : 0
     }
   }
 

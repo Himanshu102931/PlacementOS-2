@@ -176,8 +176,10 @@ export function SubjectsView() {
         </div>
         <div className="stat-card stat-card-active">
           <span className="stat-number">{stats.publishedLessonsCount}</span>
-          <span className="stat-label">Published Lesson Live</span>
-          <span className="stat-sublabel">Files, Folders &amp; Organization</span>
+          <span className="stat-label">
+            {stats.publishedLessonsCount === 1 ? 'Published Lesson' : 'Published Lessons'}
+          </span>
+          <span className="stat-sublabel">Available now across the curriculum</span>
         </div>
       </section>
 

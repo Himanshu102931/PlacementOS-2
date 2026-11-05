@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LessonDefinition } from '../../types/lesson'
 import { getPathForLesson } from '../../data/curriculum/learningPaths'
+import { isLessonPublished, getLessonDisplayTitle } from '../../data/lessons'
+import { resolveLessonNavigation } from '../../utils/lessonNavigation'
 import { CourseNavSidebar } from './CourseNavSidebar'
 import { IndependentPracticeCard } from './IndependentPracticeCard'
 import { LessonCheck } from './LessonCheck'
@@ -17,23 +19,10 @@ interface LessonReaderProps {
   preferredPathId?: string
 }
 
-const TOC_ITEMS = [
-  { id: 'sec-overview', label: 'Lesson Overview', num: '01' },
-  { id: 'sec-why', label: 'Why It Matters', num: '02' },
-  { id: 'sec-before', label: 'Before You Begin', num: '03' },
-  { id: 'sec-teach', label: 'Core Concepts', num: '04' },
-  { id: 'sec-diagram', label: 'Directory Diagram', num: '05' },
-  { id: 'sec-example', label: 'Worked Path Trace', num: '06' },
-  { id: 'sec-misconceptions', label: 'Common Pitfalls', num: '07' },
-  { id: 'sec-check', label: 'Knowledge Check', num: '08' },
-  { id: 'sec-practice', label: 'Assignment', num: '09' },
-  { id: 'sec-recap', label: 'Summary & Next', num: '10' },
-  { id: 'sec-resources', label: 'Additional Resources', num: '11' },
-]
-
 export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
   const {
     metadata,
+    epigraph,
     why,
     beforeYouBegin,
     sections,
@@ -46,10 +35,73 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
     recap,
   } = lesson
 
+  const displayTitle = getLessonDisplayTitle(lesson)
+
   // Determine relevant course/path syllabus context
   const coursePath = useMemo(() => {
     return getPathForLesson(metadata.id, preferredPathId)
   }, [metadata.id, preferredPathId])
+
+  // Resolve sequential previous/next lesson navigation (M4 Task 04)
+  const lessonNav = useMemo(() => {
+    return resolveLessonNavigation(metadata.id, preferredPathId)
+  }, [metadata.id, preferredPathId])
+
+  // Dynamically resolve whether the next canonical topic outcome is published
+  const nextSuggestedOutcomeId = recap?.nextSuggestedOutcome?.id
+  const isNextOutcomePublished = useMemo(() => {
+    if (!nextSuggestedOutcomeId) return false
+    return isLessonPublished(nextSuggestedOutcomeId)
+  }, [nextSuggestedOutcomeId])
+
+  // Derive dynamic table of contents based on present lesson sections
+  const tocItems = useMemo(() => {
+    const items: { id: string; label: string }[] = [
+      { id: 'sec-overview', label: 'Lesson Overview' },
+      { id: 'sec-why', label: 'Why It Matters' },
+      { id: 'sec-before', label: 'Before You Begin' },
+      { id: 'sec-teach', label: 'Core Concepts' },
+    ]
+
+    if (diagram) {
+      items.push({
+        id: 'sec-diagram',
+        label: diagram.type === 'project-structure' || metadata.id === 'CM-001-L01' ? 'Directory Diagram' : 'Diagram Schematic',
+      })
+    }
+
+    if (workedExample) {
+      items.push({
+        id: 'sec-example',
+        label: metadata.id === 'CM-001-L01' ? 'Worked Path Trace' : 'Worked Example',
+      })
+    }
+
+    if (misconceptions && misconceptions.length > 0) {
+      items.push({ id: 'sec-misconceptions', label: 'Common Pitfalls' })
+    }
+
+    if (guidedCheck) {
+      items.push({ id: 'sec-check', label: 'Knowledge Check' })
+    }
+
+    if (independentPractice) {
+      items.push({ id: 'sec-practice', label: 'Assignment' })
+    }
+
+    if (recap) {
+      items.push({ id: 'sec-recap', label: 'Summary & Next' })
+    }
+
+    if (metadata.references && metadata.references.length > 0) {
+      items.push({ id: 'sec-resources', label: 'Additional Resources' })
+    }
+
+    return items.map((item, index) => ({
+      ...item,
+      num: String(index + 1).padStart(2, '0'),
+    }))
+  }, [diagram, workedExample, misconceptions, guidedCheck, independentPractice, recap, metadata])
 
   // Active section tracking for On This Page / Table of Contents
   const [activeSection, setActiveSection] = useState<string>('sec-overview')
@@ -60,12 +112,18 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
   const courseBtnRef = useRef<HTMLButtonElement>(null)
   const tocBtnRef = useRef<HTMLButtonElement>(null)
 
-  // Local progress persistence state (M3 Task 02)
+  // Local progress persistence state (M3 Task 02 & M4 Task 02)
   const [savedAttempts, setSavedAttempts] = useState<AttemptEventRecord[]>([])
   const [lessonActivity, setLessonActivity] = useState<LessonActivityRecord | null>(null)
   const [allActivitiesMap, setAllActivitiesMap] = useState<Record<string, LessonActivityRecord>>({})
   const [isStorageDurable, setIsStorageDurable] = useState<boolean>(() => getProgressRepository().isStorageAvailable())
   const [isCompleted, setIsCompleted] = useState<boolean>(false)
+  const [isUnmarkDialogOpen, setIsUnmarkDialogOpen] = useState<boolean>(false)
+  const [isUnmarking, setIsUnmarking] = useState<boolean>(false)
+  const [unmarkError, setUnmarkError] = useState<string | null>(null)
+  const completionBtnRef = useRef<HTMLButtonElement | null>(null)
+  const cancelBtnRef = useRef<HTMLButtonElement | null>(null)
+  const confirmBtnRef = useRef<HTMLButtonElement | null>(null)
   const visitRecordedRef = useRef<string | null>(null)
 
   // Connect lesson visit and load saved attempts
@@ -133,11 +191,18 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
 
   // Handle learner-reported completion toggle
   const handleToggleCompletion = async () => {
-    const nextState = !isCompleted
-    setIsCompleted(nextState)
+    if (isCompleted) {
+      // Opening confirmation dialog before mutating completion state
+      setUnmarkError(null)
+      setIsUnmarkDialogOpen(true)
+      return
+    }
+
+    // False to true transition
+    setIsCompleted(true)
     try {
       const repo = getProgressRepository()
-      const updated = await repo.setLearnerReportedCompletion(metadata.id, nextState)
+      const updated = await repo.setLearnerReportedCompletion(metadata.id, true)
       setLessonActivity(updated)
       setAllActivitiesMap((prev) => ({
         ...prev,
@@ -146,9 +211,82 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
       }))
     } catch {
       // Revert on error
-      setIsCompleted(!nextState)
+      setIsCompleted(false)
     }
   }
+
+  const handleCancelUnmark = useCallback(() => {
+    if (isUnmarking) return
+    setIsUnmarkDialogOpen(false)
+    setUnmarkError(null)
+    completionBtnRef.current?.focus()
+  }, [isUnmarking])
+
+  const handleConfirmUnmark = async () => {
+    if (isUnmarking) return
+    setIsUnmarking(true)
+    setUnmarkError(null)
+    try {
+      const repo = getProgressRepository()
+      const updated = await repo.setLearnerReportedCompletion(metadata.id, false)
+      setLessonActivity(updated)
+      setIsCompleted(false)
+      setAllActivitiesMap((prev) => ({
+        ...prev,
+        [metadata.id]: updated,
+        [metadata.id.toUpperCase()]: updated,
+      }))
+      setIsUnmarkDialogOpen(false)
+      completionBtnRef.current?.focus()
+    } catch {
+      setUnmarkError('Failed to unmark lesson. Please try again.')
+    } finally {
+      setIsUnmarking(false)
+    }
+  }
+
+  // Keyboard navigation and focus trap for confirmation dialog
+  const handleDialogKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      handleCancelUnmark()
+      return
+    }
+    if (e.key === 'Tab') {
+      const buttons = [cancelBtnRef.current, confirmBtnRef.current].filter(Boolean) as HTMLElement[]
+      if (buttons.length === 0) return
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (isUnmarkDialogOpen) {
+      // Initial focus on safe action (Cancel)
+      cancelBtnRef.current?.focus()
+      const handleGlobalKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          handleCancelUnmark()
+        }
+      }
+      window.addEventListener('keydown', handleGlobalKeyDown)
+      return () => {
+        window.removeEventListener('keydown', handleGlobalKeyDown)
+      }
+    }
+  }, [isUnmarkDialogOpen, handleCancelUnmark])
 
   // Track active section as learner scrolls
   useEffect(() => {
@@ -156,7 +294,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
       return
     }
 
-    const sectionIds = TOC_ITEMS.map(item => item.id)
+    const sectionIds = tocItems.map(item => item.id)
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter(e => e.isIntersecting)
@@ -178,7 +316,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
     })
 
     return () => observer.disconnect()
-  }, [])
+  }, [tocItems])
 
   // Dismiss open mobile drawer panels with Escape key and restore focus
   useEffect(() => {
@@ -200,6 +338,81 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [mobileCourseNavOpen, mobileTocOpen])
+
+  const [showJumpToTop, setShowJumpToTop] = useState(false)
+  const [showJumpToBottom, setShowJumpToBottom] = useState(true)
+
+  // Track viewport scroll to reveal the floating Jump controls (Task 11.2 UI Tweak)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY || document.documentElement?.scrollTop || 0
+      const scrollHeight = document.documentElement?.scrollHeight || 0
+      const clientHeight = window.innerHeight || document.documentElement?.clientHeight || 0
+
+      setShowJumpToTop(scrollY > 400)
+
+      // Hide jump to bottom if learner is already at or near the bottom (within 250px)
+      if (scrollHeight > clientHeight + 400) {
+        const atBottom = scrollY + clientHeight >= scrollHeight - 250
+        setShowJumpToBottom(!atBottom)
+      } else {
+        setShowJumpToBottom(true)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const handleJumpToBottom = () => {
+    const bottomNav = document.getElementById('lesson-bottom-nav')
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth'
+
+    if (bottomNav) {
+      if (typeof bottomNav.scrollIntoView === 'function') {
+        bottomNav.scrollIntoView({ behavior, block: 'end' })
+      }
+      const firstFocusable = bottomNav.querySelector('a, button') as HTMLElement | null
+      firstFocusable?.focus({ preventScroll: true })
+    } else if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior })
+    }
+  }
+
+  const handleJumpToTop = () => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth'
+
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, left: 0, behavior })
+    }
+    if (typeof document.documentElement?.scrollTo === 'function') {
+      document.documentElement.scrollTo({ top: 0, left: 0, behavior })
+    }
+    if (typeof document.body?.scrollTo === 'function') {
+      document.body.scrollTo({ top: 0, left: 0, behavior })
+    }
+    const mainEl = document.getElementById('main-content')
+    if (mainEl && typeof mainEl.scrollTo === 'function') {
+      mainEl.scrollTo({ top: 0, left: 0, behavior })
+    }
+
+    const heading = document.querySelector('h1.lesson-title') as HTMLElement | null
+    if (heading) {
+      heading.setAttribute('tabindex', '-1')
+      heading.focus({ preventScroll: true })
+    }
+  }
 
   const handleSectionJump = (sectionId: string, e: React.MouseEvent) => {
     e.preventDefault()
@@ -243,9 +456,8 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           <button
             ref={courseBtnRef}
             type="button"
-            className={`button button-secondary button-sm btn-course-only ${
-              mobileCourseNavOpen ? 'button-active' : ''
-            }`}
+            className={`button button-secondary button-sm btn-course-only ${mobileCourseNavOpen ? 'button-active' : ''
+              }`}
             aria-expanded={mobileCourseNavOpen}
             aria-controls="mobile-course-nav-panel"
             onClick={() => {
@@ -258,9 +470,8 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           <button
             ref={tocBtnRef}
             type="button"
-            className={`button button-secondary button-sm btn-toc-only ${
-              mobileTocOpen ? 'button-active' : ''
-            }`}
+            className={`button button-secondary button-sm btn-toc-only ${mobileTocOpen ? 'button-active' : ''
+              }`}
             aria-expanded={mobileTocOpen}
             aria-controls="mobile-toc-panel"
             onClick={() => {
@@ -325,13 +536,12 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
               </button>
             </div>
             <ul className="lesson-tree">
-              {TOC_ITEMS.map(item => (
+              {tocItems.map(item => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`lesson-step-link ${
-                      activeSection === item.id ? 'target-current active' : ''
-                    }`}
+                    className={`lesson-step-link ${activeSection === item.id ? 'target-current active' : ''
+                      }`}
                     aria-current={activeSection === item.id ? 'true' : undefined}
                     onClick={(e) => handleSectionJump(item.id, e)}
                   >
@@ -354,7 +564,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             <span aria-hidden="true">&rsaquo;</span>
             <span>{metadata.moduleTitle}</span>
             <span aria-hidden="true">&rsaquo;</span>
-            <span aria-current="page">Files, Folders, and Project Organization</span>
+            <span aria-current="page">{displayTitle}</span>
           </nav>
 
           <div className="lesson-category-tag">
@@ -365,12 +575,14 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             <span>⏱ {metadata.estimatedMinutesLabel}</span>
           </div>
 
-          <h1 className="lesson-title">Files, Folders, and Project Organization</h1>
+          <h1 className="lesson-title">{displayTitle}</h1>
 
-          <blockquote className="lesson-epigraph">
-            &ldquo;A place for everything, and everything in its place.&rdquo;
-            <cite className="epigraph-citation">&mdash; Traditional Engineering Maxim</cite>
-          </blockquote>
+          {epigraph && (
+            <blockquote className="lesson-epigraph">
+              &ldquo;{epigraph.quote}&rdquo;
+              <cite className="epigraph-citation">&mdash; {epigraph.citation}</cite>
+            </blockquote>
+          )}
 
           <p className="lesson-lead">{why.context}</p>
         </header>
@@ -410,10 +622,9 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             This section provides a summary of the core concepts you will learn in this lesson:
           </p>
           <ul className="overview-list">
-            <li>Explain why software projects require a dedicated, isolated root folder.</li>
-            <li>Differentiate between absolute operating system paths and portable relative paths.</li>
-            <li>Use <code>.</code> (current directory) and <code>..</code> (parent directory) to navigate folder hierarchies.</li>
-            <li>Structure multi-file projects so stylesheets, scripts, and assets reference each other reliably.</li>
+            {metadata.learningObjectives.map((obj, idx) => (
+              <li key={idx}>{obj}</li>
+            ))}
           </ul>
         </section>
 
@@ -453,11 +664,26 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
 
           <div className="prereq-chain-box">
             <div className="sidebar-title">PREREQUISITE CHAIN</div>
-            <div className="prereq-status-box">
-              <span className="status-indicator">●</span>
-              <span className="prereq-text">Entry Point: 0 Prerequisites</span>
-            </div>
-            <p className="prereq-subtext">Zero prior computing knowledge required</p>
+            {metadata.prerequisites.length === 0 || metadata.prerequisites[0].id === 'NONE' ? (
+              <>
+                <div className="prereq-status-box">
+                  <span className="status-indicator">●</span>
+                  <span className="prereq-text">Entry Point: 0 Prerequisites</span>
+                </div>
+                <p className="prereq-subtext">
+                  {metadata.prerequisites[0]?.title || 'Zero prior computing knowledge required'}
+                </p>
+              </>
+            ) : (
+              <div className="prereq-list">
+                {metadata.prerequisites.map((p) => (
+                  <div key={p.id} className="prereq-status-box">
+                    <span className="status-indicator">●</span>
+                    <span className="prereq-text">{p.title}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -506,60 +732,232 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
                   )}
                 </aside>
               )}
+
+              {/* Code Examples & Trace Tables */}
+              {section.codeBlocks?.map((cb, cIdx) => (
+                <div key={cIdx} className="lesson-code-block" aria-label={cb.caption || `${cb.language} code example`}>
+                  <div className="code-block-header">
+                    <span className="code-lang-tag">{cb.language.toUpperCase()}</span>
+                    {cb.caption && <span className="code-caption">{cb.caption}</span>}
+                  </div>
+                  <pre className="code-snippet-box">
+                    <code>{cb.code}</code>
+                  </pre>
+                  {cb.expectedOutput && (
+                    <div className="code-output-box">
+                      <span className="output-label">Expected Output:</span>
+                      <pre className="output-content">
+                        <code>{cb.expectedOutput}</code>
+                      </pre>
+                    </div>
+                  )}
+                  {cb.traceTable && cb.traceTable.length > 0 && (
+                    <div className="code-trace-container" role="region" aria-label="Execution variable trace table">
+                      <table className="lesson-trace-table">
+                        <caption className="trace-caption">Execution Trace &amp; Variable States</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Step</th>
+                            <th scope="col">Line</th>
+                            <th scope="col">Variables</th>
+                            <th scope="col">State Explanation</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {cb.traceTable.map((row) => (
+                            <tr key={row.step}>
+                              <td>{row.step}</td>
+                              <td>{row.line ?? '-'}</td>
+                              <td>
+                                <code>{Object.entries(row.variables).map(([k, v]) => `${k} = ${v}`).join(', ')}</code>
+                              </td>
+                              <td>{row.explanation}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {/* Accessible Data Tables */}
+              {section.tables?.map((table) => (
+                <div key={table.id} className="lesson-table-container" role="region" aria-label={table.caption}>
+                  <table className="lesson-data-table">
+                    <caption className="table-caption">{table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {table.headers.map((h, hIdx) => (
+                          <th key={hIdx} scope="col" style={{ textAlign: table.alignment?.[hIdx] || 'left' }}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {table.rows.map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} style={{ textAlign: table.alignment?.[cIdx] || 'left' }}>
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+
+              {/* SQL Result Tables & Fixtures */}
+              {section.sqlExamples?.map((sql) => (
+                <div key={sql.id} className="sql-example-box" aria-label={sql.title}>
+                  <div className="sql-header">
+                    <span className="sql-badge">SQL QUERY &amp; RESULT</span>
+                    <strong className="sql-title">{sql.title}</strong>
+                  </div>
+                  {sql.seedTable && (
+                    <div className="sql-seed-container">
+                      <span className="table-sub-label">Seed Table: <code>{sql.seedTable.tableName}</code></span>
+                      <table className="lesson-data-table table-sm">
+                        <thead>
+                          <tr>
+                            {sql.seedTable.columns.map((col, idx) => (
+                              <th key={idx} scope="col">{col}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sql.seedTable.rows.map((r, rIdx) => (
+                            <tr key={rIdx}>
+                              {r.map((c, cIdx) => (
+                                <td key={cIdx}>{c}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  <div className="sql-query-wrapper">
+                    <span className="query-label">Executed Query:</span>
+                    <pre className="sql-query-code">
+                      <code>{sql.query}</code>
+                    </pre>
+                  </div>
+                  {sql.expectedResult && (
+                    <div className="sql-result-container">
+                      <span className="table-sub-label">Result Set ({sql.expectedResult.rows.length} rows):</span>
+                      <table className="lesson-data-table table-sm">
+                        <thead>
+                          <tr>
+                            {sql.expectedResult.columns.map((col, idx) => (
+                              <th key={idx} scope="col">{col}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sql.expectedResult.rows.map((r, rIdx) => (
+                            <tr key={rIdx}>
+                              {r.map((c, cIdx) => (
+                                <td key={cIdx}>{c}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  <p className="sql-explanation">{sql.explanation}</p>
+                </div>
+              ))}
+
+              {/* Mathematical Notations */}
+              {section.mathExpressions?.map((math) => (
+                <div key={math.id} className="lesson-math-block" aria-label={math.ariaLabel}>
+                  {math.title && <div className="math-title">{math.title}</div>}
+                  <div className="math-expression" role="math" aria-label={math.ariaLabel}>
+                    <code>{math.expression}</code>
+                  </div>
+                  {math.explanation && <p className="math-explanation">{math.explanation}</p>}
+                </div>
+              ))}
             </section>
           ))}
         </div>
 
-        {/* Section 4: Structural Directory Diagram */}
-        <section
-          id="sec-diagram"
-          className="lesson-section diagram-wrapper-section"
-          aria-labelledby="diagram-heading"
-          tabIndex={-1}
-        >
-          <h2 id="diagram-heading" className="section-title">Project Structure Schematic</h2>
-          <ProjectStructureDiagram diagram={diagram} />
-        </section>
+        {/* Section 4: Structural Diagram (Conditional) */}
+        {diagram && (
+          <section
+            id="sec-diagram"
+            className="lesson-section diagram-wrapper-section"
+            aria-labelledby="diagram-heading"
+            tabIndex={-1}
+          >
+            <h2 id="diagram-heading" className="section-title">
+              {metadata.id === 'CM-001-L01' ? 'Project Structure Schematic' : (diagram.title || 'Structural Diagram')}
+            </h2>
+            {(!diagram.type || diagram.type === 'project-structure') ? (
+              <ProjectStructureDiagram diagram={diagram} />
+            ) : (diagram.asciiArt || diagram.content) ? (
+              <figure className="ascii-diagram-card" aria-label={diagram.ariaLabel || diagram.title}>
+                <pre className="ascii-diagram-content" role="img" aria-label={diagram.ariaLabel || diagram.title}>
+                  <code>{diagram.content || diagram.asciiArt}</code>
+                </pre>
+                <figcaption className="ascii-diagram-caption">{diagram.caption}</figcaption>
+              </figure>
+            ) : (
+              <figure className="generic-diagram-card" aria-label={diagram.ariaLabel}>
+                <p className="diagram-text-alt">{diagram.caption}</p>
+              </figure>
+            )}
+          </section>
+        )}
 
-        {/* Section 5: Worked Example */}
-        <section
-          id="sec-example"
-          className="lesson-section worked-example-section"
-          aria-labelledby="example-heading"
-          tabIndex={-1}
-        >
-          <h2 id="example-heading" className="section-title">{workedExample.title}</h2>
-          <p className="example-context">{workedExample.context}</p>
-          <pre className="example-tree-box" aria-label="Worked directory structure">
-            <code>{workedExample.scenario}</code>
-          </pre>
+        {/* Section 5: Worked Example (Conditional) */}
+        {workedExample && (
+          <section
+            id="sec-example"
+            className="lesson-section worked-example-section"
+            aria-labelledby="example-heading"
+            tabIndex={-1}
+          >
+            <h2 id="example-heading" className="section-title">{workedExample.title}</h2>
+            <p className="example-context">{workedExample.context}</p>
+            {workedExample.scenario && (
+              <pre className="example-tree-box" aria-label="Worked directory structure">
+                <code>{workedExample.scenario}</code>
+              </pre>
+            )}
 
-          <div className="worked-steps-list">
-            {workedExample.steps.map((step) => (
-              <div key={step.stepNumber} className="worked-step-card">
-                <div className="step-badge">Step {step.stepNumber}</div>
-                <div className="step-body">
-                  <h3 className="step-title">{step.title}</h3>
-                  <p className="step-action"><strong>Goal:</strong> {step.action}</p>
-                  <p className="step-explanation">{step.explanation}</p>
-                  {step.codeOrStructure && (
-                    <pre className="step-code">
-                      <code>{step.codeOrStructure}</code>
-                    </pre>
-                  )}
-                  <div className="step-outcome">
-                    <span className="outcome-icon" aria-hidden="true">✔</span>
-                    <span>{step.expectedOutcome}</span>
+            <div className="worked-steps-list">
+              {workedExample.steps.map((step) => (
+                <div key={step.stepNumber} className="worked-step-card">
+                  <div className="step-badge">Step {step.stepNumber}</div>
+                  <div className="step-body">
+                    <h3 className="step-title">{step.title}</h3>
+                    <p className="step-action"><strong>Goal:</strong> {step.action}</p>
+                    <p className="step-explanation">{step.explanation}</p>
+                    {step.codeOrStructure && (
+                      <pre className="step-code">
+                        <code>{step.codeOrStructure}</code>
+                      </pre>
+                    )}
+                    <div className="step-outcome">
+                      <span className="outcome-icon" aria-hidden="true">✔</span>
+                      <span>{step.expectedOutcome}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          <div className="takeaway-banner">
-            <strong>Key Engineering Principle:</strong> {workedExample.takeaway}
-          </div>
-        </section>
+            <div className="takeaway-banner">
+              <strong>Key Engineering Principle:</strong> {workedExample.takeaway}
+            </div>
+          </section>
+        )}
 
         {/* Section 6: Common Misconceptions / Pitfalls */}
         <section
@@ -604,6 +1002,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             check={guidedCheck}
             lessonId={metadata.id}
             moduleId={metadata.moduleId}
+            contentVersion={metadata.version || metadata.contentRevision}
             savedAttempts={savedAttempts}
             onAttemptSaved={handleAttemptSaved}
           />
@@ -626,6 +1025,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             practice={independentPractice}
             lessonId={metadata.id}
             moduleId={metadata.moduleId}
+            contentVersion={metadata.version || metadata.contentRevision}
             savedAttempts={savedAttempts}
             onAttemptSaved={handleAttemptSaved}
           />
@@ -653,37 +1053,30 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             <p className="deliberate-text">{recap.deliberatePracticePrompt}</p>
           </div>
 
-          {/* Explicit Learner-Reported Completion Control (M3 Task 02) */}
-          <div className="learner-completion-box" data-testid="learner-completion-box">
-            <div className="completion-toggle-row">
-              <button
-                type="button"
-                className={`button ${isCompleted ? 'button-completed' : 'button-secondary'} completion-toggle-btn`}
-                onClick={handleToggleCompletion}
-                aria-pressed={isCompleted}
-                data-testid="completion-toggle-btn"
-              >
-                <span className="completion-btn-icon" aria-hidden="true">{isCompleted ? '✓' : '○'}</span>
-                <span>{isCompleted ? 'Completed (Self-Reported)' : 'Mark Lesson Completed'}</span>
-              </button>
-              {lessonActivity && lessonActivity.visitCount > 0 && (
-                <span className="lesson-visit-meta" data-testid="lesson-visit-count">
-                  Study visits: {lessonActivity.visitCount}
-                </span>
-              )}
-            </div>
-            <p className="completion-disclaimer">
-              Self-reported study record. Check off lessons to track your personal reading journey. This does not award verified competency or placement certification.
-            </p>
-          </div>
-
           <div className="next-lesson-preview">
             <span className="next-label">Next Canonical Curriculum Topic:</span>
-            <div className="next-card">
-              <span className="next-id">{recap.nextSuggestedOutcome.id}</span>
-              <span className="next-title">{recap.nextSuggestedOutcome.title}</span>
-              <span className="status-tag">Upcoming in Authoring</span>
-            </div>
+            {isNextOutcomePublished && recap?.nextSuggestedOutcome ? (
+              <a
+                href={`#/lesson/${recap.nextSuggestedOutcome.id}`}
+                className="next-card next-card-published"
+                aria-label={`Next topic: ${recap.nextSuggestedOutcome.title} (Published Lesson)`}
+              >
+                <span className="next-id">{recap.nextSuggestedOutcome.id}</span>
+                <span className="next-title">{recap.nextSuggestedOutcome.title} &rarr;</span>
+                <span className="status-tag status-tag-published">Published Lesson</span>
+              </a>
+            ) : recap?.nextSuggestedOutcome ? (
+              <div className="next-card next-card-planned">
+                <span className="next-id">{recap.nextSuggestedOutcome.id}</span>
+                <span className="next-title">{recap.nextSuggestedOutcome.title}</span>
+                <span className="status-tag status-tag-planned">Planned Curriculum Outline</span>
+              </div>
+            ) : null}
+            {!isNextOutcomePublished && recap?.nextSuggestedOutcome && (
+              <p className="next-planned-note">
+                This topic outline is planned in the canonical curriculum catalog and has not been published yet.
+              </p>
+            )}
           </div>
         </section>
 
@@ -696,7 +1089,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
         >
           <h2 id="resources-heading" className="section-title">Additional Resources</h2>
           <p className="resources-intro">
-            These authoritative references provide further documentation and standards for file systems and path resolution:
+            These authoritative references provide further documentation and standards for {metadata.moduleTitle.toLowerCase()}:
           </p>
           <ul className="resources-list">
             {metadata.references.map((ref, idx) => (
@@ -771,18 +1164,122 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           </div>
         </details>
 
-        {/* View Exit & Navigation Actions */}
-        <div className="view-actions lesson-view-actions">
-          <a href={`#/paths/${coursePath.id}`} className="button button-secondary">
-            &larr; Back to Course Syllabus
-          </a>
-          <a href="#/foundations" className="button button-secondary">
-            &larr; Return to Foundations
-          </a>
-          <a href="#/subjects" className="button button-primary">
-            Browse All Curriculum Outlines &rarr;
-          </a>
-        </div>
+        {/* ===================================================================
+            BOTTOM LESSON NAVIGATION & COMPLETION CTA (M4 Task 04)
+            =================================================================== */}
+        <nav
+          id="lesson-bottom-nav"
+          className="lesson-bottom-nav"
+          aria-label="Lesson completion and navigation"
+          data-testid="lesson-bottom-nav"
+        >
+          <div className="lesson-bottom-nav-grid">
+            {/* LEFT: Previous Lesson button */}
+            <div className="lesson-nav-col lesson-nav-col-prev">
+              {lessonNav.previousLesson ? (
+                <a
+                  href={lessonNav.previousLesson.route}
+                  className="button button-secondary lesson-nav-btn lesson-nav-prev"
+                  data-testid="bottom-prev-btn"
+                  aria-label={`Previous lesson: ${lessonNav.previousLesson.title}`}
+                  title={`Previous: ${lessonNav.previousLesson.title}`}
+                >
+                  <span aria-hidden="true" className="nav-arrow">&larr;</span>
+                  <span className="nav-btn-text">Previous Lesson</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="button button-secondary lesson-nav-btn lesson-nav-disabled"
+                  data-testid="bottom-prev-btn"
+                  aria-label="No previous lesson"
+                >
+                  <span aria-hidden="true" className="nav-arrow">&larr;</span>
+                  <span className="nav-btn-text">Previous</span>
+                </button>
+              )}
+            </div>
+
+            {/* CENTER: Prominent Completion CTA */}
+            <div className="lesson-nav-col lesson-nav-col-center">
+              <div className="learner-completion-box lesson-bottom-completion-box" data-testid="learner-completion-box">
+                <button
+                  type="button"
+                  ref={completionBtnRef}
+                  className={`button ${isCompleted ? 'button-completed' : 'button-primary'} completion-toggle-btn completion-cta-prominent`}
+                  onClick={handleToggleCompletion}
+                  aria-pressed={isCompleted}
+                  data-testid="completion-toggle-btn"
+                >
+                  <span className="completion-btn-icon" aria-hidden="true">{isCompleted ? '✓' : '○'}</span>
+                  <span className="completion-btn-label">
+                    {isCompleted ? 'Completed ✓ (Self-Reported)' : 'Mark Lesson Complete'}
+                  </span>
+                </button>
+
+                {lessonActivity && (
+                  <div className="lesson-activity-counts">
+                    {lessonActivity.visitCount > 0 && (
+                      <span className="lesson-visit-meta" data-testid="lesson-visit-count">
+                        Study visits: {lessonActivity.visitCount}
+                      </span>
+                    )}
+                    <span className="lesson-study-meta" data-testid="lesson-study-mark-count">
+                      Studied: {lessonActivity.studyMarkCount ?? (lessonActivity.learnerReportedCompleted ? 1 : 0)}{' '}
+                      {(lessonActivity.studyMarkCount ?? (lessonActivity.learnerReportedCompleted ? 1 : 0)) === 1 ? 'time' : 'times'} (self-reported)
+                    </span>
+                  </div>
+                )}
+                <p className="completion-disclaimer">
+                  Self-reported study record. Track your reading progress without false certification.
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT: Next Lesson button */}
+            <div className="lesson-nav-col lesson-nav-col-next">
+              {lessonNav.nextLesson ? (
+                <a
+                  href={lessonNav.nextLesson.route}
+                  className="button button-secondary lesson-nav-btn lesson-nav-next"
+                  data-testid="bottom-next-btn"
+                  aria-label={`Next lesson: ${lessonNav.nextLesson.title}`}
+                  title={`Next: ${lessonNav.nextLesson.title}`}
+                >
+                  <span className="nav-btn-text">Next Lesson</span>
+                  <span aria-hidden="true" className="nav-arrow">&rarr;</span>
+                </a>
+              ) : (
+                <a
+                  href={`#/paths/${coursePath.id}`}
+                  className="button button-secondary lesson-nav-btn lesson-nav-end"
+                  data-testid="bottom-next-btn"
+                  aria-label="Back to Course Syllabus"
+                  title="Course section completed: Back to Course Syllabus"
+                >
+                  <span className="nav-btn-text">Back to Course</span>
+                  <span aria-hidden="true" className="nav-arrow">&rarr;</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Secondary Exit Navigation: Clean, un-crowded subtle links */}
+          <div className="lesson-bottom-secondary-links">
+            <a href={`#/paths/${coursePath.id}`} className="lesson-footer-link">
+              &larr; {coursePath.shortTitle || coursePath.title} Syllabus
+            </a>
+            <span className="footer-link-divider" aria-hidden="true">&bull;</span>
+            <a href="#/foundations" className="lesson-footer-link">
+              Return to Foundations
+            </a>
+            <span className="footer-link-divider" aria-hidden="true">&bull;</span>
+            <a href="#/subjects" className="lesson-footer-link">
+              All Curriculum Topics &rarr;
+            </a>
+          </div>
+        </nav>
       </article>
 
       {/* ===================================================================
@@ -793,7 +1290,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           <div className="sidebar-title">IN THIS LESSON</div>
           <div className="course-nav-meta">LESSON OUTLINE</div>
           <ul className="lesson-tree" style={{ scrollTargetGroup: 'auto' } as React.CSSProperties}>
-            {TOC_ITEMS.map(item => (
+            {tocItems.map(item => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -808,6 +1305,94 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           </ul>
         </div>
       </aside>
+
+      {/* Accessible Unmark Confirmation Dialog (M4 Task 02) */}
+      {isUnmarkDialogOpen && (
+        <div
+          className="unmark-dialog-backdrop"
+          onClick={handleCancelUnmark}
+          data-testid="unmark-dialog-backdrop"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="unmark-dialog-title"
+            aria-describedby="unmark-dialog-desc"
+            className="unmark-confirm-dialog"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={handleDialogKeyDown}
+            data-testid="unmark-dialog"
+          >
+            <h3 id="unmark-dialog-title" className="unmark-dialog-title">
+              Unmark this lesson as studied?
+            </h3>
+            <p id="unmark-dialog-desc" className="unmark-dialog-message">
+              This will remove the current completion checkmark. Your previous study count, visits, and practice attempts will be preserved.
+            </p>
+            {unmarkError && (
+              <p className="unmark-dialog-error" role="alert">
+                {unmarkError}
+              </p>
+            )}
+            <div className="unmark-dialog-actions">
+              <button
+                type="button"
+                ref={cancelBtnRef}
+                className="button button-secondary unmark-cancel-btn"
+                onClick={handleCancelUnmark}
+                disabled={isUnmarking}
+                data-testid="cancel-unmark-btn"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                ref={confirmBtnRef}
+                className="button button-primary unmark-confirm-btn"
+                onClick={handleConfirmUnmark}
+                disabled={isUnmarking}
+                data-testid="confirm-unmark-btn"
+              >
+                {isUnmarking ? 'Unmarking...' : 'Confirm Unmark'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Floating Jump Controls Cluster (Task 11.2 UI Tweak) */}
+      {(showJumpToBottom || showJumpToTop) && (
+        <aside
+          className="lesson-floating-actions"
+          role="toolbar"
+          aria-label="Quick scroll navigation"
+          data-testid="lesson-floating-actions"
+        >
+          {showJumpToBottom && (
+            <button
+              type="button"
+              className="btn-floating-jump btn-jump-bottom"
+              onClick={handleJumpToBottom}
+              aria-label="Jump to end of lesson"
+              title="Jump to end of lesson"
+              data-testid="jump-to-bottom-btn"
+            >
+              <span aria-hidden="true" className="btn-jump-icon">&darr;</span>
+            </button>
+          )}
+          {showJumpToTop && (
+            <button
+              type="button"
+              className="btn-floating-jump btn-jump-top"
+              onClick={handleJumpToTop}
+              aria-label="Back to start of lesson"
+              title="Back to start of lesson"
+              data-testid="jump-to-top-btn"
+            >
+              <span aria-hidden="true" className="btn-jump-icon">&uarr;</span>
+            </button>
+          )}
+        </aside>
+      )}
     </div>
   )
 }

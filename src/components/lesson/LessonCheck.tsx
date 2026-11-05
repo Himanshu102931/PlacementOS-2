@@ -7,6 +7,7 @@ interface LessonCheckProps {
   check: InteractiveCheck
   lessonId?: string
   moduleId?: string
+  contentVersion?: string
   savedAttempts?: AttemptEventRecord[]
   onAttemptSaved?: (attempt: AttemptEventRecord) => void
 }
@@ -15,6 +16,7 @@ export function LessonCheck({
   check,
   lessonId,
   moduleId,
+  contentVersion,
   savedAttempts,
   onAttemptSaved,
 }: LessonCheckProps) {
@@ -80,6 +82,9 @@ export function LessonCheck({
           hintsUsed: hintsCount,
           assistanceLevel: hintsCount > 0 ? 'hints_viewed' : 'none',
           verifier: 'client_deterministic_rule',
+          contentVersion,
+          exerciseVersion: check.version,
+          answerKeyRevision: check.answerKeyRevision,
         })
         .then((attempt) => {
           onAttemptSaved?.(attempt)

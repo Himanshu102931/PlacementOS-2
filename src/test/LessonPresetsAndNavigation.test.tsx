@@ -1,9 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, beforeEach } from 'vitest'
 import { render, screen, act, fireEvent } from '@testing-library/react'
 import { AppShell } from '../components/layout/AppShell'
 import { THEME_PRESETS, type ThemePresetId } from '../types/theme'
+import { seedLessonCache } from '../data/lessons'
+import { LESSON_CM001_L01 } from '../data/lessons/cm001L01'
 
 describe('Lesson Reader Presets, Navigation & Unified Layout Parity', () => {
+  beforeEach(() => {
+    seedLessonCache(LESSON_CM001_L01)
+  })
   it('discovers and navigates to the first lesson from the Foundations view', () => {
     render(<AppShell />)
 

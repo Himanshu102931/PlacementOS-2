@@ -48,9 +48,13 @@ export function PathCard({ path, isActivePath = false }: PathCardProps) {
           <span className="path-meta-divider" aria-hidden="true">&bull;</span>
           <span className={`path-meta-item ${path.publishedLeavesCount > 0 ? 'path-meta-published' : ''}`}>
             {path.publishedLeavesCount > 0 ? (
-              <span>● {path.publishedLeavesCount} lesson available</span>
+              path.id === 'cs-foundations' ? (
+                <span>● {path.publishedLeavesCount} lessons available</span>
+              ) : (
+                <span>● {path.publishedLeavesCount} core foundations available (Specialization planned for M5)</span>
+              )
             ) : (
-              <span>Syllabus in review</span>
+              <span>Syllabus in review (Planned for M5)</span>
             )}
           </span>
         </div>

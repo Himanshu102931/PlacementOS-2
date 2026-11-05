@@ -14,7 +14,7 @@
  */
 
 import type { AttemptEventRecord } from '../../storage/types'
-import { getLessonById, getLessonDisplayTitle } from '../../data/lessons'
+import { isLessonPublished, getLessonDisplayTitle } from '../../data/lessons'
 import { CANONICAL_MODULES } from '../../data/curriculum/canonicalCatalog'
 
 export type CheckpointTier =
@@ -50,8 +50,7 @@ export function evaluateTopicCheck(
   lessonId: string,
   attempts: AttemptEventRecord[],
 ): CheckpointGateResult {
-  const lesson = getLessonById(lessonId)
-  if (!lesson) {
+  if (!isLessonPublished(lessonId)) {
     return {
       id: `chk_topic_${lessonId}`,
       tier: 'topic_check',
@@ -67,7 +66,7 @@ export function evaluateTopicCheck(
   )
 
   const hasCorrect = lessonAttempts.some((a) => a.isCorrect)
-  const displayTitle = getLessonDisplayTitle(lesson)
+  const displayTitle = getLessonDisplayTitle(lessonId)
 
   if (hasCorrect) {
     return {
@@ -117,9 +116,8 @@ export function evaluateModuleCheckpoint(
   )
   const moduleTitle = canonicalModule?.title ?? moduleId
 
-  // Check how many leaves are in this module
-  const totalLeafCount = canonicalModule?.leaves.length ?? 4
-  const publishedLeafCount = moduleId.toUpperCase() === 'CM-001' ? 1 : 0
+  const totalLeafCount = canonicalModule?.leaves.length ?? 3
+  const publishedLeafCount = canonicalModule?.leaves.filter((l) => l.isPublished).length ?? 0
 
   // If the module has unpublished topics, the checkpoint cannot be taken
   if (publishedLeafCount < totalLeafCount) {
@@ -135,30 +133,38 @@ export function evaluateModuleCheckpoint(
     }
   }
 
-  // If all leaves are published, verify all topic checks are passed
-  const leavesPassed = attempts.filter((a) => a.moduleId === moduleId && a.isCorrect).length
-  if (leavesPassed >= totalLeafCount) {
+  // If all leaves are published, verify that all formative topic checks are completed
+  const passedLeafIds = new Set(
+    attempts
+      .filter((a) => a.moduleId.toUpperCase() === moduleId.toUpperCase() && a.isCorrect)
+      .map((a) => a.lessonId.toUpperCase()),
+  )
+  const uniqueLeavesPassed = passedLeafIds.size
+
+  if (uniqueLeavesPassed < totalLeafCount) {
     return {
       id: `chk_mod_${moduleId}`,
       tier: 'module_checkpoint',
       title: `Module Checkpoint: ${moduleTitle}`,
       targetEntityId: moduleId,
-      status: 'available',
+      status: 'blocked_prerequisites',
       requiredCount: totalLeafCount,
-      satisfiedCount: leavesPassed,
-      summary: `All ${totalLeafCount} topic checks completed. Module synthesis assessment ready.`,
+      satisfiedCount: uniqueLeavesPassed,
+      summary: `Complete all ${totalLeafCount} formative topic checks before attempting the module synthesis assessment (currently ${uniqueLeavesPassed} of ${totalLeafCount} completed).`,
     }
   }
 
+  // Invariant: publishing lessons or passing formative self-checks NEVER automatically passes module synthesis.
+  // Module synthesis requires a dedicated authored evaluation.
   return {
     id: `chk_mod_${moduleId}`,
     tier: 'module_checkpoint',
     title: `Module Checkpoint: ${moduleTitle}`,
     targetEntityId: moduleId,
-    status: 'blocked_prerequisites',
+    status: 'unavailable_pending_content',
     requiredCount: totalLeafCount,
-    satisfiedCount: leavesPassed,
-    summary: `Complete all ${totalLeafCount} topic checks before unlocking the module checkpoint.`,
+    satisfiedCount: uniqueLeavesPassed,
+    summary: `All ${totalLeafCount} formative topic checks completed. Comprehensive module synthesis examination requires a dedicated authored assessment; completing formative checks does not automatically award module mastery.`,
   }
 }
 
@@ -187,8 +193,10 @@ export function getActiveCurriculumCheckpoints(
 ): CheckpointGateResult[] {
   const gates: CheckpointGateResult[] = []
 
-  // 1. Topic check for canonical published first lesson
+  // 1. Topic checks for canonical published lessons in CM-001
   gates.push(evaluateTopicCheck('CM-001-L01', attempts))
+  gates.push(evaluateTopicCheck('CM-001-L02', attempts))
+  gates.push(evaluateTopicCheck('CM-001-L03', attempts))
 
   // 2. Module checkpoint for first module CM-001
   gates.push(evaluateModuleCheckpoint('CM-001', attempts))

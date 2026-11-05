@@ -192,6 +192,11 @@ describe('SubjectsView & Browse Topics Catalog (M2 Task 04B: Unified Module Acco
     expect(screen.getAllByText('427').length).toBeGreaterThan(0)
     expect(screen.getByText('Learning Outcomes')).toBeInTheDocument()
 
+    // 80 Published Lessons live counter with dynamic grammar and neutral subtitle
+    expect(screen.getAllByText('80').length).toBeGreaterThan(0)
+    expect(screen.getByText('Published Lessons')).toBeInTheDocument()
+    expect(screen.getByText('Available now across the curriculum')).toBeInTheDocument()
+
     // Free & Open Access policy banner
     expect(screen.getByText(/Free & Open Access Policy/i)).toBeInTheDocument()
     expect(screen.getByText(/Any published lesson in PlacementOS 2.0 can be opened at any time/i)).toBeInTheDocument()

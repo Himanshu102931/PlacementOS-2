@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { LessonView } from '../views/LessonView'
 import { ThemeProvider } from '../context/ThemeContext'
-import { CANONICAL_FIRST_LESSON_ID } from '../data/lessons'
+import { CANONICAL_FIRST_LESSON_ID, seedLessonCache } from '../data/lessons'
+import { LESSON_CM001_L01 } from '../data/lessons/cm001L01'
 
 function renderLessonView(lessonId: string = CANONICAL_FIRST_LESSON_ID) {
+  seedLessonCache(LESSON_CM001_L01)
   return render(
     <ThemeProvider>
       <LessonView lessonId={lessonId} />
