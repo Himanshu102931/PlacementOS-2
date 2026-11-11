@@ -235,6 +235,9 @@ export function validateAndSanitizeBackupEnvelope(data: unknown): BackupValidati
     if (act.studyMarkCount !== undefined && (typeof act.studyMarkCount !== 'number' || act.studyMarkCount < 0)) {
       return { valid: false, error: `Invalid studyMarkCount for lesson ${act.lessonId}` }
     }
+    if (act.resetCount !== undefined && (typeof act.resetCount !== 'number' || act.resetCount < 0)) {
+      return { valid: false, error: `Invalid resetCount for lesson ${act.lessonId}` }
+    }
     // Backward compatibility: normalize legacy records without studyMarkCount
     if (act.studyMarkCount === undefined) {
       act.studyMarkCount = act.learnerReportedCompleted ? 1 : 0

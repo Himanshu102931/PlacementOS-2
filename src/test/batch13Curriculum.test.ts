@@ -165,11 +165,11 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
     })
   })
 
-  it('4. enforces cumulative publication invariant: exactly 80 published core primary lessons', () => {
+  it('4. enforces cumulative publication invariant: exactly 160 published core primary lessons', () => {
     const allPublished = getAllPublishedLessons()
-    expect(allPublished).toHaveLength(80)
+    expect(allPublished).toHaveLength(160)
 
-    const expected80Ids = [
+    const expected160Ids = [
       "CM-001-L01",
       "CM-001-L02",
       "CM-001-L03",
@@ -177,7 +177,15 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
       "CM-002-L02",
       "CM-002-L03",
       "CM-002-L04",
+      "CM-003-L01",
+      "CM-003-L02",
+      "CM-003-L03",
+      "CM-004-L01",
+      "CM-004-L02",
+      "CM-004-L03",
       "CM-005-L01",
+      "CM-005-L02",
+      "CM-005-L03",
       "CM-009-L01",
       "CM-009-L02",
       "CM-009-L03",
@@ -187,8 +195,18 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
       "CM-010-L03",
       "CM-010-L04",
       "CM-011-L01",
+      "CM-011-L02",
+      "CM-011-L03",
+      "CM-012-L01",
+      "CM-012-L02",
+      "CM-012-L03",
+      "CM-013-L01",
+      "CM-013-L02",
+      "CM-013-L03",
       "CM-017-L01",
       "CM-017-L02",
+      "CM-017-L03",
+      "CM-018-L01",
       "CM-019-L01",
       "CM-019-L02",
       "CM-019-L03",
@@ -200,15 +218,35 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
       "CM-021-L03",
       "CM-021-L04",
       "CM-022-L01",
+      "CM-022-L02",
+      "CM-022-L03",
+      "CM-023-L01",
+      "CM-023-L02",
+      "CM-023-L03",
+      "CM-024-L01",
+      "CM-024-L02",
+      "CM-024-L03",
+      "CM-025-L01",
+      "CM-025-L02",
+      "CM-025-L03",
       "CM-030-L01",
       "CM-030-L02",
       "CM-030-L03",
       "CM-031-L01",
+      "CM-031-L02",
+      "CM-031-L03",
+      "CM-032-L01",
+      "CM-032-L02",
       "CM-034-L01",
       "CM-034-L02",
       "CM-034-L03",
       "CM-035-L01",
       "CM-035-L02",
+      "CM-035-L03",
+      "CM-036-L01",
+      "CM-036-L02",
+      "CM-036-L03",
+      "CM-037-L01",
       "CM-039-L01",
       "CM-039-L02",
       "CM-039-L03",
@@ -225,6 +263,8 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
       "CM-043-L02",
       "CM-043-L03",
       "CM-044-L01",
+      "CM-044-L02",
+      "CM-044-L03",
       "CM-046-L01",
       "CM-056-L01",
       "CM-056-L02",
@@ -249,13 +289,53 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
       "CM-071-L03",
       "CM-071-L04",
       "CM-072-L01",
-      "CM-073-L02"
-]
+      "CM-073-L02",
+      "CM-045-L01",
+      "CM-045-L02",
+      "CM-045-L03",
+      "CM-046-L02",
+      "CM-046-L03",
+      "CM-047-L01",
+      "CM-047-L02",
+      "CM-047-L03",
+      "CM-048-L01",
+      "CM-048-L02",
+      "CM-048-L03",
+      "CM-049-L01",
+      "CM-049-L02",
+      "CM-049-L03",
+      "CM-050-L01",
+      "CM-060-L03",
+      "CM-061-L01",
+      "CM-061-L02",
+      "CM-061-L03",
+      "CM-065-L01",
+      "CM-062-L01",
+      "CM-062-L02",
+      "CM-062-L03",
+      "CM-063-L01",
+      "CM-063-L02",
+      "CM-063-L03",
+      "CM-064-L01",
+      "CM-064-L02",
+      "CM-064-L03",
+      "CM-064-L04",
+      "CM-072-L02",
+      "CM-072-L03",
+      "CM-072-L04",
+      "CM-073-L01",
+      "CM-073-L03",
+      "CM-073-L04",
+      "CM-074-L01",
+      "CM-074-L02",
+      "CM-074-L03",
+      "CM-074-L04"
+    ]
 
-    expect(allPublished.map((l) => l.metadata.id)).toEqual(expected80Ids)
+    expect(allPublished.map((l) => l.metadata.id)).toEqual(expected160Ids)
 
     // Registry matches catalog publication status
-    expected80Ids.forEach((id) => {
+    expected160Ids.forEach((id) => {
       const fromRegistry = getLessonById(id)
       expect(fromRegistry).toBeDefined()
       expect(fromRegistry?.metadata.id).toBe(id)
@@ -267,56 +347,79 @@ describe('M4-A1 Task 06: Expanded 13-Outcome Curriculum Batch', () => {
     })
 
     // Check module publication statuses:
-    // Fully published modules: 20
+    // Fully published modules: 48
     const fullyPublishedModules = CANONICAL_MODULES.filter((m) => m.publicationStatus === 'published')
+    expect(fullyPublishedModules).toHaveLength(48)
     expect(fullyPublishedModules.map((m) => m.id).sort()).toEqual([
       "CM-001",
       "CM-002",
+      "CM-003",
+      "CM-004",
+      "CM-005",
       "CM-009",
       "CM-010",
+      "CM-011",
+      "CM-012",
+      "CM-013",
+      "CM-017",
       "CM-019",
       "CM-020",
       "CM-021",
+      "CM-022",
+      "CM-023",
+      "CM-024",
+      "CM-025",
       "CM-030",
+      "CM-031",
       "CM-034",
+      "CM-035",
+      "CM-036",
       "CM-039",
       "CM-040",
       "CM-041",
       "CM-042",
       "CM-043",
+      "CM-044",
+      "CM-045",
+      "CM-046",
+      "CM-047",
+      "CM-048",
+      "CM-049",
       "CM-056",
       "CM-057",
       "CM-058",
       "CM-059",
-      "CM-070",
-      "CM-071"
-].sort())
-
-    // Partially published modules: exactly 11
-    const partiallyPublishedModules = CANONICAL_MODULES.filter((m) => m.publicationStatus === 'partially_authored')
-    expect(partiallyPublishedModules).toHaveLength(11)
-    expect(partiallyPublishedModules.map((m) => m.id).sort()).toEqual([
-      "CM-005",
-      "CM-011",
-      "CM-017",
-      "CM-022",
-      "CM-031",
-      "CM-035",
-      "CM-044",
-      "CM-046",
       "CM-060",
+      "CM-061",
+      "CM-062",
+      "CM-063",
+      "CM-064",
+      "CM-070",
+      "CM-071",
       "CM-072",
-      "CM-073"
-].sort())
+      "CM-073",
+      "CM-074"
+    ].sort())
 
-    // Planned primary modules: exactly 96 (127 - 20 - 11 = 96)
+    // Partially published modules: exactly 5
+    const partiallyPublishedModules = CANONICAL_MODULES.filter((m) => m.publicationStatus === 'partially_authored')
+    expect(partiallyPublishedModules).toHaveLength(5)
+    expect(partiallyPublishedModules.map((m) => m.id).sort()).toEqual([
+      "CM-018",
+      "CM-032",
+      "CM-037",
+      "CM-050",
+      "CM-065"
+    ].sort())
+
+    // Planned primary modules: exactly 74 (127 - 48 - 5 = 74)
     const plannedPrimaryModules = CANONICAL_MODULES.filter((m) => m.publicationStatus === 'planned')
-    expect(plannedPrimaryModules).toHaveLength(96)
+    expect(plannedPrimaryModules).toHaveLength(74)
     expect(fullyPublishedModules.length + partiallyPublishedModules.length + plannedPrimaryModules.length).toBe(127)
 
-    // Total leaves in ALL_CANONICAL_LEAVES that are published: exactly 80
+    // Total leaves in ALL_CANONICAL_LEAVES that are published: exactly 160
     const publishedLeavesInCatalog = ALL_CANONICAL_LEAVES.filter((l) => l.isPublished)
-    expect(publishedLeavesInCatalog).toHaveLength(80)
+    expect(publishedLeavesInCatalog).toHaveLength(160)
   })
 
   it('5. resolves lesson titles and exercise titles consistently', () => {

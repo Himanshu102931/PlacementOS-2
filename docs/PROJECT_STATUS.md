@@ -1102,7 +1102,203 @@ Updated: 2026-11-04
   - ESLint: **0 errors, 0 warnings**.
   - TypeScript & Vite build: **0 errors**.
   - Headless Chrome CDP audit: 100% passed across all 80 lessons and jump navigation.
-  - Authorized for Milestone Commit #7 (`feat: complete M4-A1 first 80 core learning outcomes`).
+  - Authorized for Milestone Commit #7 (`feat: complete M4-A1 first 80 core learning outcomes`, commit `f953399`).
+
+## M4-A2 Reset Platform Foundation & Interface (Tasks 01A, 01A.1, 01B, 01C) - Verified 2026-11-05
+- **Atomic Multi-Store Reset Engine (`src/storage/indexedDbAdapter.ts`)**:
+  - Reset generation tracking via metadata store (`reset_generation` monotonic counter).
+  - Stale write prevention across IndexedDB transactions and in-memory caches.
+  - Cross-tab synchronization via BroadcastChannel (`placementos_tab_sync`).
+  - Preflight backup validation guaranteeing download completion before destructive operations.
+  - Safe factory reset clearing owned IndexedDB databases without touching unrelated origin data.
+- **Hierarchical Reset & Restart UI Integration (`src/components/dialogs/`, `src/views/SettingsView.tsx`)**:
+  - Tier 1: Restart Lesson dialog clearing self-reported completion while strictly preserving attempt events and study mark counts.
+  - Tier 2: Restart Module dialog resetting module lessons with explicit preview and sibling isolation.
+  - Tier 3: Clear Pathway dialog resetting path selection while strictly preserving foundational lesson progress.
+  - Tier 4: Reset All Learning Data modal with two-step backup verification and phrase confirmation (production gated).
+  - Tier 5: Factory Reset Application modal with destructive purge and reload synchronization (production gated).
+- **Automated Verification Receipts**:
+  - Vitest: **395/395 automated tests passing cleanly** across 41 test files.
+  - Browser Audit: Six bounded scenarios passing cleanly in headless Chrome under CDP.
+
+## M4-A2 Task 02: First 20 A2 Core Curriculum Outcomes - Implemented 2026-11-09
+- **Batch 1 (First 20 A2 Outcomes) Fully Authored & Verified**:
+  - Web & Online Safety (`CM-003`): `CM-003-L01` (URLs & Same-Origin Policy), `CM-003-L02` (Phishing & Deceptive Binaries), `CM-003-L03` (Cookies, Storage & Partitioning). Module `CM-003` fully published (3/3).
+  - Technical Documentation & Source Verification (`CM-004`): `CM-004-L01` (Diataxis & Search Operators), `CM-004-L02` (SemVer & Deprecation), `CM-004-L03` (AI Code Audit Protocol). Module `CM-004` fully published (3/3).
+  - Execution Tracing & State (`CM-005`): `CM-005-L02` (Arithmetic & String Precedence), `CM-005-L03` (Loop Accumulator State Transitions). Module `CM-005` fully published (3/3).
+  - Mathematical Reasoning & Logic (`CM-011`): `CM-011-L02` (Truth Tables & De Morgan Laws), `CM-011-L03` (Counterexamples & Parity Direct Proof). Module `CM-011` fully published (3/3).
+  - Combinatorics & Probability (`CM-012`): `CM-012-L01` (Arrangements, Selections & Inclusion-Exclusion), `CM-012-L02` (Sample Spaces & Kolmogorov Axioms), `CM-012-L03` (Conditional Probability & Base Rate Fallacy). Module `CM-012` fully published (3/3).
+  - Descriptive Statistics (`CM-013`): `CM-013-L01` (Mean, Median, Sample Variance $n-1$, IQR), `CM-013-L02` (Tukey's $1.5 \times \text{IQR}$ Fences & Outliers), `CM-013-L03` (Anscombe's Quartet & Latency Percentiles). Module `CM-013` fully published (3/3).
+  - Program Semantics (`CM-017`): `CM-017-L03` (Mutability, Reference Aliasing & Mutable Default Trap). Module `CM-017` fully published (3/3).
+  - First Algorithms (`CM-018`): `CM-018-L01` (Translating 1-Based Pseudocode to 0-Based Functions). Module `CM-018` partially authored (1/3).
+  - Python Functions & Scope (`CM-022`): `CM-022-L02` (Call Stack Frames & LEGB Scope Resolution), `CM-022-L03` (Extract Function Refactoring & DRY). Module `CM-022` fully published (3/3).
+- **Curriculum Catalog Publication State**:
+  - Total primary modules: 127.
+  - Fully published primary modules: **28** (up from 20; 8 modules newly complete: CM-003, CM-004, CM-005, CM-011, CM-012, CM-013, CM-017, CM-022).
+  - Partially authored primary modules: **8** (CM-018, CM-031, CM-035, CM-044, CM-046, CM-060, CM-072, CM-073).
+  - Planned primary modules: **91** (127 - 28 - 8 = 91).
+  - Total published core outcomes live: **100 of 242** (41.3% toward the 242 core curriculum milestone; 100/160 toward Commit #8).
+- **Quality Gates & Quality Evidence**:
+  - Authoritative QA Matrix: `docs/planning/M4_A2_20_OUTCOMES_QA_MATRIX.csv` created with 20 exhaustive outcome records, provenance standards, and verified limitation statements.
+  - Practical Verification Suite: `src/test/batch17PracticalVerification.test.ts` (21 tests) executing and mathematically checking all algorithms, formulas, and schema integrity receipts.
+  - Vitest: **416 automated tests across 42 test files passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`) producing 100 code-split lesson chunks.
+  - `git diff --check`: **0 whitespace errors**.
+  - Real-Browser Audit: Headless Chrome CDP audit across `CM-003-L01`, `CM-012-L01`, and `CM-022-L03` passing 100% with verified breadcrumbs, interactive knowledge check, reset lesson modal, scroll restoration, and screenshot artifacts saved.
+  - **Commit Policy**: Commit #8 remains locked. Zero autonomous commits or pushes. Working tree preserved at HEAD `f953399`.
+
+## M4-A2 Task 03: Second 20 Core Curriculum Outcomes — Implemented 2026-11-09
+- **Core Scope**: Exactly 20 new primary core curriculum outcomes authored, pedagogically reviewed, and integrated into the live runtime:
+  - Python Sequences & Slicing (`CM-023`): `CM-023-L01` (Safe Indexing and Slicing), `CM-023-L02` (Traversing and Transforming Lists/Strings), `CM-023-L03` (Detecting and Eliminating Off-by-One Boundary Errors). Module `CM-023` fully published (3/3).
+  - Python Collections & Lookups (`CM-024`): `CM-024-L01` (Choosing Lists, Tuples, Sets, and Dictionaries), `CM-024-L02` (Lookup, Mutation, and Frequency Counting), `CM-024-L03` (Handling Missing Keys and Inverting Mappings). Module `CM-024` fully published (3/3).
+  - Python Files & JSON (`CM-025`): `CM-025-L01` (Reading/Writing UTF-8 Files with Context Managers), `CM-025-L02` (JSON Serialization and Deserialization), `CM-025-L03` (Defensive Handling for Missing Files and Malformed JSON). Module `CM-025` fully published (3/3).
+  - JavaScript Control Flow (`CM-031`): `CM-031-L02` (Designing Functions with Defaults and Early Returns), `CM-031-L03` (Debugging Error Types and Coercion Pitfalls). Module `CM-031` fully published (3/3).
+  - JavaScript Data Structures (`CM-032`): `CM-032-L01` (Transforming Arrays Immutably via Map/Filter/Sort), `CM-032-L02` (Modeling Entity Records and Optional Chaining). Module `CM-032` partially authored (2/3).
+  - Engineering Branches (`CM-035`): `CM-035-L03` (Non-Destructive Branch Recovery via Safe Revert). Module `CM-035` fully published (3/3).
+  - Engineering Testing & Diagnosis (`CM-036`): `CM-036-L01` (Writing Small Deterministic Automated Unit Tests), `CM-036-L02` (Reproducing and Isolating Failing Tests), `CM-036-L03` (Authoring Actionable Bug Reports). Module `CM-036` fully published (3/3).
+  - Engineering Documentation (`CM-037`): `CM-037-L01` (Writing Clear READMEs with Prerequisites, Setup, and Verification). Module `CM-037` partially authored (1/3).
+  - CS-Core HTTP Communication (`CM-044`): `CM-044-L02` (Selecting HTTP Methods and Status Codes), `CM-044-L03` (Diagnosing Missing Resources, Malformed JSON, and Network Failures). Module `CM-044` fully published (3/3).
+- **Curriculum Allocation Correction & Partition Verification**:
+  - Corrected historical Batch 4 report planning error: `CM-073-L02` is permanently allocated to M4-A1 and is NOT duplicated in A2.
+  - Verified strict four-batch partition in `src/test/curriculumPlanIntegrity.test.ts` (Test 7): exactly 20 disjoint outcomes per batch across all four M4-A2 tranches (80 unique outcomes total; 0 overlap with A1 or A3).
+- **Curriculum Catalog Publication State**:
+  - Total primary modules: 127.
+  - Fully published primary modules: **35** (up from 28; 7 newly complete modules: CM-023, CM-024, CM-025, CM-031, CM-035, CM-036, CM-044).
+  - Partially authored primary modules: **7** (CM-018, CM-032, CM-037, CM-046, CM-060, CM-072, CM-073).
+  - Planned primary modules: **85** (127 - 35 - 7 = 85).
+  - Total published core outcomes live: **120 of 242** (49.6% toward the 242 core curriculum milestone; 120/160 toward Commit #8).
+- **Quality Gates & Evidence**:
+  - Authoritative QA Matrix: Consolidated into single maintained ledger `docs/planning/M4_A2_QA_MATRIX.csv` with all 40 published A2 outcomes, provenance references, and explicit limitations.
+  - Practical Verification Suite: `src/test/batch18PracticalVerification.test.ts` (21 tests) executing and asserting all practical algorithms, data structures, and edge cases.
+  - Vitest: **444 automated tests across 44 test files passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`) generating 120 lazy-loaded code-split lesson bundles.
+  - `git diff --check`: **0 whitespace or merge-conflict errors**.
+  - Real-Browser Audit: Headless Chrome CDP audit across all 20 new routes, mobile viewports (320px, 375px), 4 appearance presets, navigation transition from CM-022-L03 to CM-023-L01, and **0 console errors**.
+  - **Commit Policy**: Commit #8 remains locked. Zero autonomous commits, pushes, or deployments. Working tree preserved at commit `f953399`.
+
+## M4-A2 Task 04: Third 20 Core Curriculum Outcomes (Batch 3) — Verified 2026-11-10
+- **Scope & Objectives**: Authored and integrated the third 20 canonical core curriculum outcomes of Milestone M4-A2 across relational databases (CS-07, CS-08, CS-09, CS-10), object-oriented programming (CS-11), software requirements (CS-12), and algorithmic data structures (DSA-06, DSA-07, DSA-11).
+- **Educational Accuracy Rectifications**:
+  - `CM-025-L03`: Clarified that `Path.resolve()` normalizes paths/symlinks but does not confine paths to authorized roots; introduced explicit allowed-root containment (`is_relative_to`), distinguishing normalization, validation, permissions, and TOCTOU races.
+  - `CM-035-L03`: Taught that `git reset --hard` is local and only a force-push alters remotes; added explicit coverage of `git revert` merge conflicts and reflog retention limits (local-only, 30-90 day expiry, no uncommitted files).
+- **20 Authored Manuscripts**:
+  - `CM-045-L01`: Identify rows, columns, keys and table grain (`CS-07`, CS-Core)
+  - `CM-045-L02`: Explain NULL and referential integrity (`CS-07`, CS-Core)
+  - `CM-045-L03`: Find duplicate keys and inconsistent relationships (`CS-07`, CS-Core)
+  - `CM-046-L02`: Handle NULL, ordering and limiting results (`CS-08`, CS-Core)
+  - `CM-046-L03`: Predict SQL output for edge-case records (`CS-08`, CS-Core)
+  - `CM-047-L01`: Build joins and predict row multiplication (`CS-09`, CS-Core)
+  - `CM-047-L02`: Aggregate at the correct grain with GROUP BY (`CS-09`, CS-Core)
+  - `CM-047-L03`: Distinguish WHERE and HAVING in grouped queries (`CS-09`, CS-Core)
+  - `CM-048-L01`: Normalize a simple relational schema (`CS-10`, CS-Core)
+  - `CM-048-L02`: Explain index trade-offs with a query example (`CS-10`, CS-Core)
+  - `CM-048-L03`: Trace ACID properties and transaction anomalies (`CS-10`, CS-Core)
+  - `CM-049-L01`: Explain abstraction and encapsulation with code (`CS-11`, CS-Core)
+  - `CM-049-L02`: Compare composition and inheritance (`CS-11`, CS-Core)
+  - `CM-049-L03`: Reason about polymorphism and interface contracts (`CS-11`, CS-Core)
+  - `CM-050-L01`: Elicit requirements and identify acceptance criteria (`CS-12`, CS-Core)
+  - `CM-060-L03`: Convert a simple recursion to iteration (`DSA-06`, DSA)
+  - `CM-061-L01`: Implement stack and queue operations (`DSA-07`, DSA)
+  - `CM-061-L02`: Use linked structures and explain pointer updates (`DSA-07`, DSA)
+  - `CM-061-L03`: Solve a task using FIFO or LIFO behavior (`DSA-07`, DSA)
+  - `CM-065-L01`: Choose a plausible greedy ordering (`DSA-11`, DSA)
+- **Publication & Catalog Metrics**:
+  - Exactly **140 published lessons live** (80 A1 + 60 A2) out of 242 core outcomes (57.9%).
+  - Fully published modules: **42** (increased by 7: CM-045, CM-046, CM-047, CM-048, CM-049, CM-060, CM-061).
+  - Partially authored modules: **7** (CM-018, CM-032, CM-037, CM-050, CM-065, CM-072, CM-073).
+  - Planned modules: **78** (127 total canonical modules: 42 + 7 + 78 = 127).
+- **Quality Gates & Evidence**:
+  - Practical Verification Suite: `src/test/batch19PracticalVerification.test.ts` (21 tests) using in-memory `node:sqlite`, OOP invariant checks, and greedy scheduling proofs.
+  - Vitest: **466 automated tests across 45 test files passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`) generating 140 lazy-loaded code-split lesson bundles.
+  - `git diff --check`: **0 whitespace or merge-conflict errors**.
+  - Real-Browser Audit: Headless Chrome CDP audit across all 20 new routes, mobile viewports (320px, 375px), 4 appearance presets, no horizontal overflow (`scrollWidth <= clientWidth`), and **0 console errors**.
+  - QA Matrix Ledger: Extended `docs/planning/M4_A2_QA_MATRIX.csv` to exactly 60 data rows.
+  - **Commit Policy**: Commit #8 remains locked. Zero autonomous commits, pushes, or deployments. Working tree preserved at commit `f953399`.
+
+## M4-A2 Task 05: Final 20 A2 Core Curriculum Outcomes — Implemented 2026-11-10
+- **Scope & Objectives**: Completed the fourth and final 20-lesson batch of Milestone M4-A2, bringing M4-A2 to exactly 80 authored outcomes and cumulative published outcomes to 160 of 242 core curriculum outcomes (66.1% overall completion).
+- **The 20 Canonical Task 05 Manuscripts Authored**:
+  - `CM-062-L01`: Traverse binary trees in multiple orders (`DSA-08`, DSA)
+  - `CM-062-L02`: Maintain BST ordering through searches (`DSA-08`, DSA)
+  - `CM-062-L03`: Reason about depth, balance and empty-tree cases (`DSA-08`, DSA)
+  - `CM-063-L01`: Implement heap insertion and extraction conceptually (`DSA-09`, DSA)
+  - `CM-063-L02`: Use a priority queue for ordered processing (`DSA-09`, DSA)
+  - `CM-063-L03`: Compare heap selection with sorting alternatives (`DSA-09`, DSA)
+  - `CM-064-L01`: Represent graphs as adjacency lists (`DSA-10`, DSA)
+  - `CM-064-L02`: Implement BFS with a queue and visited structure (`DSA-10`, DSA)
+  - `CM-064-L03`: Implement DFS with explicit stack or recursion (`DSA-10`, DSA)
+  - `CM-064-L04`: Diagnose traversal cycles and disconnected components (`DSA-10`, DSA)
+  - `CM-072-L02`: Solve syllogisms and logical deductions (`APT-03`, Placement)
+  - `CM-072-L03`: Distinguish valid inference from plausible guessing (`APT-03`, Placement)
+  - `CM-072-L04`: Practice multi-step reasoning puzzles (`APT-03`, Placement)
+  - `CM-073-L01`: Find claims and evidence in reading passages (`APT-04`, Placement)
+  - `CM-073-L03`: Infer context-sensitive word meanings (`APT-04`, Placement)
+  - `CM-073-L04`: Summarize an argument without adding unsupported facts (`APT-04`, Placement)
+  - `CM-074-L01`: Distinguish untimed learning from timed simulation (`APT-05`, Placement)
+  - `CM-074-L02`: Review section-specific errors without inflated scores (`APT-05`, Placement)
+  - `CM-074-L03`: Plan aptitude and coding time allocation (`APT-05`, Placement)
+  - `CM-074-L04`: Identify accommodations and test-condition limits (`APT-05`, Placement)
+- **Publication & Catalog Metrics**:
+  - Exactly **160 published lessons live** (80 M4-A1 + 80 M4-A2) out of 242 core outcomes (66.1%).
+  - Fully published modules: **48** (increased by 6: CM-062, CM-063, CM-064, CM-072, CM-073, CM-074).
+  - Partially authored modules: **5** (CM-018, CM-032, CM-037, CM-050, CM-065).
+  - Planned modules: **74** (127 total canonical modules: 48 + 5 + 74 = 127).
+- **Quality Gates & Evidence**:
+  - Practical Verification Suite: `src/test/batch20PracticalVerification.test.ts` (21 tests) verifying tree traversals, BST invariants, heap sifting, BFS/DFS algorithms, 3-color cycle detection, syllogisms, and rubric constraints.
+  - Vitest: **488 automated tests across 46 test suites passing cleanly** (100% pass rate).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** (`tsc -b && vite build`) generating 160 lazy-loaded code-split chunks.
+  - `git diff --check`: **0 whitespace or merge-conflict errors**.
+  - Real Chrome Browser Acceptance Audit (`scratch/verify_task05_browser.mjs`): 100% pass rate across all 8 phases (all 20 new routes, Browse Topics 160 counter, zero eager chunks on Home, sequential nav transitions across modules terminating with Back to Course at CM-074-L04, 4 appearance presets distinct colors, 0 horizontal overflow at 320px/375px, destructive reset gating safe, 0 console errors).
+  - QA Matrix Ledger: Extended `docs/planning/M4_A2_QA_MATRIX.csv` to exactly 80 data rows matching plan byte-for-byte.
+  - **Commit Policy**: Commit #8 remains strictly locked pending separate M4-A2 acceptance audit and explicit owner approval. Working tree preserved at commit `f953399`.
+
+## M4-A2 Task 06: Final Milestone Acceptance Audit & Commit Readiness - Verified 2026-11-11
+- **Preservation & Baseline Inventory**:
+  - Git branch verified on `main`, HEAD is at `f95339994ce7a78df6ed7048a9d72d33e1fd3e29` matching `origin/main`.
+  - Exactly 160 manuscripts present (80 A1 tracked baseline + 80 A2 authored).
+  - All 80 A1 manuscripts match baseline byte-for-byte (0 modified).
+  - Zero unauthorized staging, commits, pushes, or deployments occurred.
+- **Scoring & Pacing Calculation Audit (CM-074-L03)**:
+  - Corrected educational explanation and feedback regarding negative marking:
+    - 4-choice blind guessing with +1.0 / -0.25 penalty yields positive $EV = +0.0625$ ($+\frac{1}{16}$ mark), not break-even.
+    - Neutral break-even rate ($EV = 0.0$) on 4 choices requires penalty of $-\frac{1}{3}$ ($-0.333...$ marks); $-0.25$ penalty is break-even for 5-choice questions.
+    - 3-choice remaining (1 eliminated) yields $EV = +\frac{1}{6} \approx +0.1667$ marks.
+    - 2-choice remaining (50/50 elimination) yields $EV = +0.375$ ($+\frac{3}{8}$ marks).
+    - Added instructional warnings that raw EV is not universally optimal: candidates must account for sectional qualification cutoffs, accuracy thresholds, and provider-specific scoring rules.
+    - Incremented contentRevision to `m4-a2-cm074l03-v2` and added regression tests in `src/test/batch20PracticalVerification.test.ts`.
+- **Interrupted Manuscript & Copy Audit (CM-073-L04)**:
+  - Confirmed CM-073-L04 is 100% faithful to its canonical topic: "Summarizing Arguments Without Distortions or Extrapolations".
+  - Zero duplicate, copied, or leftover text from CM-074-L01 exists in CM-073-L04.
+  - Unique exercises: `chk-cm073-l04` (remote work synthesis) and `prac-cm073-l04` (battery recycling unsupported addition trap).
+  - CM-073-L01, L03, and L04 verified fully distinct and pedagogically grounded.
+- **Testing Rights & Proctoring Logistics (CM-074-L04)**:
+  - Clarified accommodation lead times (typically 2–4 weeks) as illustrative guidelines, directing candidates to specific employer and provider documentation channels.
+  - Reinforced medical data privacy: candidates must not submit private health data through general job application forms.
+  - Cautioned against handling mobile devices or switching to hotspots during live webcam proctoring without prior authorization.
+  - Incremented contentRevision to `m4-a2-cm074l04-v2`.
+- **QA Matrix Verification**:
+  - `docs/planning/M4_A2_QA_MATRIX.csv` verified with full 16-column contract across all 80 A2 outcomes.
+  - Updated acceptance decisions to `PROVISIONALLY_ACCEPTED_FOR_COMMIT_8`.
+  - Historical `docs/planning/M4_A2_20_OUTCOMES_QA_MATRIX.csv` explicitly marked as superseded.
+  - Authoritative `docs/planning/M4_A1_80_OUTCOMES_QA_MATRIX.csv` preserved intact.
+- **Platform Reset Integration & Safety Gating**:
+  - Tier 1–3 resets (Restart Lesson, Restart Module, Clear Pathway) verified working while strictly preserving lifetime counters and audit ledger.
+  - Tier 4–5 destructive resets (Factory Reset, Full Data Reset) verified fully gated in production builds (`isDestructiveResetRolloutEnabled` blocks query parameters, localStorage, and window overrides when `import.meta.env.PROD` is true).
+- **Verification Receipts**:
+  - Vitest: **489/489 automated tests passing across 46 test suites** (+1 test in `batch20PracticalVerification.test.ts` locking authoritative competency mappings `DSA-08`, `DSA-09`, `DSA-10`, `APT-03`, `APT-04`, `APT-05`).
+  - ESLint: **0 errors, 0 warnings**.
+  - TypeScript & Vite build: **Clean production compilation** generating 160 lazy-loaded code-split chunks.
+  - `git diff --check`: **0 whitespace or syntax errors**.
+  - Real Chrome browser audit: **8/8 phases passed 100%** with 0 console errors.
+- **Competency & Git Inventory Reconciliation (Task 06.1)**:
+  - Competency identifiers reconciled: verified `APT-03` (CM-072), `APT-04` (CM-073), and `APT-05` (CM-074) are authoritative in `CURRICULUM_127_MODULE_INDEX.csv`, `CURRICULUM_427_LEAF_OUTLINES.csv`, all manuscripts, manifest, author registry, and canonical catalog. Corrected informal report-only aliases (`P-02`, `P-03`, `P-04`) in `docs/PROJECT_STATUS.md`. Added regression test 22 in `batch20PracticalVerification.test.ts`.
+  - Untracked files reconciled: verified exactly 100 untracked files via `git ls-files --others --exclude-standard` (80 A2 manuscripts + 7 dialogs + 4 storage + 7 tests + 2 QA matrices = exactly 100).
+- **Readiness Verdict**: READY FOR OWNER COMMIT #8 APPROVAL. All changes remain unstaged in working directory.
 
 ## Research baseline
 - Location: docs/research-baseline/

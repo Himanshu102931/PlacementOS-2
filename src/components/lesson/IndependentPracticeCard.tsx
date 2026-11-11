@@ -10,6 +10,7 @@ interface IndependentPracticeCardProps {
   contentVersion?: string
   savedAttempts?: AttemptEventRecord[]
   onAttemptSaved?: (attempt: AttemptEventRecord) => void
+  resetNonce?: number
 }
 
 export function IndependentPracticeCard({
@@ -19,6 +20,7 @@ export function IndependentPracticeCard({
   contentVersion,
   savedAttempts,
   onAttemptSaved,
+  resetNonce,
 }: IndependentPracticeCardProps) {
   const practiceAttempts = useMemo(() => {
     return (savedAttempts ?? []).filter((a) => a.exerciseId === practice.id)
@@ -31,6 +33,17 @@ export function IndependentPracticeCard({
   const [localSubmitted, setLocalSubmitted] = useState<boolean | null>(null)
   const [userHasReset, setUserHasReset] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [prevResetNonce, setPrevResetNonce] = useState<number | undefined>(resetNonce)
+
+  // Clear active practice selections and feedback immediately on lesson restart while preserving attempt history
+  if (resetNonce !== undefined && resetNonce !== prevResetNonce) {
+    setPrevResetNonce(resetNonce)
+    if (resetNonce > 0) {
+      setUserHasReset(true)
+      setLocalSelectedId(null)
+      setLocalSubmitted(false)
+    }
+  }
 
   // Pure state derivation without cascading effect re-renders
   const selectedOptionId = userHasReset

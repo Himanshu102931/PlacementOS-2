@@ -149,7 +149,7 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
     expect(exTitle).toMatch(/Guided/i)
 
     const allMeta = getAllPublishedLessonMetadata()
-    expect(allMeta).toHaveLength(80)
+    expect(allMeta).toHaveLength(160)
   })
 
   it('loads full lesson manuscripts on demand via loadLessonById', async () => {
@@ -166,7 +166,7 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
 
   it('returns canonical published lessons via getAllAuthorLessons with catalog consistency', () => {
     const published = getAllAuthorLessons()
-    expect(published).toHaveLength(80)
+    expect(published).toHaveLength(160)
     const publishedIds = published.map(l => l.metadata.id)
     expect(publishedIds).toEqual([
       "CM-001-L01",
@@ -176,7 +176,15 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
       "CM-002-L02",
       "CM-002-L03",
       "CM-002-L04",
+      "CM-003-L01",
+      "CM-003-L02",
+      "CM-003-L03",
+      "CM-004-L01",
+      "CM-004-L02",
+      "CM-004-L03",
       "CM-005-L01",
+      "CM-005-L02",
+      "CM-005-L03",
       "CM-009-L01",
       "CM-009-L02",
       "CM-009-L03",
@@ -186,8 +194,18 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
       "CM-010-L03",
       "CM-010-L04",
       "CM-011-L01",
+      "CM-011-L02",
+      "CM-011-L03",
+      "CM-012-L01",
+      "CM-012-L02",
+      "CM-012-L03",
+      "CM-013-L01",
+      "CM-013-L02",
+      "CM-013-L03",
       "CM-017-L01",
       "CM-017-L02",
+      "CM-017-L03",
+      "CM-018-L01",
       "CM-019-L01",
       "CM-019-L02",
       "CM-019-L03",
@@ -199,15 +217,35 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
       "CM-021-L03",
       "CM-021-L04",
       "CM-022-L01",
+      "CM-022-L02",
+      "CM-022-L03",
+      "CM-023-L01",
+      "CM-023-L02",
+      "CM-023-L03",
+      "CM-024-L01",
+      "CM-024-L02",
+      "CM-024-L03",
+      "CM-025-L01",
+      "CM-025-L02",
+      "CM-025-L03",
       "CM-030-L01",
       "CM-030-L02",
       "CM-030-L03",
       "CM-031-L01",
+      "CM-031-L02",
+      "CM-031-L03",
+      "CM-032-L01",
+      "CM-032-L02",
       "CM-034-L01",
       "CM-034-L02",
       "CM-034-L03",
       "CM-035-L01",
       "CM-035-L02",
+      "CM-035-L03",
+      "CM-036-L01",
+      "CM-036-L02",
+      "CM-036-L03",
+      "CM-037-L01",
       "CM-039-L01",
       "CM-039-L02",
       "CM-039-L03",
@@ -224,6 +262,8 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
       "CM-043-L02",
       "CM-043-L03",
       "CM-044-L01",
+      "CM-044-L02",
+      "CM-044-L03",
       "CM-046-L01",
       "CM-056-L01",
       "CM-056-L02",
@@ -248,8 +288,48 @@ describe('Canonical Lesson Data Contract (CM-001-L01)', () => {
       "CM-071-L03",
       "CM-071-L04",
       "CM-072-L01",
-      "CM-073-L02"
-])
+      "CM-073-L02",
+      "CM-045-L01",
+      "CM-045-L02",
+      "CM-045-L03",
+      "CM-046-L02",
+      "CM-046-L03",
+      "CM-047-L01",
+      "CM-047-L02",
+      "CM-047-L03",
+      "CM-048-L01",
+      "CM-048-L02",
+      "CM-048-L03",
+      "CM-049-L01",
+      "CM-049-L02",
+      "CM-049-L03",
+      "CM-050-L01",
+      "CM-060-L03",
+      "CM-061-L01",
+      "CM-061-L02",
+      "CM-061-L03",
+      "CM-065-L01",
+      "CM-062-L01",
+      "CM-062-L02",
+      "CM-062-L03",
+      "CM-063-L01",
+      "CM-063-L02",
+      "CM-063-L03",
+      "CM-064-L01",
+      "CM-064-L02",
+      "CM-064-L03",
+      "CM-064-L04",
+      "CM-072-L02",
+      "CM-072-L03",
+      "CM-072-L04",
+      "CM-073-L01",
+      "CM-073-L03",
+      "CM-073-L04",
+      "CM-074-L01",
+      "CM-074-L02",
+      "CM-074-L03",
+      "CM-074-L04"
+    ])
     published.forEach(l => {
       expect(['READY_FOR_PILOT', 'PUBLISHED']).toContain(l.metadata.status)
       if (l.metadata.qaStatus) {

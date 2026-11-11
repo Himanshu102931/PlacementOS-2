@@ -136,13 +136,13 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
 
   it('10 & 12: accurately distinguishes published lessons from planned outlines and separates core from supplement counts', () => {
     const stats = getCatalogStats()
-    // Exactly 80 published lessons in the entire system across 31 modules
-    expect(stats.publishedLessonsCount).toBe(80)
-    // 20 modules are fully authored, 11 modules are partially authored
-    expect(stats.partiallyAuthoredModulesCount).toBe(11)
-    expect(stats.fullyAuthoredModulesCount).toBe(20)
-    // 96 primary modules remain planned outlines (127 - 20 - 11 = 96)
-    expect(stats.plannedModulesCount).toBe(96)
+    // Exactly 160 published lessons in the entire system across 53 modules
+    expect(stats.publishedLessonsCount).toBe(160)
+    // 48 modules are fully authored, 5 modules are partially authored
+    expect(stats.partiallyAuthoredModulesCount).toBe(5)
+    expect(stats.fullyAuthoredModulesCount).toBe(48)
+    // 74 primary modules remain planned outlines (127 - 48 - 5 = 74)
+    expect(stats.plannedModulesCount).toBe(74)
 
     // Accurate entity counts separating 127 primary modules from 30 supplement clusters
     expect(stats.totalPrimaryModules).toBe(127)
@@ -180,22 +180,20 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
 
     // Canonical publication verification across all 127 modules
     const fullModules = new Set([
-      'CM-001', 'CM-002', 'CM-009', 'CM-010', 'CM-019', 'CM-020', 'CM-021',
-      'CM-030', 'CM-034', 'CM-039', 'CM-040', 'CM-041', 'CM-042', 'CM-043',
-      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-070', 'CM-071',
+      'CM-001', 'CM-002', 'CM-003', 'CM-004', 'CM-005', 'CM-009', 'CM-010',
+      'CM-011', 'CM-012', 'CM-013', 'CM-017', 'CM-019', 'CM-020', 'CM-021',
+      'CM-022', 'CM-023', 'CM-024', 'CM-025',
+      'CM-030', 'CM-031', 'CM-034', 'CM-035', 'CM-036', 'CM-039', 'CM-040', 'CM-041', 'CM-042',
+      'CM-043', 'CM-044', 'CM-045', 'CM-046', 'CM-047', 'CM-048', 'CM-049',
+      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-060', 'CM-061', 'CM-062', 'CM-063', 'CM-064',
+      'CM-070', 'CM-071', 'CM-072', 'CM-073', 'CM-074',
     ])
     const partialModules = new Map<string, number>([
-      ['CM-005', 1],
-      ['CM-011', 1],
-      ['CM-017', 2],
-      ['CM-022', 1],
-      ['CM-031', 1],
-      ['CM-035', 2],
-      ['CM-044', 1],
-      ['CM-046', 1],
-      ['CM-060', 2],
-      ['CM-072', 1],
-      ['CM-073', 1],
+      ['CM-018', 1],
+      ['CM-032', 2],
+      ['CM-037', 1],
+      ['CM-050', 1],
+      ['CM-065', 1],
     ])
     const expectedPublishedLeaves = new Set<string>(PUBLISHED_LESSON_IDS)
 
@@ -263,11 +261,12 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
       divisionFilter: 'all',
       availabilityFilter: 'published',
     })
-    expect(r4.modules).toHaveLength(31)
+    expect(r4.modules).toHaveLength(53)
     expect(r4.modules.map(m => m.id)).toEqual([
-      'CM-001', 'CM-002', 'CM-005', 'CM-009', 'CM-010', 'CM-011', 'CM-017', 'CM-019', 'CM-020', 'CM-021', 'CM-022',
-      'CM-030', 'CM-031', 'CM-034', 'CM-035', 'CM-039', 'CM-040', 'CM-041', 'CM-042', 'CM-043', 'CM-044', 'CM-046',
-      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-060', 'CM-070', 'CM-071', 'CM-072', 'CM-073',
+      'CM-001', 'CM-002', 'CM-003', 'CM-004', 'CM-005', 'CM-009', 'CM-010', 'CM-011', 'CM-012', 'CM-013', 'CM-017', 'CM-018', 'CM-019', 'CM-020', 'CM-021', 'CM-022',
+      'CM-023', 'CM-024', 'CM-025',
+      'CM-030', 'CM-031', 'CM-032', 'CM-034', 'CM-035', 'CM-036', 'CM-037', 'CM-039', 'CM-040', 'CM-041', 'CM-042', 'CM-043', 'CM-044', 'CM-045', 'CM-046', 'CM-047', 'CM-048', 'CM-049', 'CM-050',
+      'CM-056', 'CM-057', 'CM-058', 'CM-059', 'CM-060', 'CM-061', 'CM-062', 'CM-063', 'CM-064', 'CM-065', 'CM-070', 'CM-071', 'CM-072', 'CM-073', 'CM-074',
     ])
 
     // 4b. Availability filter: partially_authored
@@ -276,9 +275,9 @@ describe('Curriculum Catalog Canonical Data & Invariants', () => {
       divisionFilter: 'all',
       availabilityFilter: 'partially_authored',
     })
-    expect(rPart.modules).toHaveLength(11)
+    expect(rPart.modules).toHaveLength(5)
     expect(rPart.modules.map(m => m.id)).toEqual([
-      'CM-005', 'CM-011', 'CM-017', 'CM-022', 'CM-031', 'CM-035', 'CM-044', 'CM-046', 'CM-060', 'CM-072', 'CM-073',
+      'CM-018', 'CM-032', 'CM-037', 'CM-050', 'CM-065',
     ])
 
     // 5. Division filter: DSA

@@ -1,0 +1,198 @@
+/* PlacementOS 2.0 — Reset & Restart Accessible Dialogs & Modals */
+
+.reset-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4, 1rem);
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  overflow-y: auto;
+}
+
+.reset-confirm-dialog {
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-ink, #1f2937);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg, 8px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  max-width: 520px;
+  width: 100%;
+  padding: var(--space-6, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  box-sizing: border-box;
+}
+
+.reset-dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+  line-height: 1.3;
+}
+
+.reset-dialog-scope-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--color-surface-subtle, #f3f4f6);
+  color: var(--color-muted, #6b7280);
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.reset-dialog-scope-badge.badge-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-error, #dc2626);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.reset-dialog-message {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-muted, #4b5563);
+}
+
+.reset-dialog-details {
+  background-color: var(--color-surface-subtle, #f9fafb);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 6px);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+}
+
+.reset-details-heading {
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.reset-dialog-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-ink, #374151);
+}
+
+.reset-dialog-list li {
+  margin-bottom: 0.25rem;
+}
+
+.reset-preservation-note {
+  font-size: 0.8125rem;
+  color: var(--color-muted, #6b7280);
+  margin: 0;
+  font-style: italic;
+}
+
+.reset-dialog-error {
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-error, #dc2626);
+  color: var(--color-error, #dc2626);
+  border-radius: var(--radius-sm, 4px);
+  font-size: 0.875rem;
+}
+
+.reset-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3, 0.75rem);
+  margin-top: var(--space-2, 0.5rem);
+  flex-wrap: wrap;
+}
+
+.reset-cancel-btn,
+.reset-confirm-btn {
+  min-width: 100px;
+}
+
+/* Danger Zone Specific Controls */
+.preflight-summary-box {
+  background-color: var(--color-surface-subtle, #f9fafb);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 6px);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  font-size: 0.875rem;
+}
+
+.preflight-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--color-border-subtle, #e5e7eb);
+}
+
+.preflight-meta-row:last-child {
+  border-bottom: none;
+}
+
+.phrase-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+}
+
+.phrase-input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.phrase-input-field {
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 6px);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9375rem;
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-ink, #1f2937);
+}
+
+.phrase-input-field:focus {
+  outline: 2px solid var(--color-primary, #2563eb);
+  outline-offset: 1px;
+}
+
+.ack-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2, 0.5rem);
+  font-size: 0.875rem;
+  color: var(--color-ink, #1f2937);
+  cursor: pointer;
+}
+
+.ack-checkbox-input {
+  margin-top: 0.15rem;
+  accent-color: var(--color-primary, #2563eb);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .reset-confirm-dialog {
+    padding: var(--space-4, 1rem);
+  }
+  .reset-dialog-actions {
+    flex-direction: column-reverse;
+  }
+  .reset-cancel-btn,
+  .reset-confirm-btn {
+    width: 100%;
+  }
+}

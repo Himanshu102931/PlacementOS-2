@@ -51,16 +51,16 @@ describe('Learning Paths Data & Referential Integrity', () => {
     const csFoundations = resolvedPaths.find(p => p.id === 'cs-foundations')
     expect(csFoundations).toBeDefined()
     expect(csFoundations?.moduleCount).toBe(77) // CM-001 through CM-077
-    expect(csFoundations?.publishedLeavesCount).toBe(80)
+    expect(csFoundations?.publishedLeavesCount).toBe(160)
 
-    // Section 1 contains CM-001 (3 lessons) and CM-002 (4 lessons) => 7 published lessons
+    // Section 1 contains CM-001 (3), CM-002 (4), CM-003 (3), CM-004 (3) => 13 published lessons
     const section1 = csFoundations?.sections[0]
     expect(section1?.title).toContain('Section 1: Digital Beginner & Device Literacy')
-    expect(section1?.publishedLeavesCount).toBe(7)
+    expect(section1?.publishedLeavesCount).toBe(13)
 
-    // Section 2 contains CM-005 which has 1 published lesson (CM-005-L01)
+    // Section 2 contains CM-005 which has 3 published lessons (CM-005-L01, L02, L03)
     const section2 = csFoundations?.sections[1]
-    expect(section2?.publishedLeavesCount).toBe(1)
+    expect(section2?.publishedLeavesCount).toBe(3)
   })
 
   it('4. resolves individual path by ID correctly (case-insensitive)', () => {

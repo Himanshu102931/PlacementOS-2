@@ -6,6 +6,7 @@ import { LESSON_CM001_L01 } from '../data/lessons/cm001L01'
 import { LESSON_CM001_L02 } from '../data/lessons/cm001L02'
 import { LESSON_CM001_L03 } from '../data/lessons/cm001L03'
 import { LESSON_CM005_L01 } from '../data/lessons/cm005L01'
+import { LESSON_CM065_L01 } from '../data/lessons/cm065L01'
 import { getModuleById } from '../utils/curriculumCatalog'
 import { ThemeProvider } from '../context/ThemeContext'
 import { MemoryProgressAdapter } from '../storage/memoryAdapter'
@@ -190,10 +191,24 @@ describe('Bottom Lesson Navigation & Completion CTA (M4 Task 04)', () => {
 
     unmount()
 
-    // On CM-005-L01, next suggested outcome is CM-005-L02 which is planned
-    render(
+    // On CM-005-L01, next suggested outcome is CM-005-L02 which is published in A2!
+    const { unmount: unmount005 } = render(
       <ThemeProvider>
         <LessonReader lesson={LESSON_CM005_L01} />
+      </ThemeProvider>,
+    )
+
+    const nextTopicLinkL05 = screen.getByRole('link', { name: /Next topic: Predict outputs after arithmetic/i })
+    expect(nextTopicLinkL05).toBeInTheDocument()
+    expect(nextTopicLinkL05).toHaveAttribute('href', '#/lesson/CM-005-L02')
+    expect(nextTopicLinkL05).toHaveTextContent(/Published Lesson/i)
+
+    unmount005()
+
+    // On CM-065-L01, next suggested outcome is CM-065-L02 which is planned
+    const { unmount: unmount065 } = render(
+      <ThemeProvider>
+        <LessonReader lesson={LESSON_CM065_L01} />
       </ThemeProvider>,
     )
 
@@ -201,6 +216,7 @@ describe('Bottom Lesson Navigation & Completion CTA (M4 Task 04)', () => {
     expect(
       screen.getByText(/This topic outline is planned in the canonical curriculum catalog and has not been published yet/i),
     ).toBeInTheDocument()
+    unmount065()
   })
 
   it('8. verifies compact sidebar presentation: screen reader descriptions are visually hidden in ModuleAccordion', () => {

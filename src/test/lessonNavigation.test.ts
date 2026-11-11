@@ -3,13 +3,13 @@ import {
   getOrderedPublishedLessons,
   resolveLessonNavigation,
 } from '../utils/lessonNavigation'
-import { PUBLISHED_LESSON_IDS } from '../data/lessons/manifest'
+import { ALL_CANONICAL_LEAVES } from '../data/curriculum/canonicalCatalog'
 
 describe('Lesson Navigation Sequential Resolution (M4 Task 04)', () => {
   it('1. correctly orders all currently published lessons', () => {
     const published = getOrderedPublishedLessons()
-    expect(published).toHaveLength(80)
-    expect(published.map(p => p.id)).toEqual(PUBLISHED_LESSON_IDS)
+    expect(published).toHaveLength(160)
+    expect(published.map(p => p.id)).toEqual(ALL_CANONICAL_LEAVES.filter(l => l.isPublished).map(l => l.id))
 
     published.forEach(p => {
       expect(p.route).toBe(`#/lesson/${p.id}`)
@@ -36,28 +36,28 @@ describe('Lesson Navigation Sequential Resolution (M4 Task 04)', () => {
     expect(nav.nextLesson?.route).toBe('#/lesson/CM-001-L03')
   })
 
-  it('4. resolves transitions across modules and recognizes final boundary at CM-073-L02', () => {
+  it('4. resolves transitions across modules and recognizes final boundary at CM-074-L04', () => {
     // CM-001-L03 transitions into CM-002-L01
     const navL03 = resolveLessonNavigation('CM-001-L03')
     expect(navL03.previousLesson?.id).toBe('CM-001-L02')
     expect(navL03.nextLesson?.id).toBe('CM-002-L01')
 
-    // CM-002-L04 transitions into CM-005-L01
+    // CM-002-L04 transitions into CM-003-L01
     const nav002L04 = resolveLessonNavigation('CM-002-L04')
     expect(nav002L04.previousLesson?.id).toBe('CM-002-L03')
-    expect(nav002L04.nextLesson?.id).toBe('CM-005-L01')
+    expect(nav002L04.nextLesson?.id).toBe('CM-003-L01')
 
-    // Transitions to the final published lesson in the active curriculum sequence (CM-073-L02)
+    // Transitions across placement modules
     const nav071L04 = resolveLessonNavigation('CM-071-L04')
     expect(nav071L04.previousLesson?.id).toBe('CM-071-L03')
     expect(nav071L04.nextLesson?.id).toBe('CM-072-L01')
 
     const nav072L01 = resolveLessonNavigation('CM-072-L01')
     expect(nav072L01.previousLesson?.id).toBe('CM-071-L04')
-    expect(nav072L01.nextLesson?.id).toBe('CM-073-L02')
+    expect(nav072L01.nextLesson?.id).toBe('CM-072-L02')
 
-    const navLast = resolveLessonNavigation('CM-073-L02')
-    expect(navLast.previousLesson?.id).toBe('CM-072-L01')
+    const navLast = resolveLessonNavigation('CM-074-L04')
+    expect(navLast.previousLesson?.id).toBe('CM-074-L03')
     expect(navLast.nextLesson).toBeNull()
   })
 

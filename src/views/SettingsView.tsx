@@ -2,11 +2,18 @@ import { useRef, useState } from 'react'
 import { AppearancePicker } from '../components/theme/AppearancePicker'
 import { getProgressRepository } from '../storage/progressRepository'
 import { validateAndSanitizeBackupEnvelope } from '../storage/validation'
+import { isDestructiveResetRolloutEnabled } from '../storage'
+import { ResetAllDataModal } from '../components/dialogs/ResetAllDataModal'
+import { FactoryResetModal } from '../components/dialogs/FactoryResetModal'
 
 export function SettingsView() {
   const [isDurable] = useState<boolean>(() => getProgressRepository().isStorageAvailable())
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
+  const [isResetAllModalOpen, setIsResetAllModalOpen] = useState(false)
+  const [isFactoryResetModalOpen, setIsFactoryResetModalOpen] = useState(false)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  const isDangerZoneUnlocked = isDestructiveResetRolloutEnabled()
 
   const handleExport = async () => {
     try {
@@ -195,7 +202,101 @@ export function SettingsView() {
             Zero telemetry. Zero advertising trackers. Zero analytics scripts. You can use PlacementOS completely offline without an active internet connection after loading the application shell.
           </p>
         </div>
+
+        {/* Danger Zone &bull; Destructive Data Controls (M4-A2 Task 01B) */}
+        <div className="settings-card" data-testid="danger-zone-card" style={{ borderColor: 'rgba(239, 68, 68, 0.4)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+            <span className="reset-dialog-scope-badge badge-danger">Danger Zone</span>
+            <h2 className="settings-card-title" style={{ margin: 0, color: 'var(--color-ink)' }}>
+              Destructive Reset Controls
+            </h2>
+          </div>
+          <p className="settings-card-desc">
+            Permanently clear local progress or reset the entire application on this device. These actions require explicit JSON backup preflight downloads, verified user acknowledgments, typed confirmation phrases, and mandatory cancellation delays.
+          </p>
+
+          {!isDangerZoneUnlocked ? (
+            <div
+              className="notice-banner"
+              role="status"
+              style={{ marginTop: '0.75rem', marginBottom: '0.75rem' }}
+              data-testid="danger-zone-gated-notice"
+            >
+              <div className="notice-badge" aria-hidden="true">
+                Safety Notice
+              </div>
+              <p className="notice-text">
+                Permanent data reset and application re-initialization features are temporarily unavailable while undergoing safety and reliability audits.
+              </p>
+            </div>
+          ) : (
+            <div
+              className="notice-banner notice-warning"
+              role="status"
+              style={{ marginTop: '0.75rem', marginBottom: '0.75rem' }}
+              data-testid="danger-zone-unlocked-notice"
+            >
+              <div className="notice-badge" aria-hidden="true">
+                Test Mode Active
+              </div>
+              <p className="notice-text">
+                Destructive reset controls are unlocked for testing. Backups must be downloaded and verified prior to executing any reset.
+              </p>
+            </div>
+          )}
+
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', marginTop: '0.75rem' }}>
+            <button
+              type="button"
+              className="button button-outline button-sm"
+              style={{ borderColor: 'var(--color-error, #ef4444)', color: 'var(--color-error, #ef4444)' }}
+              onClick={() => setIsResetAllModalOpen(true)}
+              disabled={!isDangerZoneUnlocked}
+              title={!isDangerZoneUnlocked ? 'Temporarily unavailable pending safety verification' : 'Reset All Learning Data'}
+              data-testid="reset-all-data-btn"
+            >
+              Reset All Learning Data...
+            </button>
+
+            <button
+              type="button"
+              className="button button-outline button-sm"
+              style={{ borderColor: 'var(--color-error, #ef4444)', color: 'var(--color-error, #ef4444)' }}
+              onClick={() => setIsFactoryResetModalOpen(true)}
+              disabled={!isDangerZoneUnlocked}
+              title={!isDangerZoneUnlocked ? 'Temporarily unavailable pending safety verification' : 'Factory Reset Application'}
+              data-testid="factory-reset-btn"
+            >
+              Factory Reset Application...
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Destructive Confirmation Modals */}
+      <ResetAllDataModal
+        isOpen={isResetAllModalOpen}
+        onCancel={() => setIsResetAllModalOpen(false)}
+        onSuccess={() => {
+          setIsResetAllModalOpen(false)
+          setFeedback({
+            type: 'success',
+            message: 'All learning records have been reset. Profile restored to anonymous baseline.',
+          })
+        }}
+      />
+
+      <FactoryResetModal
+        isOpen={isFactoryResetModalOpen}
+        onCancel={() => setIsFactoryResetModalOpen(false)}
+        onSuccess={() => {
+          setIsFactoryResetModalOpen(false)
+          setFeedback({
+            type: 'success',
+            message: 'Application has been restored to factory baseline. All PlacementOS data was cleared.',
+          })
+        }}
+      />
 
       <div className="view-actions">
         <a href="#/" className="button button-secondary">

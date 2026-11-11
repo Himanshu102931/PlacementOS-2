@@ -34,8 +34,8 @@ describe('M3 Task 03: Honest Syllabus Progress Indicators & Visit Integrity', ()
 
     render(<PathSyllabus path={csPath} />)
 
-    // Should indicate "0 of 80 published lessons completed"
-    expect(await screen.findByText(/0 of 80 published lessons completed \(self-reported\)/i)).toBeInTheDocument()
+    // Should indicate "0 of 160 published lessons completed"
+    expect(await screen.findByText(/0 of 160 published lessons completed \(self-reported\)/i)).toBeInTheDocument()
     expect(screen.getByText(/No lessons visited yet in this path/i)).toBeInTheDocument()
 
     // Must NEVER claim 100% or fake completion ratios
@@ -65,7 +65,7 @@ describe('M3 Task 03: Honest Syllabus Progress Indicators & Visit Integrity', ()
     const visitedRow = document.querySelector('[data-leaf-id="CM-001-L01"]')
     expect(visitedRow).toHaveClass('leaf-neutral')
     expect(visitedRow).not.toHaveClass('leaf-completed')
-    expect(screen.getByText(/1 of 80 published lessons visited/i)).toBeInTheDocument()
+    expect(screen.getByText(/1 of 160 published lessons visited/i)).toBeInTheDocument()
     unmount2()
 
     // After completion mark: GREEN completion border (.leaf-completed)
@@ -75,7 +75,7 @@ describe('M3 Task 03: Honest Syllabus Progress Indicators & Visit Integrity', ()
     await user.click(expandAllBtn3)
     const completedRow = document.querySelector('[data-leaf-id="CM-001-L01"]')
     expect(completedRow).toHaveClass('leaf-completed')
-    expect(screen.getByText(/1 of 80 published lessons completed \(self-reported\)/i)).toBeInTheDocument()
+    expect(screen.getByText(/1 of 160 published lessons completed \(self-reported\)/i)).toBeInTheDocument()
   }, 15000)
 
   it('3. planned lessons remain clearly marked (Planned) and cannot be marked completed', async () => {

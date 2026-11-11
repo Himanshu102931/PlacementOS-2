@@ -46,10 +46,10 @@ describe('Curriculum Catalog & Publication Integrity', () => {
     expect(uniqueLeafIds.size).toBe(leafIds.length)
   })
 
-  it('enforces exact publication count invariants (80 published / 242 core outcomes)', () => {
-    expect(PUBLISHED_LESSON_IDS).toHaveLength(80)
+  it('enforces exact publication count invariants (160 published / 242 core outcomes)', () => {
+    expect(PUBLISHED_LESSON_IDS).toHaveLength(160)
     const publishedLeaves = ALL_CANONICAL_LEAVES.filter((l) => l.isPublished)
-    expect(publishedLeaves).toHaveLength(80)
+    expect(publishedLeaves).toHaveLength(160)
 
     // Verify 1:1 mapping between manifest and catalog
     PUBLISHED_LESSON_IDS.forEach((id) => {
@@ -70,9 +70,9 @@ describe('Curriculum Catalog & Publication Integrity', () => {
       (m) => m.publicationStatus === 'planned',
     )
 
-    expect(fullyPublishedModules).toHaveLength(20)
-    expect(partiallyAuthoredModules).toHaveLength(11)
-    expect(plannedModules).toHaveLength(96)
+    expect(fullyPublishedModules).toHaveLength(48)
+    expect(partiallyAuthoredModules).toHaveLength(5)
+    expect(plannedModules).toHaveLength(74)
   })
 
   it('reconciles authoritative source-defined titles for canonical modules', () => {
@@ -131,7 +131,7 @@ describe('Asynchronous Lesson Manuscript Loader & Caching', () => {
   })
 
   it('returns null when loading unpublished or planned outcomes', async () => {
-    const result = await loadLessonById('CM-003-L01')
+    const result = await loadLessonById('CM-006-L01')
     expect(result).toBeNull()
 
     const invalid = await loadLessonById('NON-EXISTENT')
@@ -164,7 +164,7 @@ describe('LessonView Asynchronous Loading & Error Recovery', () => {
   it('displays honest outline-only message for planned / unpublished outcomes', () => {
     render(
       <ThemeProvider>
-        <LessonView lessonId="CM-003-L01" />
+        <LessonView lessonId="CM-006-L01" />
       </ThemeProvider>,
     )
 

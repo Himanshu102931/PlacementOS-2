@@ -2607,12 +2607,16 @@ body.mobile-menu-open .app-header {
   border: none;
   padding: 0;
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .options-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .check-option-label,
@@ -2626,6 +2630,8 @@ body.mobile-menu-open .app-header {
   background: var(--color-surface);
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .check-option-label:hover,
@@ -2644,6 +2650,12 @@ body.mobile-menu-open .app-header {
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--color-ink);
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
 }
 
 .option-correct {

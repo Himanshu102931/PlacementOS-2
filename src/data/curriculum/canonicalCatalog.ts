@@ -10,7 +10,7 @@
  * - 127 canonical modules (CM-001 through CM-127)
  * - 427 total leaf outlines (392 module leaves + 35 gap supplement leaves)
  * - 30 gap supplement clusters (CG-01 through CG-30)
- * - 80 authored & published lessons across 31 modules (20 fully published, 11 partially authored)
+ * - 160 authored & published lessons across 53 modules (48 fully published, 5 partially authored)
  * - Zero fabricated lessons or false claims of mastery
  */
 
@@ -224,7 +224,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-003-L01"
       },
       {
         "id": "CM-003-L02",
@@ -237,7 +238,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-003-L02"
       },
       {
         "id": "CM-003-L03",
@@ -250,12 +252,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-003-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-004",
@@ -278,7 +281,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-004-L01"
       },
       {
         "id": "CM-004-L02",
@@ -290,7 +294,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-004-L02"
       },
       {
         "id": "CM-004-L03",
@@ -302,12 +307,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-004-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-005",
@@ -343,7 +349,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-005-L02"
       },
       {
         "id": "CM-005-L03",
@@ -355,12 +362,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-005-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-006",
@@ -692,7 +700,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-011-L02"
       },
       {
         "id": "CM-011-L03",
@@ -704,12 +713,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-011-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-012",
@@ -732,7 +742,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-012-L01"
       },
       {
         "id": "CM-012-L02",
@@ -744,7 +755,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-012-L02"
       },
       {
         "id": "CM-012-L03",
@@ -756,12 +768,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-012-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-013",
@@ -784,7 +797,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-013-L01"
       },
       {
         "id": "CM-013-L02",
@@ -796,7 +810,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-013-L02"
       },
       {
         "id": "CM-013-L03",
@@ -808,12 +823,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-013-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-014",
@@ -1026,12 +1042,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-017-L03"
       }
     ],
-    "publishedLeafCount": 2,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-018",
@@ -1056,7 +1073,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-018-L01"
       },
       {
         "id": "CM-018-L02",
@@ -1085,9 +1103,9 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         "isPublished": false
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 1,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "partially_authored"
   },
   {
     "id": "CM-019",
@@ -1301,7 +1319,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-022-L02"
       },
       {
         "id": "CM-022-L03",
@@ -1313,12 +1332,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-022-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-023",
@@ -1341,7 +1361,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-023-L01"
       },
       {
         "id": "CM-023-L02",
@@ -1353,7 +1374,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-023-L02"
       },
       {
         "id": "CM-023-L03",
@@ -1365,12 +1387,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-023-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-024",
@@ -1393,7 +1416,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-024-L01"
       },
       {
         "id": "CM-024-L02",
@@ -1405,7 +1429,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-024-L02"
       },
       {
         "id": "CM-024-L03",
@@ -1417,12 +1442,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-024-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-025",
@@ -1445,7 +1471,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-025-L01"
       },
       {
         "id": "CM-025-L02",
@@ -1457,7 +1484,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-025-L02"
       },
       {
         "id": "CM-025-L03",
@@ -1469,12 +1497,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-025-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-026",
@@ -1773,7 +1802,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-031-L02"
       },
       {
         "id": "CM-031-L03",
@@ -1785,12 +1815,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-031-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-032",
@@ -1813,7 +1844,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-032-L01"
       },
       {
         "id": "CM-032-L02",
@@ -1825,7 +1857,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-032-L02"
       },
       {
         "id": "CM-032-L03",
@@ -1840,9 +1873,9 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         "isPublished": false
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 2,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "partially_authored"
   },
   {
     "id": "CM-033",
@@ -1998,12 +2031,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-035-L03"
       }
     ],
-    "publishedLeafCount": 2,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-036",
@@ -2028,7 +2062,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-036-L01"
       },
       {
         "id": "CM-036-L02",
@@ -2041,7 +2076,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-036-L02"
       },
       {
         "id": "CM-036-L03",
@@ -2054,12 +2090,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-036-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-037",
@@ -2082,7 +2119,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-037-L01"
       },
       {
         "id": "CM-037-L02",
@@ -2109,9 +2147,9 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         "isPublished": false
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 1,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "partially_authored"
   },
   {
     "id": "CM-038",
@@ -2474,7 +2512,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-044-L02"
       },
       {
         "id": "CM-044-L03",
@@ -2486,12 +2525,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-044-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-045",
@@ -2514,7 +2554,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-045-L01"
       },
       {
         "id": "CM-045-L02",
@@ -2526,7 +2567,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-045-L02"
       },
       {
         "id": "CM-045-L03",
@@ -2538,12 +2580,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-045-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-046",
@@ -2579,7 +2622,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-046-L02"
       },
       {
         "id": "CM-046-L03",
@@ -2591,12 +2635,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-046-L03"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-047",
@@ -2619,7 +2664,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-047-L01"
       },
       {
         "id": "CM-047-L02",
@@ -2631,7 +2677,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-047-L02"
       },
       {
         "id": "CM-047-L03",
@@ -2643,12 +2690,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-047-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-048",
@@ -2671,7 +2719,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-048-L01"
       },
       {
         "id": "CM-048-L02",
@@ -2683,7 +2732,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-048-L02"
       },
       {
         "id": "CM-048-L03",
@@ -2695,12 +2745,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-048-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-049",
@@ -2723,7 +2774,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-049-L01"
       },
       {
         "id": "CM-049-L02",
@@ -2735,7 +2787,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-049-L02"
       },
       {
         "id": "CM-049-L03",
@@ -2747,12 +2800,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-049-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-050",
@@ -2775,7 +2829,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-050-L01"
       },
       {
         "id": "CM-050-L02",
@@ -2802,9 +2857,9 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         "isPublished": false
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 1,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "partially_authored"
   },
   {
     "id": "CM-051",
@@ -3337,12 +3392,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-060-L03"
       }
     ],
-    "publishedLeafCount": 2,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-061",
@@ -3365,7 +3421,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-061-L01"
       },
       {
         "id": "CM-061-L02",
@@ -3377,7 +3434,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-061-L02"
       },
       {
         "id": "CM-061-L03",
@@ -3389,12 +3447,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-061-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-062",
@@ -3417,7 +3476,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-062-L01"
       },
       {
         "id": "CM-062-L02",
@@ -3429,7 +3489,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-062-L02"
       },
       {
         "id": "CM-062-L03",
@@ -3441,12 +3502,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-062-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-063",
@@ -3469,7 +3531,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-063-L01"
       },
       {
         "id": "CM-063-L02",
@@ -3481,7 +3544,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-063-L02"
       },
       {
         "id": "CM-063-L03",
@@ -3493,12 +3557,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-063-L03"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 3,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-064",
@@ -3521,7 +3586,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-064-L01"
       },
       {
         "id": "CM-064-L02",
@@ -3533,7 +3599,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-064-L02"
       },
       {
         "id": "CM-064-L03",
@@ -3545,7 +3612,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-064-L03"
       },
       {
         "id": "CM-064-L04",
@@ -3557,12 +3625,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-064-L04"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 4,
     "totalLeafCount": 4,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-065",
@@ -3585,7 +3654,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-065-L01"
       },
       {
         "id": "CM-065-L02",
@@ -3612,9 +3682,9 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         "isPublished": false
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 1,
     "totalLeafCount": 3,
-    "publicationStatus": "planned"
+    "publicationStatus": "partially_authored"
   },
   {
     "id": "CM-066",
@@ -3994,7 +4064,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-072-L02"
       },
       {
         "id": "CM-072-L03",
@@ -4006,7 +4077,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-072-L03"
       },
       {
         "id": "CM-072-L04",
@@ -4018,12 +4090,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-072-L04"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 4,
     "totalLeafCount": 4,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-073",
@@ -4046,7 +4119,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-073-L01"
       },
       {
         "id": "CM-073-L02",
@@ -4071,7 +4145,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-073-L03"
       },
       {
         "id": "CM-073-L04",
@@ -4083,12 +4158,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-073-L04"
       }
     ],
-    "publishedLeafCount": 1,
+    "publishedLeafCount": 4,
     "totalLeafCount": 4,
-    "publicationStatus": "partially_authored"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-074",
@@ -4111,7 +4187,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-074-L01"
       },
       {
         "id": "CM-074-L02",
@@ -4123,7 +4200,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-074-L02"
       },
       {
         "id": "CM-074-L03",
@@ -4135,7 +4213,8 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-074-L03"
       },
       {
         "id": "CM-074-L04",
@@ -4147,12 +4226,13 @@ export const CANONICAL_MODULES: CurriculumModuleRecord[] = [
         ],
         "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
         "materialStatus": "OUTLINE_ONLY",
-        "isPublished": false
+        "isPublished": true,
+        "lessonRoute": "#/lesson/CM-074-L04"
       }
     ],
-    "publishedLeafCount": 0,
+    "publishedLeafCount": 4,
     "totalLeafCount": 4,
-    "publicationStatus": "planned"
+    "publicationStatus": "published"
   },
   {
     "id": "CM-075",
@@ -8011,7 +8091,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-003-L01"
   },
   {
     "id": "CM-003-L02",
@@ -8024,7 +8105,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-003-L02"
   },
   {
     "id": "CM-003-L03",
@@ -8037,7 +8119,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-003-L03"
   },
   {
     "id": "CM-004-L01",
@@ -8049,7 +8132,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-004-L01"
   },
   {
     "id": "CM-004-L02",
@@ -8061,7 +8145,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-004-L02"
   },
   {
     "id": "CM-004-L03",
@@ -8073,7 +8158,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-004-L03"
   },
   {
     "id": "CM-005-L01",
@@ -8098,7 +8184,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-005-L02"
   },
   {
     "id": "CM-005-L03",
@@ -8110,7 +8197,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-005-L03"
   },
   {
     "id": "CM-006-L01",
@@ -8350,7 +8438,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-011-L02"
   },
   {
     "id": "CM-011-L03",
@@ -8362,7 +8451,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-011-L03"
   },
   {
     "id": "CM-012-L01",
@@ -8374,7 +8464,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-012-L01"
   },
   {
     "id": "CM-012-L02",
@@ -8386,7 +8477,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-012-L02"
   },
   {
     "id": "CM-012-L03",
@@ -8398,7 +8490,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-012-L03"
   },
   {
     "id": "CM-013-L01",
@@ -8410,7 +8503,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-013-L01"
   },
   {
     "id": "CM-013-L02",
@@ -8422,7 +8516,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-013-L02"
   },
   {
     "id": "CM-013-L03",
@@ -8434,7 +8529,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-013-L03"
   },
   {
     "id": "CM-014-L01",
@@ -8586,7 +8682,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-017-L03"
   },
   {
     "id": "CM-018-L01",
@@ -8599,7 +8696,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-018-L01"
   },
   {
     "id": "CM-018-L02",
@@ -8780,7 +8878,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-022-L02"
   },
   {
     "id": "CM-022-L03",
@@ -8792,7 +8891,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-022-L03"
   },
   {
     "id": "CM-023-L01",
@@ -8804,7 +8904,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-023-L01"
   },
   {
     "id": "CM-023-L02",
@@ -8816,7 +8917,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-023-L02"
   },
   {
     "id": "CM-023-L03",
@@ -8828,7 +8930,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-023-L03"
   },
   {
     "id": "CM-024-L01",
@@ -8840,7 +8943,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-024-L01"
   },
   {
     "id": "CM-024-L02",
@@ -8852,7 +8956,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-024-L02"
   },
   {
     "id": "CM-024-L03",
@@ -8864,7 +8969,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-024-L03"
   },
   {
     "id": "CM-025-L01",
@@ -8876,7 +8982,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-025-L01"
   },
   {
     "id": "CM-025-L02",
@@ -8888,7 +8995,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-025-L02"
   },
   {
     "id": "CM-025-L03",
@@ -8900,7 +9008,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-025-L03"
   },
   {
     "id": "CM-026-L01",
@@ -9108,7 +9217,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-031-L02"
   },
   {
     "id": "CM-031-L03",
@@ -9120,7 +9230,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-031-L03"
   },
   {
     "id": "CM-032-L01",
@@ -9132,7 +9243,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-032-L01"
   },
   {
     "id": "CM-032-L02",
@@ -9144,7 +9256,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-032-L02"
   },
   {
     "id": "CM-032-L03",
@@ -9269,7 +9382,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-035-L03"
   },
   {
     "id": "CM-036-L01",
@@ -9282,7 +9396,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-036-L01"
   },
   {
     "id": "CM-036-L02",
@@ -9295,7 +9410,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-036-L02"
   },
   {
     "id": "CM-036-L03",
@@ -9308,7 +9424,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-036-L03"
   },
   {
     "id": "CM-037-L01",
@@ -9320,7 +9437,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-037-L01"
   },
   {
     "id": "CM-037-L02",
@@ -9600,7 +9718,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-044-L02"
   },
   {
     "id": "CM-044-L03",
@@ -9612,7 +9731,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-044-L03"
   },
   {
     "id": "CM-045-L01",
@@ -9624,7 +9744,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-045-L01"
   },
   {
     "id": "CM-045-L02",
@@ -9636,7 +9757,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-045-L02"
   },
   {
     "id": "CM-045-L03",
@@ -9648,7 +9770,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-045-L03"
   },
   {
     "id": "CM-046-L01",
@@ -9673,7 +9796,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-046-L02"
   },
   {
     "id": "CM-046-L03",
@@ -9685,7 +9809,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-046-L03"
   },
   {
     "id": "CM-047-L01",
@@ -9697,7 +9822,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-047-L01"
   },
   {
     "id": "CM-047-L02",
@@ -9709,7 +9835,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-047-L02"
   },
   {
     "id": "CM-047-L03",
@@ -9721,7 +9848,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-047-L03"
   },
   {
     "id": "CM-048-L01",
@@ -9733,7 +9861,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-048-L01"
   },
   {
     "id": "CM-048-L02",
@@ -9745,7 +9874,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-048-L02"
   },
   {
     "id": "CM-048-L03",
@@ -9757,7 +9887,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-048-L03"
   },
   {
     "id": "CM-049-L01",
@@ -9769,7 +9900,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-049-L01"
   },
   {
     "id": "CM-049-L02",
@@ -9781,7 +9913,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-049-L02"
   },
   {
     "id": "CM-049-L03",
@@ -9793,7 +9926,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-049-L03"
   },
   {
     "id": "CM-050-L01",
@@ -9805,7 +9939,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-050-L01"
   },
   {
     "id": "CM-050-L02",
@@ -10206,7 +10341,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-060-L03"
   },
   {
     "id": "CM-061-L01",
@@ -10218,7 +10354,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-061-L01"
   },
   {
     "id": "CM-061-L02",
@@ -10230,7 +10367,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-061-L02"
   },
   {
     "id": "CM-061-L03",
@@ -10242,7 +10380,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-061-L03"
   },
   {
     "id": "CM-062-L01",
@@ -10254,7 +10393,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-062-L01"
   },
   {
     "id": "CM-062-L02",
@@ -10266,7 +10406,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-062-L02"
   },
   {
     "id": "CM-062-L03",
@@ -10278,7 +10419,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-062-L03"
   },
   {
     "id": "CM-063-L01",
@@ -10290,7 +10432,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-063-L01"
   },
   {
     "id": "CM-063-L02",
@@ -10302,7 +10445,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-063-L02"
   },
   {
     "id": "CM-063-L03",
@@ -10314,7 +10458,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-063-L03"
   },
   {
     "id": "CM-064-L01",
@@ -10326,7 +10471,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-064-L01"
   },
   {
     "id": "CM-064-L02",
@@ -10338,7 +10484,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-064-L02"
   },
   {
     "id": "CM-064-L03",
@@ -10350,7 +10497,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-064-L03"
   },
   {
     "id": "CM-064-L04",
@@ -10362,7 +10510,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-064-L04"
   },
   {
     "id": "CM-065-L01",
@@ -10374,7 +10523,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-065-L01"
   },
   {
     "id": "CM-065-L02",
@@ -10671,7 +10821,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-072-L02"
   },
   {
     "id": "CM-072-L03",
@@ -10683,7 +10834,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-072-L03"
   },
   {
     "id": "CM-072-L04",
@@ -10695,7 +10847,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "practical artifact + observed or self-reported verification separated",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-072-L04"
   },
   {
     "id": "CM-073-L01",
@@ -10707,7 +10860,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-073-L01"
   },
   {
     "id": "CM-073-L02",
@@ -10732,7 +10886,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-073-L03"
   },
   {
     "id": "CM-073-L04",
@@ -10744,7 +10899,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-073-L04"
   },
   {
     "id": "CM-074-L01",
@@ -10756,7 +10912,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-074-L01"
   },
   {
     "id": "CM-074-L02",
@@ -10768,7 +10925,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-074-L02"
   },
   {
     "id": "CM-074-L03",
@@ -10780,7 +10938,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "explanation/comparison + novel scenario or counterexample",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-074-L03"
   },
   {
     "id": "CM-074-L04",
@@ -10792,7 +10951,8 @@ export const ALL_CANONICAL_LEAVES: CurriculumLeafRecord[] = [
     ],
     "proposedEvidenceMethod": "unfamiliar worked response + correctness and reasoning rubric",
     "materialStatus": "OUTLINE_ONLY",
-    "isPublished": false
+    "isPublished": true,
+    "lessonRoute": "#/lesson/CM-074-L04"
   },
   {
     "id": "CM-075-L01",

@@ -301,8 +301,8 @@ describe('M4-A1 Task 05: Cross-Subject Curriculum Pilot', () => {
   it('9. verifies bottom navigation resolution for pilot lessons within full curriculum sequence', () => {
     // Navigation from CM-005-L01
     const navCM005 = resolveLessonNavigation('CM-005-L01')
-    expect(navCM005.previousLesson?.id).toBe('CM-002-L04')
-    expect(navCM005.nextLesson?.id).toBe('CM-009-L01')
+    expect(navCM005.previousLesson?.id).toBe('CM-004-L03')
+    expect(navCM005.nextLesson?.id).toBe('CM-005-L02')
 
     // Navigation from CM-009-L03
     const navCM009 = resolveLessonNavigation('CM-009-L03')
@@ -311,13 +311,13 @@ describe('M4-A1 Task 05: Cross-Subject Curriculum Pilot', () => {
 
     // Navigation from CM-019-L01
     const navCM019 = resolveLessonNavigation('CM-019-L01')
-    expect(navCM019.previousLesson?.id).toBe('CM-017-L02')
+    expect(navCM019.previousLesson?.id).toBe('CM-018-L01')
     expect(navCM019.nextLesson?.id).toBe('CM-019-L02')
 
     // Navigation from CM-046-L01
     const navCM046 = resolveLessonNavigation('CM-046-L01')
-    expect(navCM046.previousLesson?.id).toBe('CM-044-L01')
-    expect(navCM046.nextLesson?.id).toBe('CM-056-L01')
+    expect(navCM046.previousLesson?.id).toBe('CM-045-L03')
+    expect(navCM046.nextLesson?.id).toBe('CM-046-L02')
 
     // Navigation from CM-057-L01
     const navCM057 = resolveLessonNavigation('CM-057-L01')
@@ -327,7 +327,7 @@ describe('M4-A1 Task 05: Cross-Subject Curriculum Pilot', () => {
 
   it('10. verifies complete cross-layer consistency: catalog, registry, and authored definitions', () => {
     const allPublished = getAllPublishedLessons()
-    expect(allPublished).toHaveLength(80)
+    expect(allPublished).toHaveLength(160)
 
     const expectedPilotIds = [
       'CM-005-L01', 'CM-009-L03', 'CM-019-L01', 'CM-046-L01', 'CM-057-L01',
@@ -351,55 +351,77 @@ describe('M4-A1 Task 05: Cross-Subject Curriculum Pilot', () => {
 
     // 2. Count published leaves in canonical leaves
     const publishedLeavesInCatalog = ALL_CANONICAL_LEAVES.filter((l) => l.isPublished)
-    expect(publishedLeavesInCatalog).toHaveLength(80)
+    expect(publishedLeavesInCatalog).toHaveLength(160)
 
-    // 3. Verify module statuses: 14 published, 9 partially authored, 104 planned
+    // 3. Verify module statuses: 48 published, 5 partially authored, 74 planned
     const modules = CANONICAL_MODULES
     const publishedModules = modules.filter((m) => m.publicationStatus === 'published')
     const partialModules = modules.filter((m) => m.publicationStatus === 'partially_authored')
     const plannedModules = modules.filter((m) => m.publicationStatus === 'planned')
 
-    expect(publishedModules).toHaveLength(20)
+    expect(publishedModules).toHaveLength(48)
     expect(publishedModules.map((m) => m.id).sort()).toEqual([
       "CM-001",
       "CM-002",
+      "CM-003",
+      "CM-004",
+      "CM-005",
       "CM-009",
       "CM-010",
+      "CM-011",
+      "CM-012",
+      "CM-013",
+      "CM-017",
       "CM-019",
       "CM-020",
       "CM-021",
+      "CM-022",
+      "CM-023",
+      "CM-024",
+      "CM-025",
       "CM-030",
+      "CM-031",
       "CM-034",
+      "CM-035",
+      "CM-036",
       "CM-039",
       "CM-040",
       "CM-041",
       "CM-042",
       "CM-043",
+      "CM-044",
+      "CM-045",
+      "CM-046",
+      "CM-047",
+      "CM-048",
+      "CM-049",
       "CM-056",
       "CM-057",
       "CM-058",
       "CM-059",
+      "CM-060",
+      "CM-061",
+      "CM-062",
+      "CM-063",
+      "CM-064",
       "CM-070",
-      "CM-071"
-].sort())
+      "CM-071",
+      "CM-072",
+      "CM-073",
+      "CM-074"
+    ].sort())
 
-    expect(partialModules).toHaveLength(11)
+    expect(partialModules).toHaveLength(5)
     const partialIds = partialModules.map((m) => m.id).sort()
     expect(partialIds).toEqual([
-      "CM-005",
-      "CM-011",
-      "CM-017",
-      "CM-022",
-      "CM-031",
-      "CM-035",
-      "CM-044",
-      "CM-046",
-      "CM-060",
-      "CM-072",
-      "CM-073"
-].sort())
+      "CM-018",
+      "CM-032",
+      "CM-037",
+      "CM-050",
+      "CM-065"
+    ].sort())
 
-    expect(plannedModules).toHaveLength(96)
+    expect(plannedModules).toHaveLength(74)
 
     // 4. Exercise title helpers work for new lessons
     expect(getExerciseDisplayTitle('CM-005-L01', 'chk-cm005-l01')).toContain('Sequential Variable Tracing')

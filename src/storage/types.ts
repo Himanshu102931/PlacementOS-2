@@ -84,6 +84,8 @@ export interface LessonActivityRecord {
   learnerReportedCompletedAt: string | null
   studyMarkCount: number
   updatedAt: string
+  resetCount?: number
+  lastResetAt?: string | null
 }
 
 /**
@@ -269,6 +271,96 @@ export interface LearnerProgressRepository {
 
   /**
    * Clears all learner data (used in explicit destructive reset with safety checks).
+   * Executes within a single atomic multi-store IndexedDB transaction.
    */
   clearAllLearnerData(): Promise<void>
+
+  /**
+   * Restarts a single lesson: resets completion state and completed sections while
+   * strictly preserving visitCount, studyMarkCount, and immutable attempt_events.
+   */
+  restartLesson(lessonId: string): Promise<ResetOperationResult>
+
+  /**
+   * Restarts all canonical lessons belonging to a specific module.
+   * Preserves lifetime study counts and attempt events.
+   */
+  restartModule(moduleId: string): Promise<ResetOperationResult>
+
+  /**
+   * Restarts a course syllabus (alias for pathway syllabus).
+   * Validates target against VALID_PATH_IDS.
+   */
+  restartCourse(courseId: string): Promise<ResetOperationResult>
+
+  /**
+   * Restarts career pathway enrollment, preserving universal CS foundations progress and attempt events.
+   */
+  restartPathway(pathId: string): Promise<ResetOperationResult>
+
+  /**
+   * Returns the current persistent reset generation.
+   */
+  getResetGeneration(): Promise<number>
+
+  /**
+   * Synchronizes the active session reset generation with persistent storage.
+   */
+  syncResetGeneration(): Promise<number>
+}
+
+export type ResetScope =
+  | 'lesson'
+  | 'module'
+  | 'course'
+  | 'pathway'
+  | 'all-data'
+  | 'factory'
+
+export type ResetOperationStatus =
+  | 'completed'
+  | 'cancelled'
+  | 'blocked'
+  | 'unsupported'
+  | 'failed'
+  | 'invalid_target'
+
+export interface ResetOperationResult {
+  success: boolean
+  status: ResetOperationStatus
+  scope: ResetScope
+  targetId?: string
+  affectedRecordsCount: number
+  preservedRecordsCount: number
+  error?: string
+  timestamp: string
+  resetGeneration?: number
+}
+
+export interface FactoryResetResult {
+  success: boolean
+  databaseDeleted: boolean
+  clearedLocalStorageKeys: string[]
+  clearedSessionStorageKeys: string[]
+  clearedCaches: string[]
+  unregisteredServiceWorkers: number
+  preservedStorageKeysCount: number
+  retainedCoordinationKeys?: string[]
+  error?: string
+  timestamp: string
+}
+
+export interface ResetBroadcastMessage {
+  type: 'RESET_TRIGGERED'
+  scope: ResetScope
+  targetId?: string
+  resetGeneration?: number
+  timestamp: string
+}
+
+export class StaleResetGenerationError extends Error {
+  constructor(message = 'Storage operation rejected: active session has been invalidated by a more recent learning data reset.') {
+    super(message)
+    this.name = 'StaleResetGenerationError'
+  }
 }

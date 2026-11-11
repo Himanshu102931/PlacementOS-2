@@ -192,8 +192,8 @@ describe('SubjectsView & Browse Topics Catalog (M2 Task 04B: Unified Module Acco
     expect(screen.getAllByText('427').length).toBeGreaterThan(0)
     expect(screen.getByText('Learning Outcomes')).toBeInTheDocument()
 
-    // 80 Published Lessons live counter with dynamic grammar and neutral subtitle
-    expect(screen.getAllByText('80').length).toBeGreaterThan(0)
+    // 160 Published Lessons live counter with dynamic grammar and neutral subtitle
+    expect(screen.getAllByText('160').length).toBeGreaterThan(0)
     expect(screen.getByText('Published Lessons')).toBeInTheDocument()
     expect(screen.getByText('Available now across the curriculum')).toBeInTheDocument()
 

@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import type { CurriculumLeafRecord } from '../../types/curriculum'
 import type { LessonActivityRecord } from '../../storage/types'
+import { getProgressRepository } from '../../storage/progressRepository'
+import { RestartModuleDialog } from '../dialogs/RestartModuleDialog'
 import './module-accordion.css'
 
 export interface ModuleAccordionProps {
@@ -15,6 +18,7 @@ export interface ModuleAccordionProps {
   matchedLeafIds?: Set<string>
   currentLessonId?: string
   lessonActivities?: Record<string, LessonActivityRecord>
+  onModuleRestarted?: (moduleId: string) => void
 }
 
 export function ModuleAccordion({
@@ -26,7 +30,9 @@ export function ModuleAccordion({
   matchedLeafIds,
   currentLessonId,
   lessonActivities,
+  onModuleRestarted,
 }: ModuleAccordionProps) {
+  const [isRestartDialogOpen, setIsRestartDialogOpen] = useState(false)
   const resolvedLeaves = leaves ?? module.leaves ?? []
   const cleanId = module.id.replace(/[^a-zA-Z0-9_-]/g, '_')
   const buttonId = `${idPrefix}-btn-${cleanId}`
@@ -146,6 +152,38 @@ export function ModuleAccordion({
               )
             })}
           </ul>
+
+          {resolvedLeaves.some((l) => l.isPublished) && (
+            <div className="module-accordion-footer">
+              <button
+                type="button"
+                className="module-restart-btn"
+                onClick={() => setIsRestartDialogOpen(true)}
+                data-testid={`restart-module-btn-${module.id}`}
+                aria-label={`Restart module ${module.id}`}
+              >
+                Restart Module ({module.id})...
+              </button>
+            </div>
+          )}
+
+          <RestartModuleDialog
+            isOpen={isRestartDialogOpen}
+            moduleId={module.id}
+            moduleTitle={module.title}
+            leaves={resolvedLeaves}
+            onCancel={() => setIsRestartDialogOpen(false)}
+            onConfirm={async () => {
+              const repo = getProgressRepository()
+              const res = await repo.restartModule(module.id)
+              if (res.success) {
+                setIsRestartDialogOpen(false)
+                onModuleRestarted?.(module.id)
+              } else {
+                throw new Error(res.error || 'Failed to restart module.')
+              }
+            }}
+          />
         </div>
       )}
     </div>

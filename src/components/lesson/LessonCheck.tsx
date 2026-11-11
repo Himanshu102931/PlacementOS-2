@@ -10,6 +10,7 @@ interface LessonCheckProps {
   contentVersion?: string
   savedAttempts?: AttemptEventRecord[]
   onAttemptSaved?: (attempt: AttemptEventRecord) => void
+  resetNonce?: number
 }
 
 export function LessonCheck({
@@ -19,6 +20,7 @@ export function LessonCheck({
   contentVersion,
   savedAttempts,
   onAttemptSaved,
+  resetNonce,
 }: LessonCheckProps) {
   // Find saved attempts for this specific question
   const checkAttempts = useMemo(() => {
@@ -33,6 +35,18 @@ export function LessonCheck({
   const [localShowHint, setLocalShowHint] = useState<boolean | null>(null)
   const [userHasReset, setUserHasReset] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [prevResetNonce, setPrevResetNonce] = useState<number | undefined>(resetNonce)
+
+  // Clear active selections and feedback immediately on lesson restart while preserving attempt history
+  if (resetNonce !== undefined && resetNonce !== prevResetNonce) {
+    setPrevResetNonce(resetNonce)
+    if (resetNonce > 0) {
+      setUserHasReset(true)
+      setLocalSelectedId(null)
+      setLocalSubmitted(false)
+      setLocalShowHint(false)
+    }
+  }
 
   // Pure state derivation without cascading effect re-renders
   const selectedOptionId = userHasReset
@@ -104,14 +118,12 @@ export function LessonCheck({
     setLocalSubmitted(false)
   }
 
-  const isDurable = typeof window !== 'undefined' && !!window.indexedDB
-
   return (
     <section id="sec-check" className="lesson-check-card" aria-labelledby="check-heading">
       <div className="check-card-header">
         <span className="check-tag">GUIDED UNDERSTANDING CHECK</span>
-        {isDurable && checkAttempts.length > 0 ? (
-          <span className="check-history-tag">
+        {checkAttempts.length > 0 ? (
+          <span className="check-history-tag" data-testid="check-history-tag">
             {checkAttempts.length} attempt{checkAttempts.length > 1 ? 's' : ''} logged
           </span>
         ) : (

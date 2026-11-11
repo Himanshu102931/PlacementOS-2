@@ -9,9 +9,12 @@ import { LessonCheck } from './LessonCheck'
 import { ProjectStructureDiagram } from './ProjectStructureDiagram'
 import {
   getProgressRepository,
+  StaleResetGenerationError,
+  subscribeToResetEvents,
   type AttemptEventRecord,
   type LessonActivityRecord,
 } from '../../storage'
+import { RestartLessonDialog } from '../dialogs/RestartLessonDialog'
 import './lesson-reader.css'
 
 interface LessonReaderProps {
@@ -121,10 +124,68 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
   const [isUnmarkDialogOpen, setIsUnmarkDialogOpen] = useState<boolean>(false)
   const [isUnmarking, setIsUnmarking] = useState<boolean>(false)
   const [unmarkError, setUnmarkError] = useState<string | null>(null)
+  const [isRestartDialogOpen, setIsRestartDialogOpen] = useState<boolean>(false)
+  const [practiceResetNonce, setPracticeResetNonce] = useState<number>(0)
+  const [crossTabNotice, setCrossTabNotice] = useState<string | null>(null)
   const completionBtnRef = useRef<HTMLButtonElement | null>(null)
+  const restartLessonBtnRef = useRef<HTMLButtonElement | null>(null)
   const cancelBtnRef = useRef<HTMLButtonElement | null>(null)
   const confirmBtnRef = useRef<HTMLButtonElement | null>(null)
   const visitRecordedRef = useRef<string | null>(null)
+
+  // Cross-tab real-time reset event listener (M4-A2 Task 01B)
+  useEffect(() => {
+    const unsubscribe = subscribeToResetEvents(async (event) => {
+      const repo = getProgressRepository()
+      if (event.scope === 'all-data' || event.scope === 'factory') {
+        setCrossTabNotice('Learning records were reset in another tab. View has been synchronized.')
+        try {
+          await repo.syncResetGeneration()
+          const activity = await repo.getLessonActivity(metadata.id)
+          const attempts = await repo.getAttemptsForLesson(metadata.id)
+          setLessonActivity(activity)
+          setIsCompleted(activity?.learnerReportedCompleted ?? false)
+          setSavedAttempts(attempts)
+          setPracticeResetNonce((prev) => prev + 1)
+          if (event.scope === 'factory') {
+            setIsStorageDurable(false)
+          }
+        } catch {
+          // Graceful fallback
+        }
+      } else if (
+        event.scope === 'lesson' &&
+        event.targetId?.toUpperCase() === metadata.id.toUpperCase()
+      ) {
+        setCrossTabNotice('This lesson was restarted in another tab. Active selections have been reset.')
+        try {
+          const activity = await repo.getLessonActivity(metadata.id)
+          const attempts = await repo.getAttemptsForLesson(metadata.id)
+          setLessonActivity(activity)
+          setIsCompleted(activity?.learnerReportedCompleted ?? false)
+          setSavedAttempts(attempts)
+          setPracticeResetNonce((prev) => prev + 1)
+        } catch {
+          // Graceful fallback
+        }
+      } else if (
+        event.scope === 'module' &&
+        event.targetId?.toUpperCase() === metadata.moduleId.toUpperCase()
+      ) {
+        try {
+          const activity = await repo.getLessonActivity(metadata.id)
+          setLessonActivity(activity)
+          setIsCompleted(activity?.learnerReportedCompleted ?? false)
+        } catch {
+          // Graceful fallback
+        }
+      }
+    })
+
+    return () => {
+      unsubscribe()
+    }
+  }, [metadata.id, metadata.moduleId])
 
   // Connect lesson visit and load saved attempts
   useEffect(() => {
@@ -209,7 +270,21 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
         [metadata.id]: updated,
         [metadata.id.toUpperCase()]: updated,
       }))
-    } catch {
+    } catch (err) {
+      if (err instanceof StaleResetGenerationError) {
+        setCrossTabNotice(
+          'Operation rejected: active session was out of sync with a recent reset in another tab. Learning records have been synchronized.',
+        )
+        const repo = getProgressRepository()
+        repo
+          .syncResetGeneration()
+          .then(() => repo.getLessonActivity(metadata.id))
+          .then((act) => {
+            setLessonActivity(act)
+            setIsCompleted(act?.learnerReportedCompleted ?? false)
+          })
+          .catch(() => {})
+      }
       // Revert on error
       setIsCompleted(false)
     }
@@ -550,6 +625,29 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* Multi-Tab Real-Time Sync Notice (M4-A2 Task 01B) */}
+        {crossTabNotice && (
+          <div
+            className="notice-banner"
+            role="status"
+            style={{ marginBottom: 'var(--space-4)' }}
+            data-testid="cross-tab-notice"
+          >
+            <div className="notice-badge" aria-hidden="true">
+              Multi-Tab Sync
+            </div>
+            <p className="notice-text">{crossTabNotice}</p>
+            <button
+              type="button"
+              className="button button-secondary button-sm"
+              style={{ marginLeft: 'auto' }}
+              onClick={() => setCrossTabNotice(null)}
+            >
+              Dismiss
+            </button>
           </div>
         )}
 
@@ -1005,6 +1103,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             contentVersion={metadata.version || metadata.contentRevision}
             savedAttempts={savedAttempts}
             onAttemptSaved={handleAttemptSaved}
+            resetNonce={practiceResetNonce}
           />
         </section>
 
@@ -1028,6 +1127,7 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
             contentVersion={metadata.version || metadata.contentRevision}
             savedAttempts={savedAttempts}
             onAttemptSaved={handleAttemptSaved}
+            resetNonce={practiceResetNonce}
           />
         </section>
 
@@ -1234,6 +1334,20 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
                 <p className="completion-disclaimer">
                   Self-reported study record. Track your reading progress without false certification.
                 </p>
+
+                {/* Secondary Restart Lesson Action (M4-A2 Task 01B) */}
+                <div className="lesson-restart-action-container" style={{ marginTop: 'var(--space-2)' }}>
+                  <button
+                    type="button"
+                    ref={restartLessonBtnRef}
+                    className="button button-outline button-sm lesson-restart-btn"
+                    onClick={() => setIsRestartDialogOpen(true)}
+                    data-testid="restart-lesson-btn"
+                    aria-label={`Restart ${displayTitle}`}
+                  >
+                    Restart Lesson...
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1359,6 +1473,56 @@ export function LessonReader({ lesson, preferredPathId }: LessonReaderProps) {
           </div>
         </div>
       )}
+
+      {/* Accessible Restart Lesson Confirmation Dialog (M4-A2 Task 01B) */}
+      <RestartLessonDialog
+        isOpen={isRestartDialogOpen}
+        lessonTitle={displayTitle}
+        lessonId={metadata.id}
+        onCancel={() => {
+          setIsRestartDialogOpen(false)
+          restartLessonBtnRef.current?.focus()
+        }}
+        onConfirm={async () => {
+          const repo = getProgressRepository()
+          const result = await repo.restartLesson(metadata.id)
+          if (result.success) {
+            setIsCompleted(false)
+            setLessonActivity((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    learnerReportedCompleted: false,
+                    learnerReportedCompletedAt: null,
+                    completedSections: [],
+                    resetCount: (prev.resetCount ?? 0) + 1,
+                    lastResetAt: result.timestamp,
+                  }
+                : null,
+            )
+            setPracticeResetNonce((prev) => prev + 1)
+            setIsRestartDialogOpen(false)
+
+            // Return learner to the beginning of the lesson
+            if (typeof window !== 'undefined') {
+              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+            }
+            if (typeof document !== 'undefined') {
+              if (document.documentElement) document.documentElement.scrollTop = 0
+              if (document.body) document.body.scrollTop = 0
+              const mainEl = document.getElementById('main-content')
+              if (mainEl) mainEl.scrollTop = 0
+              const heading = document.querySelector('h1.lesson-title') as HTMLElement | null
+              if (heading) {
+                heading.setAttribute('tabindex', '-1')
+                heading.focus({ preventScroll: true })
+              }
+            }
+          } else {
+            throw new Error(result.error || 'Failed to restart lesson.')
+          }
+        }}
+      />
       {/* Floating Jump Controls Cluster (Task 11.2 UI Tweak) */}
       {(showJumpToBottom || showJumpToTop) && (
         <aside

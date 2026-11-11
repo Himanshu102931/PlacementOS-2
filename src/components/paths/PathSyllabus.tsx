@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ResolvedLearningPath } from '../../data/curriculum/learningPaths'
 import { ModuleAccordion } from '../curriculum/ModuleAccordion'
+import { ClearPathDialog } from '../dialogs/ClearPathDialog'
 import { getProgressRepository } from '../../storage/progressRepository'
 import type { LearnerProfile, LessonActivityRecord } from '../../storage/types'
 
@@ -22,6 +23,22 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
   // Real stored learner activity & profile
   const [lessonActivities, setLessonActivities] = useState<Record<string, LessonActivityRecord>>({})
   const [profile, setProfile] = useState<LearnerProfile | null>(null)
+  const [isClearPathDialogOpen, setIsClearPathDialogOpen] = useState<boolean>(false)
+
+  const refreshStoredActivities = async () => {
+    try {
+      const repo = getProgressRepository()
+      const allActivities = await repo.getAllLessonActivities()
+      const map: Record<string, LessonActivityRecord> = {}
+      for (const act of allActivities) {
+        map[act.lessonId] = act
+        map[act.lessonId.toUpperCase()] = act
+      }
+      setLessonActivities(map)
+    } catch {
+      // Fallback
+    }
+  }
 
   useEffect(() => {
     let isCancelled = false
@@ -65,13 +82,15 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
     }
   }
 
-  const handleClearPath = async () => {
-    try {
-      const repo = getProgressRepository()
-      const updated = await repo.updateSelectedPath(null)
+  const handleConfirmClearPath = async () => {
+    const repo = getProgressRepository()
+    const res = await repo.restartPathway(path.id)
+    if (res.success) {
+      const updated = await repo.getProfile()
       setProfile(updated)
-    } catch {
-      // Graceful fallback
+      setIsClearPathDialogOpen(false)
+    } else {
+      throw new Error(res.error || 'Failed to clear path selection.')
     }
   }
 
@@ -160,8 +179,9 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
                 <button
                   type="button"
                   className="button button-outline button-sm btn-clear-path"
-                  onClick={handleClearPath}
+                  onClick={() => setIsClearPathDialogOpen(true)}
                   aria-label="Remove as active path"
+                  data-testid="clear-path-btn"
                 >
                   Clear Path Selection
                 </button>
@@ -176,6 +196,14 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
                 ★ Set as My Learning Path
               </button>
             )}
+          </div>
+
+          {/* Honest Course Restart Architecture Boundary Notice (M4-A2 Task 01B) */}
+          <div className="notice-banner" role="note" style={{ marginTop: '0.75rem', marginBottom: '0.5rem' }} data-testid="course-restart-note">
+            <div className="notice-badge" aria-hidden="true">Architecture Scope</div>
+            <p className="notice-text">
+              <strong>Course-Level Restart:</strong> In PlacementOS 2.0, autonomous course boundaries are not defined because foundational modules are shared across multiple career pathways. To reset study state safely without side effects on shared modules, use <strong>Clear Path Selection</strong> or restart individual modules below.
+            </p>
           </div>
 
           {/* Honest Syllabus Progress Card */}
@@ -310,6 +338,7 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
                             onToggle={() => toggleModule(module.id)}
                             idPrefix={`syllabus-sec-${section.id}-mod`}
                             lessonActivities={lessonActivities}
+                            onModuleRestarted={refreshStoredActivities}
                           />
                         )
                       })}
@@ -321,6 +350,14 @@ export function PathSyllabus({ path }: PathSyllabusProps) {
           })}
         </section>
       </div>
+
+      <ClearPathDialog
+        isOpen={isClearPathDialogOpen}
+        pathTitle={path.title}
+        pathId={path.id}
+        onCancel={() => setIsClearPathDialogOpen(false)}
+        onConfirm={handleConfirmClearPath}
+      />
     </article>
   )
 }
